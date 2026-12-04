@@ -273,17 +273,26 @@ function readFileAsDataUrl(file, cb) { const r = new FileReader(); r.onload = ()
 const postPlantIn = document.getElementById("postPlantIn"), postImgFile = document.getElementById("postImgFile"), postImgUrl = document.getElementById("postImgUrl"), postVidFile = document.getElementById("postVidFile"), postVidUrl = document.getElementById("postVidUrl"), pubPostBtn = document.getElementById("pubPostBtn"), postsList = document.getElementById("postsList");
 
 postImgFile.onchange = () => { const f = postImgFile.files && postImgFile.files[0]; if (f) readFileAsDataUrl(f, res => { draftImg = res; postMsg.textContent = "Сүрөт тандалды."; }); };
-postVidFile.onchange = () => { const f = postVidFile.files && postVidFile.files[0]; if (f) readFileAsDataUrl(f, res => { draftVid = res; postMsg.textContent = "Видео тандалды."; }); };
-
+postVidFile.onchange = () => { const f = postVidFile.files && postVidFile.files[0]; if (f) readFileAsDataUrl(f, res => { draftVid = res; postMsg.textContent = "Видео тандалды."; }); }ало
 pubPostBtn.onclick = () => {
-  const plantName = postPlantIn.value.trim(), imgSrc = draftImg || postImgUrl.value.trim(), vidSrc = draftVid || postVidUrl.value.trim();
+  pubPostBtn.onclick = () => {
+  const plantName = postPlantIn.value.trim();
+  const imgSrc = draftImg || postImgUrl.value.trim();
+  const vidSrc = draftVid || "";
   if (!plantName && !imgSrc && !vidSrc) { postMsg.textContent = "Гүлдүн атын, сүрөт же видеону кошуңуз."; return; }
   const posts = getPosts();
   posts.unshift({ id: Date.now().toString(), author: cur, plant: plantName || "Гүл", img: imgSrc, vid: vidSrc, comments: [] });
-  if (!writeStore(K_C, posts)) { postMsg.textContent = "Файл өтө чоң; кыска видео же шилтеме колдонуңуз."; return; }
-  postPlantIn.value = ""; postImgFile.value = ""; postImgUrl.value = ""; postVidFile.value = ""; postVidUrl.value = ""; draftImg = ""; draftVid = "";
+  while (!writeStore(K_C, posts)) {
+    if (posts.length <= 1) {
+      postMsg.textContent = "Файл өтө чоң; 1–2 секунддук өтө кыска видео тандаңыз.";
+      return;
+    }
+    posts.pop();
+  }
+  postPlantIn.value = ""; postImgFile.value = ""; postImgUrl.value = ""; postVidFile.value = ""; draftImg = ""; draftVid = "";
   postMsg.textContent = "Жүктөлдү."; renderChat();
 };
+
 
 function renderChat() {
   const posts = getPosts(); postsList.innerHTML = "";
