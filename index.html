@@ -273,7 +273,7 @@ function readFileAsDataUrl(file, cb) { const r = new FileReader(); r.onload = ()
 const postPlantIn = document.getElementById("postPlantIn"), postImgFile = document.getElementById("postImgFile"), postImgUrl = document.getElementById("postImgUrl"), postVidFile = document.getElementById("postVidFile"), postVidUrl = document.getElementById("postVidUrl"), pubPostBtn = document.getElementById("pubPostBtn"), postsList = document.getElementById("postsList");
 
 postImgFile.onchange = () => { const f = postImgFile.files && postImgFile.files[0]; if (f) readFileAsDataUrl(f, res => { draftImg = res; postMsg.textContent = "Сүрөт тандалды."; }); };
-postVidFile.onchange = () => { const f = postVidFile.files && postVidFile.files[0]; if (f) readFileAsDataUrl(f, res => { draftVid = res; postMsg.textContent = "Видео тандалды."; }); }ало
+postVidFile.onchange = () => { const f = postVidFile.files && postVidFile.files[0]; if (f) readFileAsDataUrl(f, res => { draftVid = res; postMsg.textContent = "Видео тандалды."; }); }
 pubPostBtn.onclick = () => {
   pubPostBtn.onclick = () => {
   const plantName = postPlantIn.value.trim();
