@@ -29,6 +29,8 @@
     .btn-out{width:100%;padding:11px;border-radius:11px;border:1px solid var(--g);background:transparent;color:var(--g);font-size:13px;font-weight:600;cursor:pointer}
     .btn-del{width:100%;padding:11px;border-radius:11px;border:1px solid #a61b1b;background:transparent;color:#a61b1b;font-size:13px;font-weight:600;cursor:pointer}
     .mini-del{padding:5px 8px;border-radius:8px;border:1px solid #a61b1b;background:transparent;color:#a61b1b;font-size:12px;font-weight:600;cursor:pointer}
+    .mini-act{padding:3px 7px;border-radius:7px;border:1px solid var(--ln);background:var(--ib);color:var(--td);font-size:11px;font-weight:600;cursor:pointer}
+    .mini-act.del{border-color:#e0b4b4;color:#a61b1b}
     .err{display:none;color:#a61b1b;font-size:13px}
     .top{display:flex;justify-content:space-between;align-items:center;gap:8px;padding-bottom:10px;border-bottom:1px solid var(--ln);margin-bottom:12px}
     .acc{font-size:14px;font-weight:700;color:var(--g);word-break:break-all}
@@ -59,13 +61,16 @@
     .photo-lbl{font-size:12px;font-weight:700;color:var(--g)}
     .post-box{display:flex;flex-direction:column;gap:8px;padding:12px;border-radius:12px;border:1px solid var(--ln);background:var(--ib);margin-bottom:14px}
     .post-card{display:flex;flex-direction:column;gap:8px;padding:12px;border-radius:12px;border:1px solid var(--ln);background:var(--ib)}
-    .post-head{font-size:12px;color:var(--tm);font-weight:600}
+    .post-head{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:12px;color:var(--tm);font-weight:600}
     .post-plant{font-size:15px;font-weight:700;color:var(--g)}
     .post-media{width:100%;border-radius:10px;max-height:240px;object-fit:cover;background:#cfe3d3}
     .post-vid{width:100%;border-radius:10px;max-height:240px;background:#16261c}
+    .vid-link{display:inline-flex;align-items:center;justify-content:center;padding:9px 12px;border-radius:10px;background:var(--bg);border:1px solid var(--ln);color:var(--g);font-size:13px;font-weight:600;text-decoration:none;word-break:break-all}
     .cmt-list{display:flex;flex-direction:column;gap:6px;padding-top:8px;border-top:1px solid var(--ln)}
-    .cmt-item{font-size:13px;padding:7px 9px;border-radius:8px;background:var(--bg);color:var(--td)}
-    .cmt-who{font-weight:700;color:var(--g);font-size:12px;margin-right:4px}
+    .cmt-item{display:flex;flex-direction:column;gap:5px;font-size:13px;padding:7px 9px;border-radius:8px;background:var(--bg);color:var(--td)}
+    .cmt-top{display:flex;justify-content:space-between;align-items:center;gap:6px}
+    .cmt-btns{display:flex;gap:4px;flex-shrink:0}
+    .cmt-who{font-weight:700;color:var(--g);font-size:12px}
     .cmt-form{display:flex;gap:6px}
   </style>
 </head>
@@ -130,13 +135,13 @@
 
     <div id="chatView" style="display:none">
       <div class="post-box">
-        <div class="photo-lbl">Гүл жүктөө (сүрөт же видео)</div>
+        <div class="photo-lbl">Гүл жүктөө (сүрөт же видео шилтемеси)</div>
         <input class="in" id="postPlantIn" type="text" placeholder="Гүлдүн аты (мис: Хлорофитум)" />
         <label class="photo-lbl">Сүрөт тандоо:</label>
         <input type="file" id="postImgFile" accept="image/*" style="font-size:12px" />
         <input class="in" id="postImgUrl" type="text" placeholder="Же сүрөттүн шилтемеси (URL)..." style="padding:9px 10px;font-size:12.5px" />
-        <label class="photo-lbl">Видео</label>
-        <input type="file" accept="video/*" id="postVidFile">
+        <label class="photo-lbl">Видео шилтемеси:</label>
+        <input class="in" id="postVidUrl" type="url" placeholder="Видео шилтемеси (URL)..." style="padding:9px 10px;font-size:12.5px" />
         <button class="btn" id="pubPostBtn" type="button">Жүктөө</button>
         <div class="msg" id="postMsg"></div>
       </div>
@@ -193,7 +198,7 @@ function makeUniqueSvg(name) {
 }
 
 const K_P = "vd_plants_v3", K_U = "vd_users_v3", K_PH = "vd_photos_v3", K_C = "vd_chat_v1";
-let cur = "", stepDelMode = false, prevTab = "sel", curDetailPlant = "", draftImg = "", draftVid = "";
+let cur = "", stepDelMode = false, prevTab = "sel", curDetailPlant = "", draftImg = "";
 
 function readStore(key, fallback) {
   try { const v = localStorage.getItem(key); return v ? JSON.parse(v) : fallback; } catch (e) { return fallback; }
@@ -268,26 +273,30 @@ tChat.onclick = () => openTab("chat");
 
 function readFileAsDataUrl(file, cb) { const r = new FileReader(); r.onload = () => cb(r.result); r.readAsDataURL(file); }
 
-const postPlantIn = document.getElementById("postPlantIn"), postImgFile = document.getElementById("postImgFile"), postImgUrl = document.getElementById("postImgUrl"), postVidFile = document.getElementById("postVidFile"), pubPostBtn = document.getElementById("pubPostBtn"), postsList = document.getElementById("postsList");
+const postPlantIn = document.getElementById("postPlantIn"), postImgFile = document.getElementById("postImgFile"), postImgUrl = document.getElementById("postImgUrl"), postVidUrl = document.getElementById("postVidUrl"), pubPostBtn = document.getElementById("pubPostBtn"), postsList = document.getElementById("postsList");
 
 postImgFile.onchange = () => { const f = postImgFile.files && postImgFile.files[0]; if (f) readFileAsDataUrl(f, res => { draftImg = res; postMsg.textContent = "Сүрөт тандалды."; }); };
-postVidFile.onchange = () => { const f = postVidFile.files && postVidFile.files[0]; if (f) readFileAsDataUrl(f, res => { draftVid = res; postMsg.textContent = "Видео тандалды."; }); };
+
+function isDirectVideoUrl(url) {
+  return /\.(mp4|webm|ogg)(\?|#|$)/i.test(url);
+}
 
 pubPostBtn.onclick = () => {
   const plantName = postPlantIn.value.trim();
   const imgSrc = draftImg || postImgUrl.value.trim();
-  const vidSrc = draftVid || "";
-  if (!plantName && !imgSrc && !vidSrc) { postMsg.textContent = "Гүлдүн атын, сүрөт же видеону кошуңуз."; return; }
+  const vidUrl = postVidUrl.value.trim();
+  if (!plantName && !imgSrc && !vidUrl) { postMsg.textContent = "Гүлдүн атын, сүрөт же видео шилтемесин кошуңуз."; return; }
   const posts = getPosts();
-  posts.unshift({ id: Date.now().toString(), author: cur, plant: plantName || "Гүл", img: imgSrc, vid: vidSrc, comments: [] });
+  const newPost = { id: Date.now().toString(), author: cur, plant: plantName || "Гүл", img: imgSrc, vidUrl: vidUrl, comments: [] };
+  posts.unshift(newPost);
   while (!writeStore(K_C, posts)) {
     if (posts.length <= 1) {
-      postMsg.textContent = "Файл өтө чоң; 1–2 секунддук өтө кыска видео тандаңыз.";
+      postMsg.textContent = "Сүрөт өтө чоң; кичирээк сүрөт же шилтеме колдонуңуз.";
       return;
     }
     posts.pop();
   }
-  postPlantIn.value = ""; postImgFile.value = ""; postImgUrl.value = ""; postVidFile.value = ""; draftImg = ""; draftVid = "";
+  postPlantIn.value = ""; postImgFile.value = ""; postImgUrl.value = ""; postVidUrl.value = ""; draftImg = "";
   postMsg.textContent = "Жүктөлдү."; renderChat();
 };
 
@@ -296,17 +305,117 @@ function renderChat() {
   if (!posts.length) { postsList.innerHTML = '<div class="empty">Азырынча жүктөлгөн гүлдөр жок.</div>'; return; }
   posts.forEach(p => {
     const card = document.createElement("div"); card.className = "post-card";
-    const head = document.createElement("div"); head.className = "post-head"; head.textContent = p.author;
+    const head = document.createElement("div"); head.className = "post-head";
+    const authorSpan = document.createElement("span"); authorSpan.textContent = p.author;
+    const delPostBtn = document.createElement("button"); delPostBtn.type = "button"; delPostBtn.className = "mini-act del"; delPostBtn.textContent = "Постту өчүрүү";
+    delPostBtn.onclick = () => {
+      const nextPosts = getPosts().filter(x => x.id !== p.id);
+      setPosts(nextPosts);
+      renderChat();
+    };
+    head.append(authorSpan, delPostBtn);
+
     const title = document.createElement("div"); title.className = "post-plant"; title.textContent = p.plant;
     card.append(head, title);
-    if (p.img) { const im = document.createElement("img"); im.className = "post-media"; im.src = p.img; im.alt = p.plant; card.appendChild(im); }
-    if (p.vid) { const vd = document.createElement("video"); vd.className = "post-vid"; vd.src = p.vid; vd.controls = true; vd.playsInline = true; card.appendChild(vd); }
+
+    if (p.img) {
+      const im = document.createElement("img");
+      im.className = "post-media";
+      im.src = p.img;
+      im.alt = p.plant;
+      im.onerror = () => { im.remove(); };
+      card.appendChild(im);
+    }
+
+    const videoSource = p.vidUrl || p.vid || "";
+    if (videoSource) {
+      if (videoSource.startsWith("data:video/") || isDirectVideoUrl(videoSource)) {
+        const vd = document.createElement("video");
+        vd.className = "post-vid";
+        vd.src = videoSource;
+        vd.controls = true;
+        vd.playsInline = true;
+        card.appendChild(vd);
+      } else {
+        const a = document.createElement("a");
+        a.className = "vid-link";
+        a.href = videoSource;
+        a.target = "_blank";
+        a.rel = "noopener noreferrer";
+        a.textContent = "Видео шилтемесин ачуу: " + videoSource;
+        card.appendChild(a);
+      }
+    }
+
     const cBox = document.createElement("div"); cBox.className = "cmt-list";
-    (p.comments || []).forEach(c => {
+    (p.comments || []).forEach((c, idx) => {
       const ci = document.createElement("div"); ci.className = "cmt-item";
-      const who = document.createElement("span"); who.className = "cmt-who"; who.textContent = c.who + ":";
-      ci.append(who, document.createTextNode(" " + c.text)); cBox.appendChild(ci);
+      const topLine = document.createElement("div"); topLine.className = "cmt-top";
+      const who = document.createElement("span"); who.className = "cmt-who"; who.textContent = c.who;
+
+      const btns = document.createElement("div"); btns.className = "cmt-btns";
+      const editBtn = document.createElement("button"); editBtn.type = "button"; editBtn.className = "mini-act"; editBtn.textContent = "Оңдоо";
+      const delCmtBtn = document.createElement("button"); delCmtBtn.type = "button"; delCmtBtn.className = "mini-act del"; delCmtBtn.textContent = "Өчүрүү";
+
+      delCmtBtn.onclick = () => {
+        const all = getPosts();
+        const target = all.find(x => x.id === p.id);
+        if (target && Array.isArray(target.comments)) {
+          target.comments.splice(idx, 1);
+          setPosts(all);
+          renderChat();
+        }
+      };
+
+      const bodyWrap = document.createElement("div");
+      const txtNode = document.createElement("span"); txtNode.textContent = c.text;
+      bodyWrap.appendChild(txtNode);
+
+      editBtn.onclick = () => {
+        if (ci.querySelector(".cmt-edit-row")) return;
+        const editRow = document.createElement("div");
+        editRow.style.display = "flex";
+        editRow.style.gap = "6px";
+        editRow.style.marginTop = "4px";
+        editRow.className = "cmt-edit-row";
+
+        const editIn = document.createElement("input");
+        editIn.className = "in";
+        editIn.type = "text";
+        editIn.value = c.text;
+        editIn.style.padding = "7px 9px";
+        editIn.style.fontSize = "12.5px";
+
+        const saveEditBtn = document.createElement("button");
+        saveEditBtn.type = "button";
+        saveEditBtn.className = "sm";
+        saveEditBtn.textContent = "Сактоо";
+
+        const applyEdit = () => {
+          const updated = editIn.value.trim();
+          if (!updated) return;
+          const all = getPosts();
+          const target = all.find(x => x.id === p.id);
+          if (target && Array.isArray(target.comments) && target.comments[idx]) {
+            target.comments[idx].text = updated;
+            setPosts(all);
+            renderChat();
+          }
+        };
+
+        saveEditBtn.onclick = applyEdit;
+        editIn.onkeydown = e => { if (e.key === "Enter") { e.preventDefault(); applyEdit(); } };
+        editRow.append(editIn, saveEditBtn);
+        ci.appendChild(editRow);
+        editIn.focus();
+      };
+
+      btns.append(editBtn, delCmtBtn);
+      topLine.append(who, btns);
+      ci.append(topLine, bodyWrap);
+      cBox.appendChild(ci);
     });
+
     const cForm = document.createElement("div"); cForm.className = "cmt-form";
     const cIn = document.createElement("input"); cIn.className = "in"; cIn.type = "text"; cIn.placeholder = "Комментарий жазуу..."; cIn.style.padding = "9px 10px"; cIn.style.fontSize = "13px";
     const cBtn = document.createElement("button"); cBtn.className = "sm"; cBtn.type = "button"; cBtn.textContent = "Жөнөтүү";
