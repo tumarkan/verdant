@@ -136,8 +136,7 @@
         <input type="file" id="postImgFile" accept="image/*" style="font-size:12px" />
         <input class="in" id="postImgUrl" type="text" placeholder="Же сүрөттүн шилтемеси (URL)..." style="padding:9px 10px;font-size:12.5px" />
         <label class="photo-lbl">Видео</label>
-<input type="file" accept="video/*" id="postVidFile">
-
+        <input type="file" accept="video/*" id="postVidFile">
         <button class="btn" id="pubPostBtn" type="button">Жүктөө</button>
         <div class="msg" id="postMsg"></div>
       </div>
@@ -191,7 +190,6 @@ function makeUniqueSvg(name) {
   const angle = (Math.abs(hash) % 24) - 12;
   const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="420" height="220" viewBox="0 0 420 220"><rect width="420" height="220" rx="12" fill="${pal[2]}"/><circle cx="210" cy="102" r="66" fill="#ffffff" opacity="0.45"/><g transform="translate(210,162) rotate(${angle})"><path d="M0 0 C-38 -25 -56 -68 -42 -118 C-12 -110 4 -68 0 0Z" fill="${pal[1]}"/><path d="M0 0 C38 -25 56 -68 42 -118 C12 -110 -4 -68 0 0Z" fill="${pal[0]}"/><path d="M0 0 C-18 -42 -14 -92 0 -132 C14 -92 18 -42 0 0Z" fill="${pal[0]}" opacity="0.82"/></g><rect x="18" y="182" width="384" height="26" rx="8" fill="#ffffff" opacity="0.72"/><text x="210" y="200" text-anchor="middle" font-family="system-ui,Arial,sans-serif" font-size="13" font-weight="bold" fill="#16261c">${safe}</text></svg>`;
   return "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(svg);
-
 }
 
 const K_P = "vd_plants_v3", K_U = "vd_users_v3", K_PH = "vd_photos_v3", K_C = "vd_chat_v1";
@@ -270,12 +268,12 @@ tChat.onclick = () => openTab("chat");
 
 function readFileAsDataUrl(file, cb) { const r = new FileReader(); r.onload = () => cb(r.result); r.readAsDataURL(file); }
 
-const postPlantIn = document.getElementById("postPlantIn"), postImgFile = document.getElementById("postImgFile"), postImgUrl = document.getElementById("postImgUrl"), postVidFile = document.getElementById("postVidFile"), postVidUrl = document.getElementById("postVidUrl"), pubPostBtn = document.getElementById("pubPostBtn"), postsList = document.getElementById("postsList");
+const postPlantIn = document.getElementById("postPlantIn"), postImgFile = document.getElementById("postImgFile"), postImgUrl = document.getElementById("postImgUrl"), postVidFile = document.getElementById("postVidFile"), pubPostBtn = document.getElementById("pubPostBtn"), postsList = document.getElementById("postsList");
 
 postImgFile.onchange = () => { const f = postImgFile.files && postImgFile.files[0]; if (f) readFileAsDataUrl(f, res => { draftImg = res; postMsg.textContent = "Сүрөт тандалды."; }); };
-postVidFile.onchange = () => { const f = postVidFile.files && postVidFile.files[0]; if (f) readFileAsDataUrl(f, res => { draftVid = res; postMsg.textContent = "Видео тандалды."; }); }
+postVidFile.onchange = () => { const f = postVidFile.files && postVidFile.files[0]; if (f) readFileAsDataUrl(f, res => { draftVid = res; postMsg.textContent = "Видео тандалды."; }); };
+
 pubPostBtn.onclick = () => {
-  pubPostBtn.onclick = () => {
   const plantName = postPlantIn.value.trim();
   const imgSrc = draftImg || postImgUrl.value.trim();
   const vidSrc = draftVid || "";
@@ -292,7 +290,6 @@ pubPostBtn.onclick = () => {
   postPlantIn.value = ""; postImgFile.value = ""; postImgUrl.value = ""; postVidFile.value = ""; draftImg = ""; draftVid = "";
   postMsg.textContent = "Жүктөлдү."; renderChat();
 };
-
 
 function renderChat() {
   const posts = getPosts(); postsList.innerHTML = "";
