@@ -140,9 +140,9 @@
         <label class="photo-lbl">Сүрөт тандоо:</label>
         <input type="file" id="postImgFile" accept="image/*" style="font-size:12px" />
         <input class="in" id="postImgUrl" type="text" placeholder="Же сүрөттүн шилтемеси (URL)..." style="padding:9px 10px;font-size:12.5px" />
-        <label class="photo-lbl">Видео шилтемеси жана темасы (сөзсүз жазыңыз):</label>
-        <input class="in" id="postVidTitle" type="text" placeholder="Темасы (мис: Хлорофитумду сугаруу)..." style="padding:9px 10px;font-size:12.5px" />
+        <label class="photo-lbl">Видео шилтемеси жана темасы (шилтеме койгондо тема сөзсүз):</label>
         <input class="in" id="postVidUrl" type="url" placeholder="Видео шилтемеси (URL)..." style="padding:9px 10px;font-size:12.5px" />
+        <input class="in" id="postVidTitle" type="text" placeholder="Темасы (мис: Хлорофитумду сугаруу)..." style="padding:9px 10px;font-size:12.5px" />
         <button class="btn" id="pubPostBtn" type="button">Жүктөө</button>
         <div class="msg" id="postMsg"></div>
       </div>
@@ -289,12 +289,12 @@ pubPostBtn.onclick = () => {
   const vidTitle = postVidTitle.value.trim();
 
   if (vidUrl && !vidTitle) {
-    postMsg.textContent = "Видеонун темасын сөзсүз жазыңыз (мис: Хлорофитумду сугаруу).";
+    postMsg.textContent = "Видео шилтемесин койгондо сөзсүз тема жазыңыз (мис: Хлорофитумду сугаруу).";
     postVidTitle.focus();
     return;
   }
   if (!plantName && !imgSrc && !vidUrl && !vidTitle) {
-    postMsg.textContent = "Гүлдүн атын, сүрөт же видеонун темасы менен шилтемесин кошуңуз.";
+    postMsg.textContent = "Гүлдүн атын, сүрөт же видео шилтемеси менен темасын кошуңуз.";
     return;
   }
 
