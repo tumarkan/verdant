@@ -33,7 +33,15 @@
     .mini-act.del{border-color:#e0b4b4;color:#a61b1b}
     .err{display:none;color:#a61b1b;font-size:13px}
     .top{display:flex;justify-content:space-between;align-items:center;gap:8px;padding-bottom:10px;border-bottom:1px solid var(--ln);margin-bottom:12px}
-    .acc{font-size:14px;font-weight:700;color:var(--g);word-break:break-all}
+    .user-chip{display:flex;align-items:center;gap:8px;min-width:0;flex:1}
+    .av-sm{width:32px;height:32px;border-radius:50%;object-fit:cover;background:var(--g);color:#fff;font-size:13px;font-weight:700;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;border:1px solid var(--ll)}
+    .av-xs{width:22px;height:22px;border-radius:50%;object-fit:cover;background:var(--g);color:#fff;font-size:10.5px;font-weight:700;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;border:1px solid var(--ll)}
+    .av-lg{width:84px;height:84px;border-radius:50%;object-fit:cover;background:var(--g);color:#fff;font-size:28px;font-weight:700;display:inline-flex;align-items:center;justify-content:center;border:2px solid var(--ll);overflow:hidden}
+    .av-lg img,.av-sm img,.av-xs img{width:100%;height:100%;object-fit:cover;display:block}
+    .acc-wrap{display:flex;flex-direction:column;min-width:0}
+    .acc{font-size:14px;font-weight:700;color:var(--g);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .acc-sub{font-size:11px;color:var(--tm);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .top-btns{display:flex;gap:6px;flex-shrink:0}
     .sm{padding:7px 10px;border-radius:9px;border:1px solid var(--g);background:transparent;color:var(--g);font-size:12px;font-weight:600;cursor:pointer}
     .tabs{display:flex;gap:6px;margin-bottom:14px}
     .tab{flex:1;padding:9px 6px;border-radius:10px;border:1px solid var(--ln);background:var(--ib);font-size:12.5px;font-weight:600;cursor:pointer}
@@ -50,6 +58,7 @@
     .msg{font-size:12px;font-weight:600;color:var(--g);min-height:16px}
     .add{display:flex;gap:8px;margin-bottom:10px}
     .p-card{border:1px solid var(--ln);border-radius:14px;padding:14px;background:var(--ib)}
+    .prof-top{display:flex;flex-direction:column;align-items:center;gap:8px;margin-bottom:14px;text-align:center}
     .p-photo-box{width:100%;height:195px;border-radius:11px;overflow:hidden;background:#cfe3d3;display:flex;align-items:center;justify-content:center;margin-bottom:12px}
     .p-photo-box img{width:100%;height:100%;object-fit:cover;display:block}
     .p-name{font-size:20px;font-weight:700;color:var(--g);margin-bottom:6px}
@@ -62,6 +71,7 @@
     .post-box{display:flex;flex-direction:column;gap:8px;padding:12px;border-radius:12px;border:1px solid var(--ln);background:var(--ib);margin-bottom:14px}
     .post-card{display:flex;flex-direction:column;gap:8px;padding:12px;border-radius:12px;border:1px solid var(--ln);background:var(--ib)}
     .post-head{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:12px;color:var(--tm);font-weight:600}
+    .who-row{display:inline-flex;align-items:center;gap:6px;min-width:0}
     .post-act-btns{display:flex;gap:5px;flex-shrink:0}
     .post-plant{font-size:15px;font-weight:700;color:var(--g)}
     .post-edit-box{display:flex;flex-direction:column;gap:6px;padding:10px;border-radius:10px;background:var(--bg);border:1px solid var(--ln)}
@@ -108,9 +118,19 @@
 
   <section id="appSec" style="display:none">
     <div class="top">
-      <span class="acc" id="accLbl"></span>
-      <button class="sm" id="swBtn" type="button">Башка почта</button>
+      <div class="user-chip">
+        <span class="av-sm" id="topAvBox"></span>
+        <div class="acc-wrap">
+          <span class="acc" id="accLbl"></span>
+          <span class="acc-sub" id="accSubLbl"></span>
+        </div>
+      </div>
+      <div class="top-btns">
+        <button class="sm" id="profBtn" type="button">Профиль</button>
+        <button class="sm" id="swBtn" type="button">Чыгуу</button>
+      </div>
     </div>
+
     <div class="tabs" id="mainTabs">
       <button class="tab on" id="tSel" type="button">Белгиленгендер</button>
       <button class="tab" id="tCat" type="button">Каталог</button>
@@ -149,6 +169,29 @@
         <div class="msg" id="postMsg"></div>
       </div>
       <div class="list" id="postsList"></div>
+    </div>
+
+    <div id="profileView" style="display:none">
+      <div class="p-card">
+        <div class="prof-top">
+          <div class="av-lg" id="profAvBox"></div>
+          <div class="p-name" id="profPreviewName" style="margin-bottom:0"></div>
+          <div class="acc-sub" id="profAccInfo"></div>
+        </div>
+        <div class="photo-tools">
+          <label class="photo-lbl">Атыңыз:</label>
+          <input class="in" id="profNameIn" type="text" placeholder="Атыңызды жазыңыз..." style="padding:9px 10px;font-size:13px" />
+          <label class="photo-lbl">Аватар (телефондон сүрөт же шилтеме):</label>
+          <input type="file" id="profAvFile" accept="image/*" style="font-size:12px" />
+          <input class="in" id="profAvUrl" type="text" placeholder="Же аватардын шилтемеси (URL)..." style="padding:9px 10px;font-size:12.5px" />
+          <div style="display:flex;gap:8px">
+            <button class="btn" id="saveProfBtn" type="button" style="padding:10px">Профилди сактоо</button>
+            <button class="sm" id="clearAvBtn" type="button">Аватарды өчүрүү</button>
+          </div>
+          <div class="msg" id="profMsg"></div>
+        </div>
+        <button class="btn-out" id="backFromProfBtn" type="button">Артка кайтуу</button>
+      </div>
     </div>
 
     <div id="detailView" style="display:none">
@@ -200,8 +243,8 @@ function makeUniqueSvg(name) {
   return "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(svg);
 }
 
-const K_P = "vd_plants_v3", K_U = "vd_users_v3", K_PH = "vd_photos_v3", K_C = "vd_chat_v1";
-let cur = "", stepDelMode = false, prevTab = "sel", curDetailPlant = "", draftImg = "", editingPostId = null;
+const K_P = "vd_plants_v3", K_U = "vd_users_v3", K_PH = "vd_photos_v3", K_C = "vd_chat_v1", K_A = "vd_auth_v1", K_PR = "vd_profiles_v1";
+let cur = "", stepDelMode = false, prevTab = "sel", curDetailPlant = "", draftImg = "", draftAv = "", editingPostId = null;
 
 function readStore(key, fallback) {
   try { const v = localStorage.getItem(key); return v ? JSON.parse(v) : fallback; } catch (e) { return fallback; }
@@ -220,6 +263,40 @@ const setPhoto = (name, src) => { const p = getPhotos(); p[name] = src; writeSto
 const removePhoto = name => { const p = getPhotos(); delete p[name]; writeStore(K_PH, p); };
 const getPosts = () => readStore(K_C, []);
 const setPosts = v => writeStore(K_C, v);
+const getAuthMap = () => readStore(K_A, {});
+const setAuthMap = v => writeStore(K_A, v);
+const getAllProfiles = () => readStore(K_PR, {});
+const setAllProfiles = v => writeStore(K_PR, v);
+
+function getProfile(accKey) {
+  const k = (accKey || "").toLowerCase();
+  const map = getAllProfiles();
+  return map[k] || { name: "", avatar: "" };
+}
+
+function getDisplayName(accKey) {
+  const pr = getProfile(accKey);
+  return (pr.name && pr.name.trim()) ? pr.name.trim() : accKey;
+}
+
+function fillAvatarEl(el, accKey, fallbackName) {
+  el.innerHTML = "";
+  const pr = getProfile(accKey);
+  const labelText = (fallbackName || getDisplayName(accKey) || "?").trim();
+  const initial = labelText ? labelText.charAt(0).toUpperCase() : "?";
+  if (pr.avatar) {
+    const im = document.createElement("img");
+    im.src = pr.avatar;
+    im.alt = labelText;
+    im.onerror = () => {
+      el.innerHTML = "";
+      el.textContent = initial;
+    };
+    el.appendChild(im);
+  } else {
+    el.textContent = initial;
+  }
+}
 
 const togBtn = document.getElementById("togBtn");
 const passIn = document.getElementById("passIn");
@@ -228,11 +305,24 @@ const errTxt = document.getElementById("errTxt");
 const loginSec = document.getElementById("loginSec");
 const appSec = document.getElementById("appSec");
 const accLbl = document.getElementById("accLbl");
+const accSubLbl = document.getElementById("accSubLbl");
+const topAvBox = document.getElementById("topAvBox");
 const swBtn = document.getElementById("swBtn");
+const profBtn = document.getElementById("profBtn");
 const openBtn = document.getElementById("openBtn");
+
+function refreshTopUser() {
+  if (!cur) return;
+  const pr = getProfile(cur);
+  const dName = getDisplayName(cur);
+  accLbl.textContent = dName;
+  accSubLbl.textContent = pr.name && pr.name.trim() ? cur : "";
+  fillAvatarEl(topAvBox, cur, dName);
+}
 
 function lockToLogin() {
   cur = "";
+  draftAv = "";
   accIn.value = "";
   passIn.value = "";
   passIn.type = "password";
@@ -257,12 +347,24 @@ function doLogin() {
   const v = accIn.value.trim();
   const p = passIn.value.trim();
   if (!v || !p) {
+    errTxt.textContent = "Почта/телефон жана сыр сөздү жазыңыз.";
     errTxt.style.display = "block";
     return;
   }
+  const authMap = getAuthMap();
+  const key = v.toLowerCase();
+  if (authMap[key] && authMap[key] !== p) {
+    errTxt.textContent = "Бул аккаунт үчүн сыр сөз туура эмес.";
+    errTxt.style.display = "block";
+    return;
+  }
+  if (!authMap[key]) {
+    authMap[key] = p;
+    setAuthMap(authMap);
+  }
   errTxt.style.display = "none";
   cur = v;
-  accLbl.textContent = cur;
+  refreshTopUser();
   loginSec.style.display = "none";
   appSec.style.display = "block";
   openTab(getU(cur).owned.length ? "sel" : "cat");
@@ -275,22 +377,95 @@ passIn.onkeydown = e => { if (e.key === "Enter") { e.preventDefault(); doLogin()
 swBtn.onclick = lockToLogin;
 
 const tSel = document.getElementById("tSel"), tCat = document.getElementById("tCat"), tChat = document.getElementById("tChat");
-const selView = document.getElementById("selView"), catView = document.getElementById("catView"), chatView = document.getElementById("chatView"), detailView = document.getElementById("detailView"), mainTabs = document.getElementById("mainTabs");
-const msgTxt = document.getElementById("msgTxt"), postMsg = document.getElementById("postMsg");
+const selView = document.getElementById("selView"), catView = document.getElementById("catView"), chatView = document.getElementById("chatView"), profileView = document.getElementById("profileView"), detailView = document.getElementById("detailView"), mainTabs = document.getElementById("mainTabs");
+const msgTxt = document.getElementById("msgTxt"), postMsg = document.getElementById("postMsg"), profMsg = document.getElementById("profMsg");
+
+function hideAllSubViews() {
+  selView.style.display = "none";
+  catView.style.display = "none";
+  chatView.style.display = "none";
+  profileView.style.display = "none";
+  detailView.style.display = "none";
+}
 
 function openTab(t) {
   if (!cur) { lockToLogin(); return; }
-  msgTxt.textContent = ""; postMsg.textContent = "";
-  detailView.style.display = "none"; mainTabs.style.display = "flex";
+  msgTxt.textContent = ""; postMsg.textContent = ""; profMsg.textContent = "";
+  hideAllSubViews();
+  mainTabs.style.display = "flex";
   tSel.classList.toggle("on", t === "sel"); tCat.classList.toggle("on", t === "cat"); tChat.classList.toggle("on", t === "chat");
-  selView.style.display = t === "sel" ? "block" : "none"; catView.style.display = t === "cat" ? "block" : "none"; chatView.style.display = t === "chat" ? "block" : "none";
-  if (t === "sel") { prevTab = "sel"; renderSel(); }
-  else if (t === "cat") { prevTab = "cat"; renderCat(); }
-  else { renderChat(); }
+  if (t === "sel") { prevTab = "sel"; selView.style.display = "block"; renderSel(); }
+  else if (t === "cat") { prevTab = "cat"; catView.style.display = "block"; renderCat(); }
+  else { prevTab = "chat"; chatView.style.display = "block"; renderChat(); }
 }
 tSel.onclick = () => openTab("sel");
 tCat.onclick = () => openTab("cat");
 tChat.onclick = () => openTab("chat");
+
+const profAvBox = document.getElementById("profAvBox"), profPreviewName = document.getElementById("profPreviewName"), profAccInfo = document.getElementById("profAccInfo"), profNameIn = document.getElementById("profNameIn"), profAvFile = document.getElementById("profAvFile"), profAvUrl = document.getElementById("profAvUrl"), saveProfBtn = document.getElementById("saveProfBtn"), clearAvBtn = document.getElementById("clearAvBtn"), backFromProfBtn = document.getElementById("backFromProfBtn");
+
+function renderProfileEditor() {
+  const pr = getProfile(cur);
+  draftAv = pr.avatar || "";
+  profNameIn.value = pr.name || "";
+  profAvFile.value = "";
+  profAvUrl.value = pr.avatar && !pr.avatar.startsWith("data:image/") ? pr.avatar : "";
+  profPreviewName.textContent = getDisplayName(cur);
+  profAccInfo.textContent = cur;
+  fillAvatarEl(profAvBox, cur, getDisplayName(cur));
+}
+
+profBtn.onclick = () => {
+  if (!cur) { lockToLogin(); return; }
+  profMsg.textContent = "";
+  hideAllSubViews();
+  mainTabs.style.display = "none";
+  profileView.style.display = "block";
+  renderProfileEditor();
+};
+
+profAvFile.onchange = () => {
+  const f = profAvFile.files && profAvFile.files[0];
+  if (f) {
+    readFileAsDataUrl(f, res => {
+      draftAv = res;
+      profAvUrl.value = "";
+      profMsg.textContent = "Сүрөт тандалды. Сактоону басыңыз.";
+    });
+  }
+};
+
+saveProfBtn.onclick = () => {
+  if (!cur) return;
+  const typedName = profNameIn.value.trim();
+  const typedUrl = profAvUrl.value.trim();
+  const finalAvatar = typedUrl || draftAv || "";
+  const map = getAllProfiles();
+  map[cur.toLowerCase()] = { name: typedName, avatar: finalAvatar };
+  if (!writeStore(K_PR, map)) {
+    profMsg.textContent = "Сүрөт өтө чоң; башка сүрөт же шилтеме тандаңыз.";
+    return;
+  }
+  draftAv = finalAvatar;
+  refreshTopUser();
+  renderProfileEditor();
+  profMsg.textContent = "Атыңыз жана аватарыңыз сакталды.";
+};
+
+clearAvBtn.onclick = () => {
+  if (!cur) return;
+  const map = getAllProfiles();
+  const curPr = map[cur.toLowerCase()] || { name: "", avatar: "" };
+  curPr.avatar = "";
+  map[cur.toLowerCase()] = curPr;
+  setAllProfiles(map);
+  draftAv = "";
+  refreshTopUser();
+  renderProfileEditor();
+  profMsg.textContent = "Аватар өчүрүлдү.";
+};
+
+backFromProfBtn.onclick = () => openTab(prevTab);
 
 function readFileAsDataUrl(file, cb) { const r = new FileReader(); r.onload = () => cb(r.result); r.readAsDataURL(file); }
 
@@ -320,11 +495,11 @@ pubPostBtn.onclick = function () {
 
   const initialComments = [];
   if (vidTitle) {
-    initialComments.push({ who: cur, text: vidTitle });
+    initialComments.push({ who: cur, whoName: getDisplayName(cur), text: vidTitle });
   }
 
   const posts = getPosts();
-  const newPost = { id: Date.now().toString(), author: cur, plant: plantName || vidTitle || "Гүл", img: imgSrc, vidUrl: vidUrl, vidTitle: vidTitle, comments: initialComments };
+  const newPost = { id: Date.now().toString(), author: cur, authorName: getDisplayName(cur), plant: plantName || vidTitle || "Гүл", img: imgSrc, vidUrl: vidUrl, vidTitle: vidTitle, comments: initialComments };
   posts.unshift(newPost);
   while (!writeStore(K_C, posts)) {
     if (posts.length <= 1) {
@@ -343,7 +518,15 @@ function renderChat() {
   posts.forEach(p => {
     const card = document.createElement("div"); card.className = "post-card";
     const head = document.createElement("div"); head.className = "post-head";
-    const authorSpan = document.createElement("span"); authorSpan.textContent = p.author;
+
+    const whoRow = document.createElement("div"); whoRow.className = "who-row";
+    const avEl = document.createElement("span"); avEl.className = "av-xs";
+    const resolvedAuthorName = (p.author && p.author.toLowerCase() === cur.toLowerCase())
+      ? getDisplayName(cur)
+      : (p.authorName || p.author);
+    fillAvatarEl(avEl, p.author, resolvedAuthorName);
+    const authorSpan = document.createElement("span"); authorSpan.textContent = resolvedAuthorName;
+    whoRow.append(avEl, authorSpan);
 
     const actBtns = document.createElement("div"); actBtns.className = "post-act-btns";
     const editPostBtn = document.createElement("button"); editPostBtn.type = "button"; editPostBtn.className = "mini-act"; editPostBtn.textContent = "Оңдоо";
@@ -360,7 +543,7 @@ function renderChat() {
       renderChat();
     };
     actBtns.append(editPostBtn, delPostBtn);
-    head.append(authorSpan, actBtns);
+    head.append(whoRow, actBtns);
 
     const title = document.createElement("div"); title.className = "post-plant"; title.textContent = p.plant;
     card.append(head, title);
@@ -478,7 +661,15 @@ function renderChat() {
     (p.comments || []).forEach((c, idx) => {
       const ci = document.createElement("div"); ci.className = "cmt-item";
       const topLine = document.createElement("div"); topLine.className = "cmt-top";
-      const who = document.createElement("span"); who.className = "cmt-who"; who.textContent = c.who;
+
+      const cWhoRow = document.createElement("div"); cWhoRow.className = "who-row";
+      const cAv = document.createElement("span"); cAv.className = "av-xs";
+      const resolvedCmtName = (c.who && c.who.toLowerCase() === cur.toLowerCase())
+        ? getDisplayName(cur)
+        : (c.whoName || c.who);
+      fillAvatarEl(cAv, c.who, resolvedCmtName);
+      const who = document.createElement("span"); who.className = "cmt-who"; who.textContent = resolvedCmtName;
+      cWhoRow.append(cAv, who);
 
       const btns = document.createElement("div"); btns.className = "cmt-btns";
       const editBtn = document.createElement("button"); editBtn.type = "button"; editBtn.className = "mini-act"; editBtn.textContent = "Оңдоо";
@@ -538,7 +729,7 @@ function renderChat() {
       };
 
       btns.append(editBtn, delCmtBtn);
-      topLine.append(who, btns);
+      topLine.append(cWhoRow, btns);
       ci.append(topLine, bodyWrap);
       cBox.appendChild(ci);
     });
@@ -549,7 +740,7 @@ function renderChat() {
     const sendCmt = () => {
       const txt = cIn.value.trim(); if (!txt) return;
       const all = getPosts(), target = all.find(x => x.id === p.id);
-      if (target) { target.comments = target.comments || []; target.comments.push({ who: cur, text: txt }); setPosts(all); renderChat(); }
+      if (target) { target.comments = target.comments || []; target.comments.push({ who: cur, whoName: getDisplayName(cur), text: txt }); setPosts(all); renderChat(); }
     };
     cBtn.onclick = sendCmt; cIn.onkeydown = e => { if (e.key === "Enter") { e.preventDefault(); sendCmt(); } };
     cForm.append(cIn, cBtn); card.append(cBox, cForm); postsList.appendChild(card);
@@ -565,7 +756,7 @@ function renderPhoto(name) {
 }
 
 function openPlantDetail(name) {
-  curDetailPlant = name; selView.style.display = "none"; catView.style.display = "none"; chatView.style.display = "none";
+  curDetailPlant = name; hideAllSubViews();
   mainTabs.style.display = "none"; detailView.style.display = "block"; photoMsg.textContent = ""; photoFileIn.value = "";
   photoUrlIn.value = getPhotos()[name] && !getPhotos()[name].startsWith("data:image/") ? getPhotos()[name] : "";
   const prof = PLANT_PROFILES[name] || { bio: name + " — үйдө өстүрүүгө ылайыктуу кооз өсүмдүк.", traits: [name + " өзүнө мүнөздүү формада жана түстө өсөт", "Жарык жана сугаруу режими туура сакталса жакшы өнүгөт"] };
