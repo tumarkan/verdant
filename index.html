@@ -65,7 +65,7 @@
     .post-plant{font-size:15px;font-weight:700;color:var(--g)}
     .post-media{width:100%;border-radius:10px;max-height:240px;object-fit:cover;background:#cfe3d3}
     .post-vid{width:100%;border-radius:10px;max-height:240px;background:#16261c}
-    .vid-link{display:inline-flex;align-items:center;justify-content:center;padding:9px 12px;border-radius:10px;background:var(--bg);border:1px solid var(--ln);color:var(--g);font-size:13px;font-weight:600;text-decoration:none;word-break:break-all}
+    .vid-link{display:inline-flex;align-items:center;justify-content:center;padding:10px 12px;border-radius:10px;background:var(--bg);border:1px solid var(--ll);color:var(--g);font-size:13.5px;font-weight:700;text-decoration:none}
     .cmt-list{display:flex;flex-direction:column;gap:6px;padding-top:8px;border-top:1px solid var(--ln)}
     .cmt-item{display:flex;flex-direction:column;gap:5px;font-size:13px;padding:7px 9px;border-radius:8px;background:var(--bg);color:var(--td)}
     .cmt-top{display:flex;justify-content:space-between;align-items:center;gap:6px}
@@ -135,12 +135,13 @@
 
     <div id="chatView" style="display:none">
       <div class="post-box">
-        <div class="photo-lbl">Гүл жүктөө (сүрөт же видео шилтемеси)</div>
+        <div class="photo-lbl">Гүл жүктөө (сүрөт же темалуу видео шилтемеси)</div>
         <input class="in" id="postPlantIn" type="text" placeholder="Гүлдүн аты (мис: Хлорофитум)" />
         <label class="photo-lbl">Сүрөт тандоо:</label>
         <input type="file" id="postImgFile" accept="image/*" style="font-size:12px" />
         <input class="in" id="postImgUrl" type="text" placeholder="Же сүрөттүн шилтемеси (URL)..." style="padding:9px 10px;font-size:12.5px" />
-        <label class="photo-lbl">Видео шилтемеси:</label>
+        <label class="photo-lbl">Видео шилтемеси жана темасы (сөзсүз жазыңыз):</label>
+        <input class="in" id="postVidTitle" type="text" placeholder="Темасы (мис: Хлорофитумду сугаруу)..." style="padding:9px 10px;font-size:12.5px" />
         <input class="in" id="postVidUrl" type="url" placeholder="Видео шилтемеси (URL)..." style="padding:9px 10px;font-size:12.5px" />
         <button class="btn" id="pubPostBtn" type="button">Жүктөө</button>
         <div class="msg" id="postMsg"></div>
@@ -273,7 +274,7 @@ tChat.onclick = () => openTab("chat");
 
 function readFileAsDataUrl(file, cb) { const r = new FileReader(); r.onload = () => cb(r.result); r.readAsDataURL(file); }
 
-const postPlantIn = document.getElementById("postPlantIn"), postImgFile = document.getElementById("postImgFile"), postImgUrl = document.getElementById("postImgUrl"), postVidUrl = document.getElementById("postVidUrl"), pubPostBtn = document.getElementById("pubPostBtn"), postsList = document.getElementById("postsList");
+const postPlantIn = document.getElementById("postPlantIn"), postImgFile = document.getElementById("postImgFile"), postImgUrl = document.getElementById("postImgUrl"), postVidUrl = document.getElementById("postVidUrl"), postVidTitle = document.getElementById("postVidTitle"), pubPostBtn = document.getElementById("pubPostBtn"), postsList = document.getElementById("postsList");
 
 postImgFile.onchange = () => { const f = postImgFile.files && postImgFile.files[0]; if (f) readFileAsDataUrl(f, res => { draftImg = res; postMsg.textContent = "Сүрөт тандалды."; }); };
 
@@ -285,9 +286,25 @@ pubPostBtn.onclick = () => {
   const plantName = postPlantIn.value.trim();
   const imgSrc = draftImg || postImgUrl.value.trim();
   const vidUrl = postVidUrl.value.trim();
-  if (!plantName && !imgSrc && !vidUrl) { postMsg.textContent = "Гүлдүн атын, сүрөт же видео шилтемесин кошуңуз."; return; }
+  const vidTitle = postVidTitle.value.trim();
+
+  if (vidUrl && !vidTitle) {
+    postMsg.textContent = "Видеонун темасын сөзсүз жазыңыз (мис: Хлорофитумду сугаруу).";
+    postVidTitle.focus();
+    return;
+  }
+  if (!plantName && !imgSrc && !vidUrl && !vidTitle) {
+    postMsg.textContent = "Гүлдүн атын, сүрөт же видеонун темасы менен шилтемесин кошуңуз.";
+    return;
+  }
+
+  const initialComments = [];
+  if (vidTitle) {
+    initialComments.push({ who: cur, text: vidTitle });
+  }
+
   const posts = getPosts();
-  const newPost = { id: Date.now().toString(), author: cur, plant: plantName || "Гүл", img: imgSrc, vidUrl: vidUrl, comments: [] };
+  const newPost = { id: Date.now().toString(), author: cur, plant: plantName || vidTitle || "Гүл", img: imgSrc, vidUrl: vidUrl, vidTitle: vidTitle, comments: initialComments };
   posts.unshift(newPost);
   while (!writeStore(K_C, posts)) {
     if (posts.length <= 1) {
@@ -296,7 +313,7 @@ pubPostBtn.onclick = () => {
     }
     posts.pop();
   }
-  postPlantIn.value = ""; postImgFile.value = ""; postImgUrl.value = ""; postVidUrl.value = ""; draftImg = "";
+  postPlantIn.value = ""; postImgFile.value = ""; postImgUrl.value = ""; postVidUrl.value = ""; postVidTitle.value = ""; draftImg = "";
   postMsg.textContent = "Жүктөлдү."; renderChat();
 };
 
@@ -328,21 +345,23 @@ function renderChat() {
     }
 
     const videoSource = p.vidUrl || p.vid || "";
+    const labelText = p.vidTitle || p.plant || "Видео";
     if (videoSource) {
       if (videoSource.startsWith("data:video/") || isDirectVideoUrl(videoSource)) {
+        const cap = document.createElement("div"); cap.className = "photo-lbl"; cap.textContent = "▶ " + labelText;
         const vd = document.createElement("video");
         vd.className = "post-vid";
         vd.src = videoSource;
         vd.controls = true;
         vd.playsInline = true;
-        card.appendChild(vd);
+        card.append(cap, vd);
       } else {
         const a = document.createElement("a");
         a.className = "vid-link";
         a.href = videoSource;
         a.target = "_blank";
         a.rel = "noopener noreferrer";
-        a.textContent = "Видео шилтемесин ачуу: " + videoSource;
+        a.textContent = "▶ " + labelText;
         card.appendChild(a);
       }
     }
