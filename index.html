@@ -71,7 +71,13 @@
     .p-traits li::before{content:"• ";color:var(--g);font-weight:700}
     .photo-tools{display:flex;flex-direction:column;gap:8px;padding:10px;border-radius:10px;border:1px dashed var(--ln);background:var(--bg);margin-bottom:12px}
     .photo-lbl{font-size:12px;font-weight:700;color:var(--g)}
-    .post-box{display:flex;flex-direction:column;gap:8px;padding:12px;border-radius:12px;border:1px solid var(--ln);background:var(--ib);margin-bottom:14px}
+    .post-box{display:flex;flex-direction:column;gap:8px;padding:12px;border-radius:12px;border:1px solid var(--ln);background:var(--ib);margin-bottom:10px}
+    .flt-box{display:flex;flex-direction:column;gap:8px;padding:10px 12px;border-radius:12px;border:1px solid var(--ln);background:var(--ib);margin-bottom:12px}
+    .flt-row{display:flex;gap:6px;align-items:center}
+    .flt-pill{flex:1;padding:7px 8px;border-radius:9px;border:1px solid var(--ln);background:var(--bg);color:var(--td);font-size:12px;font-weight:600;cursor:pointer}
+    .flt-pill.on{background:var(--g);color:#fff;border-color:var(--g)}
+    .vid-bar{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 10px;border-radius:10px;background:var(--bg);border:1px solid var(--ll)}
+    .vid-cap{font-size:12.5px;font-weight:700;color:var(--g);min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
     .post-card{display:flex;flex-direction:column;gap:8px;padding:12px;border-radius:12px;border:1px solid var(--ln);background:var(--ib)}
     .post-head{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:12px;color:var(--tm);font-weight:600}
     .who-row{display:inline-flex;align-items:center;gap:6px;min-width:0}
@@ -175,6 +181,18 @@
         <button class="btn" id="pubPostBtn" type="button">Жүктөө</button>
         <div class="msg" id="postMsg"></div>
       </div>
+
+      <div class="flt-box">
+        <div class="flt-row">
+          <input class="in" id="chatSearchIn" type="text" placeholder="Тема же гүл боюнча издөө..." style="padding:8px 10px;font-size:12.5px" />
+          <button class="sm" id="resetChatFltBtn" type="button">Тазалоо</button>
+        </div>
+        <div class="flt-row">
+          <button class="flt-pill on" id="fltAllBtn" type="button">Баары</button>
+          <button class="flt-pill" id="fltVidBtn" type="button">▶ Видео барлар</button>
+        </div>
+      </div>
+
       <div class="list" id="postsList"></div>
     </div>
 
@@ -252,7 +270,7 @@ function makeUniqueSvg(name) {
 }
 
 const K_P = "vd_plants_v3", K_U = "vd_users_v3", K_PH = "vd_photos_v3", K_C = "vd_chat_v1", K_A = "vd_auth_v1", K_PR = "vd_profiles_v1", K_L = "vd_login_views_v1";
-let cur = "", stepDelMode = false, prevTab = "sel", curDetailPlant = "", draftImg = "", draftAv = "", editingPostId = null;
+let cur = "", stepDelMode = false, prevTab = "sel", curDetailPlant = "", draftImg = "", draftAv = "", editingPostId = null, chatFilterMode = "all", chatSearchQuery = "";
 
 function readStore(key, fallback) {
   try { const v = localStorage.getItem(key); return v ? JSON.parse(v) : fallback; } catch (e) { return fallback; }
@@ -312,6 +330,20 @@ function bumpPostViews(postId) {
     setPosts(all);
     renderChat();
   }
+}
+
+function copyTextFallback(text) {
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text).catch(() => {});
+  }
+  const ta = document.createElement("textarea");
+  ta.value = text;
+  ta.style.position = "fixed";
+  ta.style.opacity = "0";
+  document.body.appendChild(ta);
+  ta.select();
+  try { document.execCommand("copy"); } catch (e) {}
+  ta.remove();
 }
 
 function getProfile(accKey) {
@@ -525,7 +557,35 @@ backFromProfBtn.onclick = () => openTab(prevTab);
 
 function readFileAsDataUrl(file, cb) { const r = new FileReader(); r.onload = () => cb(r.result); r.readAsDataURL(file); }
 
-const postPlantIn = document.getElementById("postPlantIn"), postImgFile = document.getElementById("postImgFile"), postImgUrl = document.getElementById("postImgUrl"), postVidUrl = document.getElementById("postVidUrl"), postVidTitle = document.getElementById("postVidTitle"), pubPostBtn = document.getElementById("pubPostBtn"), postsList = document.getElementById("postsList");
+const postPlantIn = document.getElementById("postPlantIn"), postImgFile = document.getElementById("postImgFile"), postImgUrl = document.getElementById("postImgUrl"), postVidUrl = document.getElementById("postVidUrl"), postVidTitle = document.getElementById("postVidTitle"), pubPostBtn = document.getElementById("pubPostBtn"), postsList = document.getElementById("postsList"), chatSearchIn = document.getElementById("chatSearchIn"), resetChatFltBtn = document.getElementById("resetChatFltBtn"), fltAllBtn = document.getElementById("fltAllBtn"), fltVidBtn = document.getElementById("fltVidBtn");
+
+chatSearchIn.oninput = () => {
+  chatSearchQuery = chatSearchIn.value.trim().toLowerCase();
+  renderChat();
+};
+
+resetChatFltBtn.onclick = () => {
+  chatSearchIn.value = "";
+  chatSearchQuery = "";
+  chatFilterMode = "all";
+  fltAllBtn.classList.add("on");
+  fltVidBtn.classList.remove("on");
+  renderChat();
+};
+
+fltAllBtn.onclick = () => {
+  chatFilterMode = "all";
+  fltAllBtn.classList.add("on");
+  fltVidBtn.classList.remove("on");
+  renderChat();
+};
+
+fltVidBtn.onclick = () => {
+  chatFilterMode = "video";
+  fltVidBtn.classList.add("on");
+  fltAllBtn.classList.remove("on");
+  renderChat();
+};
 
 postImgFile.onchange = () => { const f = postImgFile.files && postImgFile.files[0]; if (f) readFileAsDataUrl(f, res => { draftImg = res; postMsg.textContent = "Сүрөт тандалды."; }); };
 
@@ -587,9 +647,31 @@ function renderChat() {
   });
   if (changed) setPosts(rawPosts);
 
-  const posts = getPosts();
+  const allPosts = getPosts();
+  const posts = allPosts.filter(p => {
+    const vSrc = p.vidUrl || p.vid || "";
+    if (chatFilterMode === "video" && !vSrc) return false;
+    if (chatSearchQuery) {
+      const hay = [
+        p.plant || "",
+        p.vidTitle || "",
+        p.authorName || "",
+        p.author || "",
+        ...(Array.isArray(p.comments) ? p.comments.map(c => c.text || "") : [])
+      ].join(" ").toLowerCase();
+      if (!hay.includes(chatSearchQuery)) return false;
+    }
+    return true;
+  });
+
   postsList.innerHTML = "";
-  if (!posts.length) { postsList.innerHTML = '<div class="empty">Азырынча жүктөлгөн гүлдөр жок.</div>'; return; }
+  if (!posts.length) {
+    postsList.innerHTML = allPosts.length
+      ? '<div class="empty">Изделген тема же видео табылган жок.</div>'
+      : '<div class="empty">Азырынча жүктөлгөн гүлдөр жок.</div>';
+    return;
+  }
+
   posts.forEach(p => {
     const card = document.createElement("div"); card.className = "post-card";
     const head = document.createElement("div"); head.className = "post-head";
@@ -716,15 +798,25 @@ function renderChat() {
     const videoSource = p.vidUrl || p.vid || "";
     const labelText = p.vidTitle || p.plant || "Видео";
     if (videoSource) {
+      const vBar = document.createElement("div"); vBar.className = "vid-bar";
+      const vCap = document.createElement("span"); vCap.className = "vid-cap"; vCap.textContent = "Тема: " + labelText;
+      const copyBtn = document.createElement("button"); copyBtn.type = "button"; copyBtn.className = "mini-act"; copyBtn.textContent = "Шилтемени көчүрүү";
+      copyBtn.onclick = () => {
+        copyTextFallback(videoSource);
+        postMsg.textContent = "Видео шилтемеси көчүрүлдү.";
+        bumpPostViews(p.id);
+      };
+      vBar.append(vCap, copyBtn);
+      card.appendChild(vBar);
+
       if (videoSource.startsWith("data:video/") || isDirectVideoUrl(videoSource)) {
-        const cap = document.createElement("div"); cap.className = "photo-lbl"; cap.textContent = "▶ " + labelText;
         const vd = document.createElement("video");
         vd.className = "post-vid";
         vd.src = videoSource;
         vd.controls = true;
         vd.playsInline = true;
         vd.onplay = () => bumpPostViews(p.id);
-        card.append(cap, vd);
+        card.appendChild(vd);
       } else {
         const a = document.createElement("a");
         a.className = "vid-link";
