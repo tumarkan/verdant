@@ -88,9 +88,12 @@
     .post-caption-txt{font-size:13.5px;line-height:1.5;color:var(--td);white-space:pre-line}
     .media-overlay-wrap{position:relative;border-radius:12px;overflow:hidden;background:#16261c}
     .post-media-over{width:100%;min-height:240px;max-height:360px;object-fit:cover;display:block;cursor:pointer}
-    .media-text-overlay{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;padding:16px 14px;background:linear-gradient(to top,rgba(12,22,16,0.88) 0%,rgba(12,22,16,0.45) 52%,rgba(12,22,16,0.08) 100%);pointer-events:none}
-    .over-title{color:#fff;font-size:19px;font-weight:800;line-height:1.25;text-shadow:0 2px 8px rgba(0,0,0,0.65);margin-bottom:6px}
-    .over-para{color:#f2f8f4;font-size:13px;line-height:1.45;white-space:pre-line;text-shadow:0 1px 6px rgba(0,0,0,0.75);border-left:3px solid #6ad18c;padding-left:9px}
+    .media-text-overlay{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:18px 16px;background:rgba(12,22,16,0.48);pointer-events:none}
+    .media-text-overlay.pos-bottom{justify-content:flex-end;align-items:flex-start;text-align:left;background:linear-gradient(to top,rgba(12,22,16,0.88) 0%,rgba(12,22,16,0.45) 52%,rgba(12,22,16,0.08) 100%)}
+    .media-text-overlay.pos-top{justify-content:flex-start;align-items:flex-start;text-align:left;background:linear-gradient(to bottom,rgba(12,22,16,0.88) 0%,rgba(12,22,16,0.45) 52%,rgba(12,22,16,0.08) 100%)}
+    .over-title{color:#fff;font-size:20px;font-weight:800;line-height:1.25;text-shadow:0 2px 10px rgba(0,0,0,0.75);margin-bottom:8px}
+    .over-para{color:#f2f8f4;font-size:13.5px;line-height:1.45;white-space:pre-line;text-shadow:0 1px 8px rgba(0,0,0,0.85);background:rgba(12,22,16,0.45);padding:8px 12px;border-radius:10px;border:1px solid rgba(106,209,140,0.45)}
+    .media-text-overlay.pos-bottom .over-para,.media-text-overlay.pos-top .over-para{background:none;border:none;border-left:3px solid #6ad18c;border-radius:0;padding:0 0 0 9px}
     .post-edit-box{display:flex;flex-direction:column;gap:6px;padding:10px;border-radius:10px;background:var(--bg);border:1px solid var(--ln)}
     .post-media{width:100%;border-radius:10px;max-height:240px;object-fit:cover;background:#cfe3d3;cursor:pointer}
     .post-vid{width:100%;border-radius:10px;max-height:240px;background:#16261c}
@@ -177,9 +180,15 @@
 
     <div id="chatView" style="display:none">
       <div class="post-box">
-        <div class="photo-lbl">Пост жүктөө (сүрөттүн үстүнө тема жана абзац менен)</div>
+        <div class="photo-lbl">Пост жүктөө (сүрөттүн ортосуна тема жана абзац менен)</div>
         <input class="in" id="postPlantIn" type="text" placeholder="Баш тема / Гүлдүн аты (мис: Хлорофитум)" />
         <textarea class="ta" id="postParaIn" placeholder="Абзац / Сүрөттүн үстүнө чыга турган текст..."></textarea>
+        <label class="photo-lbl">Тексттин сүрөттөгү орду:</label>
+        <select class="in" id="postPosIn" style="padding:9px 10px;font-size:13px">
+          <option value="center" selected>Сүрөттүн ортосуна</option>
+          <option value="bottom">Сүрөттүн ылдый жагына</option>
+          <option value="top">Сүрөттүн жогору жагына</option>
+        </select>
         <label class="photo-lbl">Сүрөт тандоо:</label>
         <input type="file" id="postImgFile" accept="image/*" style="font-size:12px" />
         <input class="in" id="postImgUrl" type="text" placeholder="Же сүрөттүн шилтемеси (URL)..." style="padding:9px 10px;font-size:12.5px" />
@@ -565,7 +574,7 @@ backFromProfBtn.onclick = () => openTab(prevTab);
 
 function readFileAsDataUrl(file, cb) { const r = new FileReader(); r.onload = () => cb(r.result); r.readAsDataURL(file); }
 
-const postPlantIn = document.getElementById("postPlantIn"), postParaIn = document.getElementById("postParaIn"), postImgFile = document.getElementById("postImgFile"), postImgUrl = document.getElementById("postImgUrl"), postVidUrl = document.getElementById("postVidUrl"), postVidTitle = document.getElementById("postVidTitle"), pubPostBtn = document.getElementById("pubPostBtn"), postsList = document.getElementById("postsList"), chatSearchIn = document.getElementById("chatSearchIn"), resetChatFltBtn = document.getElementById("resetChatFltBtn"), fltAllBtn = document.getElementById("fltAllBtn"), fltVidBtn = document.getElementById("fltVidBtn");
+const postPlantIn = document.getElementById("postPlantIn"), postParaIn = document.getElementById("postParaIn"), postPosIn = document.getElementById("postPosIn"), postImgFile = document.getElementById("postImgFile"), postImgUrl = document.getElementById("postImgUrl"), postVidUrl = document.getElementById("postVidUrl"), postVidTitle = document.getElementById("postVidTitle"), pubPostBtn = document.getElementById("pubPostBtn"), postsList = document.getElementById("postsList"), chatSearchIn = document.getElementById("chatSearchIn"), resetChatFltBtn = document.getElementById("resetChatFltBtn"), fltAllBtn = document.getElementById("fltAllBtn"), fltVidBtn = document.getElementById("fltVidBtn");
 
 chatSearchIn.oninput = () => {
   chatSearchQuery = chatSearchIn.value.trim().toLowerCase();
@@ -604,6 +613,7 @@ function isDirectVideoUrl(url) {
 pubPostBtn.onclick = function () {
   const plantName = postPlantIn.value.trim();
   const paraText = postParaIn.value.trim();
+  const textPos = postPosIn.value || "center";
   const imgSrc = draftImg || postImgUrl.value.trim();
   const vidUrl = postVidUrl.value.trim();
   const vidTitle = postVidTitle.value.trim();
@@ -624,7 +634,7 @@ pubPostBtn.onclick = function () {
   }
 
   const posts = getPosts();
-  const newPost = { id: Date.now().toString(), author: cur, authorName: getDisplayName(cur), plant: plantName || vidTitle || "Гүл", para: paraText, img: imgSrc, vidUrl: vidUrl, vidTitle: vidTitle, views: 1, comments: initialComments };
+  const newPost = { id: Date.now().toString(), author: cur, authorName: getDisplayName(cur), plant: plantName || vidTitle || "Гүл", para: paraText, pos: textPos, img: imgSrc, vidUrl: vidUrl, vidTitle: vidTitle, views: 1, comments: initialComments };
   posts.unshift(newPost);
   while (!writeStore(K_C, posts)) {
     if (posts.length <= 1) {
@@ -633,7 +643,7 @@ pubPostBtn.onclick = function () {
     }
     posts.pop();
   }
-  postPlantIn.value = ""; postParaIn.value = ""; postImgFile.value = ""; postImgUrl.value = ""; postVidUrl.value = ""; postVidTitle.value = ""; draftImg = "";
+  postPlantIn.value = ""; postParaIn.value = ""; postPosIn.value = "center"; postImgFile.value = ""; postImgUrl.value = ""; postVidUrl.value = ""; postVidTitle.value = ""; draftImg = "";
   postMsg.textContent = "Жүктөлдү."; renderChat();
 };
 
@@ -743,6 +753,18 @@ function renderChat() {
       paraEditIn.placeholder = "Абзац / Сүрөттүн үстүнө чыга турган текст...";
       paraEditIn.style.minHeight = "56px";
 
+      const posEditIn = document.createElement("select");
+      posEditIn.className = "in";
+      posEditIn.style.padding = "8px 10px";
+      posEditIn.style.fontSize = "12.5px";
+      [["center","Сүрөттүн ортосуна"],["bottom","Сүрөттүн ылдый жагына"],["top","Сүрөттүн жогору жагына"]].forEach(([val, lbl]) => {
+        const opt = document.createElement("option");
+        opt.value = val;
+        opt.textContent = lbl;
+        if ((p.pos || "center") === val) opt.selected = true;
+        posEditIn.appendChild(opt);
+      });
+
       const vidTitleEditIn = document.createElement("input");
       vidTitleEditIn.className = "in";
       vidTitleEditIn.type = "text";
@@ -782,6 +804,7 @@ function renderChat() {
       savePostBtn.onclick = () => {
         const nextPlant = plantEditIn.value.trim();
         const nextPara = paraEditIn.value.trim();
+        const nextPos = posEditIn.value || "center";
         const nextVidTitle = vidTitleEditIn.value.trim();
         const nextVidUrl = vidUrlEditIn.value.trim();
         if (nextVidUrl.length > 0 && nextVidTitle.length === 0) {
@@ -798,6 +821,7 @@ function renderChat() {
         if (target) {
           target.plant = nextPlant || nextVidTitle || "Гүл";
           target.para = nextPara;
+          target.pos = nextPos;
           target.vidTitle = nextVidTitle;
           target.vidUrl = nextVidUrl;
           delete target.vid;
@@ -809,7 +833,7 @@ function renderChat() {
       };
 
       saveRow.append(savePostBtn, cancelPostBtn);
-      editBox.append(plantEditIn, paraEditIn, vidTitleEditIn, vidUrlEditIn, editMsg, saveRow);
+      editBox.append(plantEditIn, paraEditIn, posEditIn, vidTitleEditIn, vidUrlEditIn, editMsg, saveRow);
       card.appendChild(editBox);
     }
 
@@ -831,7 +855,9 @@ function renderChat() {
         }
       };
 
-      const ov = document.createElement("div"); ov.className = "media-text-overlay";
+      const posMode = p.pos || "center";
+      const ov = document.createElement("div");
+      ov.className = "media-text-overlay" + (posMode === "bottom" ? " pos-bottom" : posMode === "top" ? " pos-top" : "");
       const ovTitle = document.createElement("div"); ovTitle.className = "over-title"; ovTitle.textContent = p.plant;
       ov.appendChild(ovTitle);
 
