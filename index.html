@@ -23,6 +23,7 @@
     .form,.list,.stack{display:flex;flex-direction:column;gap:10px}
     .in-box{position:relative}
     .in{width:100%;padding:12px;border-radius:11px;border:1px solid var(--ln);background:var(--ib);color:var(--td);font-size:14px;outline:none}
+    .ta{width:100%;padding:10px 12px;border-radius:11px;border:1px solid var(--ln);background:var(--ib);color:var(--td);font-size:13px;outline:none;resize:vertical;min-height:66px;font-family:inherit;line-height:1.45}
     .toggle{position:absolute;right:10px;top:50%;transform:translateY(-50%);background:none;border:none;color:var(--tm);font-size:12px;font-weight:600;cursor:pointer}
     .btn{width:100%;padding:12px;border:none;border-radius:11px;background:var(--g);color:#fff;font-size:14px;font-weight:600;cursor:pointer}
     .btn:hover{background:var(--gh)}
@@ -84,6 +85,12 @@
     .post-act-btns{display:flex;align-items:center;gap:5px;flex-shrink:0}
     .eye-cnt{display:inline-flex;align-items:center;gap:3px;padding:2px 7px;border-radius:999px;background:var(--bg);border:1px solid var(--ln);color:var(--g);font-size:11px;font-weight:700;white-space:nowrap}
     .post-plant{font-size:15px;font-weight:700;color:var(--g)}
+    .post-caption-txt{font-size:13.5px;line-height:1.5;color:var(--td);white-space:pre-line}
+    .media-overlay-wrap{position:relative;border-radius:12px;overflow:hidden;background:#16261c}
+    .post-media-over{width:100%;min-height:240px;max-height:360px;object-fit:cover;display:block;cursor:pointer}
+    .media-text-overlay{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;padding:16px 14px;background:linear-gradient(to top,rgba(12,22,16,0.88) 0%,rgba(12,22,16,0.45) 52%,rgba(12,22,16,0.08) 100%);pointer-events:none}
+    .over-title{color:#fff;font-size:19px;font-weight:800;line-height:1.25;text-shadow:0 2px 8px rgba(0,0,0,0.65);margin-bottom:6px}
+    .over-para{color:#f2f8f4;font-size:13px;line-height:1.45;white-space:pre-line;text-shadow:0 1px 6px rgba(0,0,0,0.75);border-left:3px solid #6ad18c;padding-left:9px}
     .post-edit-box{display:flex;flex-direction:column;gap:6px;padding:10px;border-radius:10px;background:var(--bg);border:1px solid var(--ln)}
     .post-media{width:100%;border-radius:10px;max-height:240px;object-fit:cover;background:#cfe3d3;cursor:pointer}
     .post-vid{width:100%;border-radius:10px;max-height:240px;background:#16261c}
@@ -170,8 +177,9 @@
 
     <div id="chatView" style="display:none">
       <div class="post-box">
-        <div class="photo-lbl">Гүл жүктөө (сүрөт же темалуу видео шилтемеси)</div>
-        <input class="in" id="postPlantIn" type="text" placeholder="Гүлдүн аты (мис: Хлорофитум)" />
+        <div class="photo-lbl">Пост жүктөө (сүрөттүн үстүнө тема жана абзац менен)</div>
+        <input class="in" id="postPlantIn" type="text" placeholder="Баш тема / Гүлдүн аты (мис: Хлорофитум)" />
+        <textarea class="ta" id="postParaIn" placeholder="Абзац / Сүрөттүн үстүнө чыга турган текст..."></textarea>
         <label class="photo-lbl">Сүрөт тандоо:</label>
         <input type="file" id="postImgFile" accept="image/*" style="font-size:12px" />
         <input class="in" id="postImgUrl" type="text" placeholder="Же сүрөттүн шилтемеси (URL)..." style="padding:9px 10px;font-size:12.5px" />
@@ -184,7 +192,7 @@
 
       <div class="flt-box">
         <div class="flt-row">
-          <input class="in" id="chatSearchIn" type="text" placeholder="Тема же гүл боюнча издөө..." style="padding:8px 10px;font-size:12.5px" />
+          <input class="in" id="chatSearchIn" type="text" placeholder="Тема, абзац же гүл боюнча издөө..." style="padding:8px 10px;font-size:12.5px" />
           <button class="sm" id="resetChatFltBtn" type="button">Тазалоо</button>
         </div>
         <div class="flt-row">
@@ -557,7 +565,7 @@ backFromProfBtn.onclick = () => openTab(prevTab);
 
 function readFileAsDataUrl(file, cb) { const r = new FileReader(); r.onload = () => cb(r.result); r.readAsDataURL(file); }
 
-const postPlantIn = document.getElementById("postPlantIn"), postImgFile = document.getElementById("postImgFile"), postImgUrl = document.getElementById("postImgUrl"), postVidUrl = document.getElementById("postVidUrl"), postVidTitle = document.getElementById("postVidTitle"), pubPostBtn = document.getElementById("pubPostBtn"), postsList = document.getElementById("postsList"), chatSearchIn = document.getElementById("chatSearchIn"), resetChatFltBtn = document.getElementById("resetChatFltBtn"), fltAllBtn = document.getElementById("fltAllBtn"), fltVidBtn = document.getElementById("fltVidBtn");
+const postPlantIn = document.getElementById("postPlantIn"), postParaIn = document.getElementById("postParaIn"), postImgFile = document.getElementById("postImgFile"), postImgUrl = document.getElementById("postImgUrl"), postVidUrl = document.getElementById("postVidUrl"), postVidTitle = document.getElementById("postVidTitle"), pubPostBtn = document.getElementById("pubPostBtn"), postsList = document.getElementById("postsList"), chatSearchIn = document.getElementById("chatSearchIn"), resetChatFltBtn = document.getElementById("resetChatFltBtn"), fltAllBtn = document.getElementById("fltAllBtn"), fltVidBtn = document.getElementById("fltVidBtn");
 
 chatSearchIn.oninput = () => {
   chatSearchQuery = chatSearchIn.value.trim().toLowerCase();
@@ -595,6 +603,7 @@ function isDirectVideoUrl(url) {
 
 pubPostBtn.onclick = function () {
   const plantName = postPlantIn.value.trim();
+  const paraText = postParaIn.value.trim();
   const imgSrc = draftImg || postImgUrl.value.trim();
   const vidUrl = postVidUrl.value.trim();
   const vidTitle = postVidTitle.value.trim();
@@ -604,8 +613,8 @@ pubPostBtn.onclick = function () {
     postVidTitle.focus();
     return false;
   }
-  if (!plantName && !imgSrc && !vidUrl && !vidTitle) {
-    postMsg.textContent = "Гүлдүн атын, сүрөт же темалуу видео шилтемесин кошуңуз.";
+  if (!plantName && !paraText && !imgSrc && !vidUrl && !vidTitle) {
+    postMsg.textContent = "Тема же абзац жазыңыз, сүрөт же видео шилтеме кошуңуз.";
     return false;
   }
 
@@ -615,7 +624,7 @@ pubPostBtn.onclick = function () {
   }
 
   const posts = getPosts();
-  const newPost = { id: Date.now().toString(), author: cur, authorName: getDisplayName(cur), plant: plantName || vidTitle || "Гүл", img: imgSrc, vidUrl: vidUrl, vidTitle: vidTitle, views: 1, comments: initialComments };
+  const newPost = { id: Date.now().toString(), author: cur, authorName: getDisplayName(cur), plant: plantName || vidTitle || "Гүл", para: paraText, img: imgSrc, vidUrl: vidUrl, vidTitle: vidTitle, views: 1, comments: initialComments };
   posts.unshift(newPost);
   while (!writeStore(K_C, posts)) {
     if (posts.length <= 1) {
@@ -624,7 +633,7 @@ pubPostBtn.onclick = function () {
     }
     posts.pop();
   }
-  postPlantIn.value = ""; postImgFile.value = ""; postImgUrl.value = ""; postVidUrl.value = ""; postVidTitle.value = ""; draftImg = "";
+  postPlantIn.value = ""; postParaIn.value = ""; postImgFile.value = ""; postImgUrl.value = ""; postVidUrl.value = ""; postVidTitle.value = ""; draftImg = "";
   postMsg.textContent = "Жүктөлдү."; renderChat();
 };
 
@@ -654,6 +663,7 @@ function renderChat() {
     if (chatSearchQuery) {
       const hay = [
         p.plant || "",
+        p.para || "",
         p.vidTitle || "",
         p.authorName || "",
         p.author || "",
@@ -705,7 +715,17 @@ function renderChat() {
     head.append(whoRow, actBtns);
 
     const title = document.createElement("div"); title.className = "post-plant"; title.textContent = p.plant;
-    card.append(head, title);
+    card.append(head);
+
+    if (!p.img) {
+      card.appendChild(title);
+      if (p.para) {
+        const paraEl = document.createElement("p");
+        paraEl.className = "post-caption-txt";
+        paraEl.textContent = p.para;
+        card.appendChild(paraEl);
+      }
+    }
 
     if (editingPostId === p.id) {
       const editBox = document.createElement("div"); editBox.className = "post-edit-box";
@@ -713,9 +733,15 @@ function renderChat() {
       plantEditIn.className = "in";
       plantEditIn.type = "text";
       plantEditIn.value = p.plant || "";
-      plantEditIn.placeholder = "Гүлдүн аты...";
+      plantEditIn.placeholder = "Баш тема / Гүлдүн аты...";
       plantEditIn.style.padding = "8px 10px";
       plantEditIn.style.fontSize = "12.5px";
+
+      const paraEditIn = document.createElement("textarea");
+      paraEditIn.className = "ta";
+      paraEditIn.value = p.para || "";
+      paraEditIn.placeholder = "Абзац / Сүрөттүн үстүнө чыга турган текст...";
+      paraEditIn.style.minHeight = "56px";
 
       const vidTitleEditIn = document.createElement("input");
       vidTitleEditIn.className = "in";
@@ -755,6 +781,7 @@ function renderChat() {
 
       savePostBtn.onclick = () => {
         const nextPlant = plantEditIn.value.trim();
+        const nextPara = paraEditIn.value.trim();
         const nextVidTitle = vidTitleEditIn.value.trim();
         const nextVidUrl = vidUrlEditIn.value.trim();
         if (nextVidUrl.length > 0 && nextVidTitle.length === 0) {
@@ -762,7 +789,7 @@ function renderChat() {
           vidTitleEditIn.focus();
           return;
         }
-        if (!nextPlant && !nextVidTitle && !nextVidUrl && !p.img) {
+        if (!nextPlant && !nextPara && !nextVidTitle && !nextVidUrl && !p.img) {
           editMsg.textContent = "Постту бош калтырууга болбойт.";
           return;
         }
@@ -770,6 +797,7 @@ function renderChat() {
         const target = all.find(x => x.id === p.id);
         if (target) {
           target.plant = nextPlant || nextVidTitle || "Гүл";
+          target.para = nextPara;
           target.vidTitle = nextVidTitle;
           target.vidUrl = nextVidUrl;
           delete target.vid;
@@ -781,18 +809,39 @@ function renderChat() {
       };
 
       saveRow.append(savePostBtn, cancelPostBtn);
-      editBox.append(plantEditIn, vidTitleEditIn, vidUrlEditIn, editMsg, saveRow);
+      editBox.append(plantEditIn, paraEditIn, vidTitleEditIn, vidUrlEditIn, editMsg, saveRow);
       card.appendChild(editBox);
     }
 
     if (p.img) {
+      const mWrap = document.createElement("div"); mWrap.className = "media-overlay-wrap";
       const im = document.createElement("img");
-      im.className = "post-media";
+      im.className = "post-media-over";
       im.src = p.img;
       im.alt = p.plant;
       im.onclick = () => bumpPostViews(p.id);
-      im.onerror = () => { im.remove(); };
-      card.appendChild(im);
+      im.onerror = () => {
+        mWrap.remove();
+        card.insertBefore(title, card.children[1] || null);
+        if (p.para) {
+          const fallbackPara = document.createElement("p");
+          fallbackPara.className = "post-caption-txt";
+          fallbackPara.textContent = p.para;
+          card.insertBefore(fallbackPara, card.children[2] || null);
+        }
+      };
+
+      const ov = document.createElement("div"); ov.className = "media-text-overlay";
+      const ovTitle = document.createElement("div"); ovTitle.className = "over-title"; ovTitle.textContent = p.plant;
+      ov.appendChild(ovTitle);
+
+      if (p.para) {
+        const ovPara = document.createElement("div"); ovPara.className = "over-para"; ovPara.textContent = p.para;
+        ov.appendChild(ovPara);
+      }
+
+      mWrap.append(im, ov);
+      card.appendChild(mWrap);
     }
 
     const videoSource = p.vidUrl || p.vid || "";
