@@ -31,6 +31,7 @@
     .btn-del{width:100%;padding:11px;border-radius:11px;border:1px solid #a61b1b;background:transparent;color:#a61b1b;font-size:13px;font-weight:600;cursor:pointer}
     .mini-del{padding:5px 8px;border-radius:8px;border:1px solid #a61b1b;background:transparent;color:#a61b1b;font-size:12px;font-weight:600;cursor:pointer}
     .mini-act{padding:3px 7px;border-radius:7px;border:1px solid var(--ln);background:var(--ib);color:var(--td);font-size:11px;font-weight:600;cursor:pointer}
+    .mini-act.on{background:var(--g);color:#fff;border-color:var(--g)}
     .mini-act.del{border-color:#e0b4b4;color:#a61b1b}
     .err{display:none;color:#a61b1b;font-size:13px}
     .top{display:flex;justify-content:space-between;align-items:center;gap:8px;padding-bottom:12px;border-bottom:1px solid var(--ln);margin-bottom:14px}
@@ -47,8 +48,8 @@
     .acc-sub{font-size:11.5px;color:var(--tm);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:1px}
     .top-btns{display:flex;gap:6px;flex-shrink:0;align-items:center}
     .sm{padding:7px 10px;border-radius:9px;border:1px solid var(--g);background:transparent;color:var(--g);font-size:12px;font-weight:600;cursor:pointer}
-    .tabs{display:flex;gap:6px;margin-bottom:14px}
-    .tab{flex:1;padding:9px 6px;border-radius:10px;border:1px solid var(--ln);background:var(--ib);font-size:12.5px;font-weight:600;cursor:pointer}
+    .tabs{display:flex;gap:5px;margin-bottom:14px}
+    .tab{flex:1;padding:9px 4px;border-radius:10px;border:1px solid var(--ln);background:var(--ib);font-size:11.5px;font-weight:600;cursor:pointer;white-space:nowrap}
     .tab.on{background:var(--g);color:#fff;border-color:var(--g)}
     .row{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 12px;border-radius:10px;border:1px solid var(--ln);background:var(--ib)}
     .left-grp{display:flex;align-items:center;gap:8px;flex:1;min-width:0}
@@ -104,10 +105,14 @@
     .vid-link{display:inline-flex;align-items:center;justify-content:center;padding:10px 12px;border-radius:10px;background:var(--bg);border:1px solid var(--ll);color:var(--g);font-size:13.5px;font-weight:700;text-decoration:none}
     .cmt-list{display:flex;flex-direction:column;gap:6px;padding-top:8px;border-top:1px solid var(--ln)}
     .cmt-item{display:flex;flex-direction:column;gap:5px;font-size:13px;padding:7px 9px;border-radius:8px;background:var(--bg);color:var(--td)}
+    .cmt-item.best-ans{border:1px solid var(--ll);background:#e6f3ea}
     .cmt-top{display:flex;justify-content:space-between;align-items:center;gap:6px}
     .cmt-btns{display:flex;align-items:center;gap:4px;flex-shrink:0}
     .cmt-who{font-weight:700;color:var(--g);font-size:12px}
     .cmt-form{display:flex;gap:6px}
+    .qa-status-wait{font-size:11px;font-weight:700;padding:2px 8px;border-radius:999px;background:#fff3cd;color:#6b4e00;border:1px solid #e6c667}
+    .qa-status-done{font-size:11px;font-weight:700;padding:2px 8px;border-radius:999px;background:#d8efe0;color:#1b4d2e;border:1px solid #8ac49d}
+    .best-badge{font-size:11px;font-weight:700;color:var(--g)}
   </style>
 </head>
 <body>
@@ -162,6 +167,7 @@
       <button class="tab on" id="tSel" type="button">Белгиленгендер</button>
       <button class="tab" id="tCat" type="button">Каталог</button>
       <button class="tab" id="tChat" type="button">Баарлашуу</button>
+      <button class="tab" id="tQa" type="button">Суроо-жооп</button>
     </div>
 
     <div id="selView">
@@ -215,6 +221,29 @@
       </div>
 
       <div class="list" id="postsList"></div>
+    </div>
+
+    <div id="qaView" style="display:none">
+      <div class="post-box">
+        <div class="photo-lbl">Жаңы суроо берүү</div>
+        <input class="in" id="qaPlantIn" type="text" placeholder="Кайсы гүл жөнүндө (мис: Алокази Сабрина)..." style="padding:9px 10px;font-size:13px" />
+        <textarea class="ta" id="qaQuestionIn" placeholder="Сурооңузду жазыңыз (мис: Кантип туура сугарам жана жарык кайда коём?)..."></textarea>
+        <button class="btn" id="pubQaBtn" type="button">Суроо жөнөтүү</button>
+        <div class="msg" id="qaMsg"></div>
+      </div>
+
+      <div class="flt-box">
+        <div class="flt-row">
+          <input class="in" id="qaSearchIn" type="text" placeholder="Суроо, гүл же жооп боюнча издөө..." style="padding:8px 10px;font-size:12.5px" />
+          <button class="sm" id="resetQaFltBtn" type="button">Тазалоо</button>
+        </div>
+        <div class="flt-row">
+          <button class="flt-pill on" id="qaFltAllBtn" type="button">Баары</button>
+          <button class="flt-pill" id="qaFltWaitBtn" type="button">Жооп күтүүдө</button>
+        </div>
+      </div>
+
+      <div class="list" id="qaList"></div>
     </div>
 
     <div id="profileView" style="display:none">
@@ -290,8 +319,8 @@ function makeUniqueSvg(name) {
   return "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(svg);
 }
 
-const K_P = "vd_plants_v3", K_U = "vd_users_v3", K_PH = "vd_photos_v3", K_C = "vd_chat_v1", K_A = "vd_auth_v1", K_PR = "vd_profiles_v1", K_L = "vd_login_views_v1";
-let cur = "", stepDelMode = false, prevTab = "sel", curDetailPlant = "", draftImg = "", draftAv = "", editingPostId = null, chatFilterMode = "all", chatSearchQuery = "";
+const K_P = "vd_plants_v3", K_U = "vd_users_v3", K_PH = "vd_photos_v3", K_C = "vd_chat_v1", K_A = "vd_auth_v1", K_PR = "vd_profiles_v1", K_L = "vd_login_views_v1", K_Q = "vd_qa_v1";
+let cur = "", stepDelMode = false, prevTab = "sel", curDetailPlant = "", draftImg = "", draftAv = "", editingPostId = null, editingQaId = null, chatFilterMode = "all", chatSearchQuery = "", qaFilterMode = "all", qaSearchQuery = "";
 
 function readStore(key, fallback) {
   try { const v = localStorage.getItem(key); return v ? JSON.parse(v) : fallback; } catch (e) { return fallback; }
@@ -310,6 +339,8 @@ const setPhoto = (name, src) => { const p = getPhotos(); p[name] = src; writeSto
 const removePhoto = name => { const p = getPhotos(); delete p[name]; writeStore(K_PH, p); };
 const getPosts = () => readStore(K_C, []);
 const setPosts = v => writeStore(K_C, v);
+const getQa = () => readStore(K_Q, []);
+const setQa = v => writeStore(K_Q, v);
 const getAuthMap = () => readStore(K_A, {});
 const setAuthMap = v => writeStore(K_A, v);
 const getAllProfiles = () => readStore(K_PR, {});
@@ -350,6 +381,16 @@ function bumpPostViews(postId) {
     target.views = (typeof target.views === "number" && target.views >= 0 ? target.views : 1) + 1;
     setPosts(all);
     renderChat();
+  }
+}
+
+function bumpQaViews(qaId) {
+  const all = getQa();
+  const target = all.find(x => x.id === qaId);
+  if (target) {
+    target.views = (typeof target.views === "number" && target.views >= 0 ? target.views : 1) + 1;
+    setQa(all);
+    renderQa();
   }
 }
 
@@ -435,6 +476,7 @@ function lockToLogin() {
   errTxt.style.display = "none";
   stepDelMode = false;
   editingPostId = null;
+  editingQaId = null;
   appSec.style.display = "none";
   brandHdr.style.display = "block";
   loginSec.style.display = "block";
@@ -484,31 +526,37 @@ passIn.onkeydown = e => { if (e.key === "Enter") { e.preventDefault(); doLogin()
 
 swBtn.onclick = lockToLogin;
 
-const tSel = document.getElementById("tSel"), tCat = document.getElementById("tCat"), tChat = document.getElementById("tChat");
-const selView = document.getElementById("selView"), catView = document.getElementById("catView"), chatView = document.getElementById("chatView"), profileView = document.getElementById("profileView"), detailView = document.getElementById("detailView"), mainTabs = document.getElementById("mainTabs");
-const msgTxt = document.getElementById("msgTxt"), postMsg = document.getElementById("postMsg"), profMsg = document.getElementById("profMsg");
+const tSel = document.getElementById("tSel"), tCat = document.getElementById("tCat"), tChat = document.getElementById("tChat"), tQa = document.getElementById("tQa");
+const selView = document.getElementById("selView"), catView = document.getElementById("catView"), chatView = document.getElementById("chatView"), qaView = document.getElementById("qaView"), profileView = document.getElementById("profileView"), detailView = document.getElementById("detailView"), mainTabs = document.getElementById("mainTabs");
+const msgTxt = document.getElementById("msgTxt"), postMsg = document.getElementById("postMsg"), qaMsg = document.getElementById("qaMsg"), profMsg = document.getElementById("profMsg");
 
 function hideAllSubViews() {
   selView.style.display = "none";
   catView.style.display = "none";
   chatView.style.display = "none";
+  qaView.style.display = "none";
   profileView.style.display = "none";
   detailView.style.display = "none";
 }
 
 function openTab(t) {
   if (!cur) { lockToLogin(); return; }
-  msgTxt.textContent = ""; postMsg.textContent = ""; profMsg.textContent = "";
+  msgTxt.textContent = ""; postMsg.textContent = ""; qaMsg.textContent = ""; profMsg.textContent = "";
   hideAllSubViews();
   mainTabs.style.display = "flex";
-  tSel.classList.toggle("on", t === "sel"); tCat.classList.toggle("on", t === "cat"); tChat.classList.toggle("on", t === "chat");
+  tSel.classList.toggle("on", t === "sel");
+  tCat.classList.toggle("on", t === "cat");
+  tChat.classList.toggle("on", t === "chat");
+  tQa.classList.toggle("on", t === "qa");
   if (t === "sel") { prevTab = "sel"; selView.style.display = "block"; renderSel(); }
   else if (t === "cat") { prevTab = "cat"; catView.style.display = "block"; renderCat(); }
+  else if (t === "qa") { prevTab = "qa"; qaView.style.display = "block"; renderQa(); }
   else { prevTab = "chat"; chatView.style.display = "block"; renderChat(); }
 }
 tSel.onclick = () => openTab("sel");
 tCat.onclick = () => openTab("cat");
 tChat.onclick = () => openTab("chat");
+tQa.onclick = () => openTab("qa");
 
 const profAvBox = document.getElementById("profAvBox"), profPreviewName = document.getElementById("profPreviewName"), profAccInfo = document.getElementById("profAccInfo"), profNameIn = document.getElementById("profNameIn"), profAvFile = document.getElementById("profAvFile"), profAvUrl = document.getElementById("profAvUrl"), saveProfBtn = document.getElementById("saveProfBtn"), clearAvBtn = document.getElementById("clearAvBtn"), backFromProfBtn = document.getElementById("backFromProfBtn");
 
@@ -1010,6 +1058,271 @@ function renderChat() {
     };
     cBtn.onclick = sendCmt; cIn.onkeydown = e => { if (e.key === "Enter") { e.preventDefault(); sendCmt(); } };
     cForm.append(cIn, cBtn); card.append(cBox, cForm); postsList.appendChild(card);
+  });
+}
+
+const qaPlantIn = document.getElementById("qaPlantIn"), qaQuestionIn = document.getElementById("qaQuestionIn"), pubQaBtn = document.getElementById("pubQaBtn"), qaSearchIn = document.getElementById("qaSearchIn"), resetQaFltBtn = document.getElementById("resetQaFltBtn"), qaFltAllBtn = document.getElementById("qaFltAllBtn"), qaFltWaitBtn = document.getElementById("qaFltWaitBtn"), qaList = document.getElementById("qaList");
+
+qaSearchIn.oninput = () => {
+  qaSearchQuery = qaSearchIn.value.trim().toLowerCase();
+  renderQa();
+};
+
+resetQaFltBtn.onclick = () => {
+  qaSearchIn.value = "";
+  qaSearchQuery = "";
+  qaFilterMode = "all";
+  qaFltAllBtn.classList.add("on");
+  qaFltWaitBtn.classList.remove("on");
+  renderQa();
+};
+
+qaFltAllBtn.onclick = () => {
+  qaFilterMode = "all";
+  qaFltAllBtn.classList.add("on");
+  qaFltWaitBtn.classList.remove("on");
+  renderQa();
+};
+
+qaFltWaitBtn.onclick = () => {
+  qaFilterMode = "wait";
+  qaFltWaitBtn.classList.add("on");
+  qaFltAllBtn.classList.remove("on");
+  renderQa();
+};
+
+pubQaBtn.onclick = () => {
+  const plantVal = qaPlantIn.value.trim();
+  const qVal = qaQuestionIn.value.trim();
+  if (!qVal) {
+    qaMsg.textContent = "Сурооңузду жазыңыз.";
+    qaQuestionIn.focus();
+    return;
+  }
+  const items = getQa();
+  items.unshift({
+    id: Date.now().toString(),
+    author: cur,
+    authorName: getDisplayName(cur),
+    plant: plantVal || "Жалпы гүл",
+    question: qVal,
+    views: 1,
+    answers: []
+  });
+  setQa(items);
+  qaPlantIn.value = "";
+  qaQuestionIn.value = "";
+  qaMsg.textContent = "Суроо жөнөтүлдү.";
+  renderQa();
+};
+
+function renderQa() {
+  const allItems = getQa();
+  const filtered = allItems.filter(item => {
+    const hasAns = Array.isArray(item.answers) && item.answers.length > 0;
+    if (qaFilterMode === "wait" && hasAns) return false;
+    if (qaSearchQuery) {
+      const hay = [
+        item.plant || "",
+        item.question || "",
+        item.authorName || "",
+        item.author || "",
+        ...(Array.isArray(item.answers) ? item.answers.map(a => a.text || "") : [])
+      ].join(" ").toLowerCase();
+      if (!hay.includes(qaSearchQuery)) return false;
+    }
+    return true;
+  });
+
+  qaList.innerHTML = "";
+  if (!filtered.length) {
+    qaList.innerHTML = allItems.length
+      ? '<div class="empty">Изделген суроо табылган жок.</div>'
+      : '<div class="empty">Азырынча суроолор жок. Биринчи суроону бериңиз!</div>';
+    return;
+  }
+
+  filtered.forEach(item => {
+    const card = document.createElement("div"); card.className = "post-card";
+    const head = document.createElement("div"); head.className = "post-head";
+
+    const whoRow = document.createElement("div"); whoRow.className = "who-row";
+    const avEl = document.createElement("span"); avEl.className = "av-xs";
+    const resolvedName = (item.author && item.author.toLowerCase() === cur.toLowerCase())
+      ? getDisplayName(cur)
+      : (item.authorName || item.author);
+    fillAvatarEl(avEl, item.author, resolvedName);
+    const authorSpan = document.createElement("span"); authorSpan.textContent = resolvedName;
+    whoRow.append(avEl, authorSpan);
+
+    const actBtns = document.createElement("div"); actBtns.className = "post-act-btns";
+    const hasAns = Array.isArray(item.answers) && item.answers.length > 0;
+    const statusBadge = document.createElement("span");
+    statusBadge.className = hasAns ? "qa-status-done" : "qa-status-wait";
+    statusBadge.textContent = hasAns ? "Жооп бар" : "Жооп күтүүдө";
+
+    const qEye = makeEyeBadge(item.views);
+    const editQBtn = document.createElement("button"); editQBtn.type = "button"; editQBtn.className = "mini-act"; editQBtn.textContent = "Оңдоо";
+    editQBtn.onclick = () => {
+      editingQaId = editingQaId === item.id ? null : item.id;
+      renderQa();
+    };
+
+    const delQBtn = document.createElement("button"); delQBtn.type = "button"; delQBtn.className = "mini-act del"; delQBtn.textContent = "Өчүрүү";
+    delQBtn.onclick = () => {
+      if (editingQaId === item.id) editingQaId = null;
+      setQa(getQa().filter(x => x.id !== item.id));
+      renderQa();
+    };
+    actBtns.append(statusBadge, qEye, editQBtn, delQBtn);
+    head.append(whoRow, actBtns);
+
+    const plantTag = document.createElement("div");
+    plantTag.style.fontSize = "12px";
+    plantTag.style.fontWeight = "700";
+    plantTag.style.color = "var(--ll)";
+    plantTag.textContent = "Гүл: " + item.plant;
+
+    const qText = document.createElement("div");
+    qText.className = "post-plant";
+    qText.style.cursor = "pointer";
+    qText.textContent = item.question;
+    qText.onclick = () => bumpQaViews(item.id);
+
+    card.append(head, plantTag, qText);
+
+    if (editingQaId === item.id) {
+      const editBox = document.createElement("div"); editBox.className = "post-edit-box";
+      const pIn = document.createElement("input");
+      pIn.className = "in";
+      pIn.type = "text";
+      pIn.value = item.plant || "";
+      pIn.style.padding = "8px 10px";
+      pIn.style.fontSize = "12.5px";
+
+      const qIn = document.createElement("textarea");
+      qIn.className = "ta";
+      qIn.value = item.question || "";
+      qIn.style.minHeight = "56px";
+
+      const rowB = document.createElement("div");
+      rowB.style.display = "flex";
+      rowB.style.gap = "6px";
+
+      const saveQBtn = document.createElement("button");
+      saveQBtn.type = "button";
+      saveQBtn.className = "sm";
+      saveQBtn.textContent = "Сактоо";
+      saveQBtn.onclick = () => {
+        const nq = qIn.value.trim();
+        if (!nq) return;
+        const all = getQa();
+        const t = all.find(x => x.id === item.id);
+        if (t) {
+          t.plant = pIn.value.trim() || "Жалпы гүл";
+          t.question = nq;
+          setQa(all);
+        }
+        editingQaId = null;
+        renderQa();
+      };
+
+      const cancelQBtn = document.createElement("button");
+      cancelQBtn.type = "button";
+      cancelQBtn.className = "mini-act";
+      cancelQBtn.textContent = "Жокко чыгаруу";
+      cancelQBtn.onclick = () => {
+        editingQaId = null;
+        renderQa();
+      };
+
+      rowB.append(saveQBtn, cancelQBtn);
+      editBox.append(pIn, qIn, rowB);
+      card.appendChild(editBox);
+    }
+
+    const ansList = document.createElement("div"); ansList.className = "cmt-list";
+    (item.answers || []).forEach((a, idx) => {
+      const ai = document.createElement("div");
+      ai.className = "cmt-item" + (a.best ? " best-ans" : "");
+
+      const topL = document.createElement("div"); topL.className = "cmt-top";
+      const aWhoRow = document.createElement("div"); aWhoRow.className = "who-row";
+      const aAv = document.createElement("span"); aAv.className = "av-xs";
+      const resAName = (a.who && a.who.toLowerCase() === cur.toLowerCase())
+        ? getDisplayName(cur)
+        : (a.whoName || a.who);
+      fillAvatarEl(aAv, a.who, resAName);
+      const aWho = document.createElement("span"); aWho.className = "cmt-who"; aWho.textContent = resAName;
+      aWhoRow.append(aAv, aWho);
+      if (a.best) {
+        const bSpan = document.createElement("span");
+        bSpan.className = "best-badge";
+        bSpan.textContent = "✓ Мыкты жооп";
+        aWhoRow.appendChild(bSpan);
+      }
+
+      const aBtns = document.createElement("div"); aBtns.className = "cmt-btns";
+      const bestBtn = document.createElement("button");
+      bestBtn.type = "button";
+      bestBtn.className = "mini-act" + (a.best ? " on" : "");
+      bestBtn.textContent = a.best ? "Мыкты" : "✓";
+      bestBtn.title = "Мыкты жооп деп белгилөө";
+      bestBtn.onclick = () => {
+        const all = getQa();
+        const t = all.find(x => x.id === item.id);
+        if (t && Array.isArray(t.answers)) {
+          t.answers.forEach((ans, i) => { ans.best = (i === idx && !a.best); });
+          setQa(all);
+          renderQa();
+        }
+      };
+
+      const delABtn = document.createElement("button");
+      delABtn.type = "button";
+      delABtn.className = "mini-act del";
+      delABtn.textContent = "Өчүрүү";
+      delABtn.onclick = () => {
+        const all = getQa();
+        const t = all.find(x => x.id === item.id);
+        if (t && Array.isArray(t.answers)) {
+          t.answers.splice(idx, 1);
+          setQa(all);
+          renderQa();
+        }
+      };
+
+      aBtns.append(bestBtn, delABtn);
+      topL.append(aWhoRow, aBtns);
+
+      const aBody = document.createElement("div");
+      aBody.textContent = a.text;
+      ai.append(topL, aBody);
+      ansList.appendChild(ai);
+    });
+
+    const aForm = document.createElement("div"); aForm.className = "cmt-form";
+    const aIn = document.createElement("input"); aIn.className = "in"; aIn.type = "text"; aIn.placeholder = "Жооп жазуу..."; aIn.style.padding = "9px 10px"; aIn.style.fontSize = "13px";
+    const aBtn = document.createElement("button"); aBtn.className = "sm"; aBtn.type = "button"; aBtn.textContent = "Жооп берүү";
+    const sendAns = () => {
+      const txt = aIn.value.trim();
+      if (!txt) return;
+      const all = getQa();
+      const t = all.find(x => x.id === item.id);
+      if (t) {
+        t.answers = t.answers || [];
+        t.answers.push({ who: cur, whoName: getDisplayName(cur), text: txt, best: false });
+        t.views = (t.views || 1) + 1;
+        setQa(all);
+        renderQa();
+      }
+    };
+    aBtn.onclick = sendAns;
+    aIn.onkeydown = e => { if (e.key === "Enter") { e.preventDefault(); sendAns(); } };
+    aForm.append(aIn, aBtn);
+
+    card.append(ansList, aForm);
+    qaList.appendChild(card);
   });
 }
 
