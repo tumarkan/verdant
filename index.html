@@ -84,8 +84,12 @@
     .who-row{display:inline-flex;align-items:center;gap:6px;min-width:0}
     .post-act-btns{display:flex;align-items:center;gap:5px;flex-shrink:0}
     .eye-cnt{display:inline-flex;align-items:center;gap:3px;padding:2px 7px;border-radius:999px;background:var(--bg);border:1px solid var(--ln);color:var(--g);font-size:11px;font-weight:700;white-space:nowrap}
-    .post-plant{font-size:15px;font-weight:700;color:var(--g)}
-    .post-caption-txt{font-size:13.5px;line-height:1.5;color:var(--td);white-space:pre-line}
+    .post-plant{font-size:16px;font-weight:700;color:var(--g)}
+    .post-caption-txt{font-size:14px;line-height:1.5;color:var(--td);white-space:pre-line}
+    .text-only-box{padding:14px 12px;border-radius:10px;background:var(--bg);border:1px solid var(--ln)}
+    .text-only-box.align-center{text-align:center}
+    .text-only-box.align-left{text-align:left}
+    .text-only-box.align-right{text-align:right}
     .media-overlay-wrap{position:relative;border-radius:12px;overflow:hidden;background:#16261c}
     .post-media-over{width:100%;min-height:240px;max-height:360px;object-fit:cover;display:block;cursor:pointer}
     .media-text-overlay{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:18px 16px;background:rgba(12,22,16,0.48);pointer-events:none}
@@ -180,16 +184,16 @@
 
     <div id="chatView" style="display:none">
       <div class="post-box">
-        <div class="photo-lbl">Пост жүктөө (сүрөттүн ортосуна тема жана абзац менен)</div>
+        <div class="photo-lbl">Пост жүктөө (сүрөттүү же сүрөтсүз текст)</div>
         <input class="in" id="postPlantIn" type="text" placeholder="Баш тема / Гүлдүн аты (мис: Хлорофитум)" />
-        <textarea class="ta" id="postParaIn" placeholder="Абзац / Сүрөттүн үстүнө чыга турган текст..."></textarea>
-        <label class="photo-lbl">Тексттин сүрөттөгү орду:</label>
+        <textarea class="ta" id="postParaIn" placeholder="Абзац / Посттун тексти..."></textarea>
+        <label class="photo-lbl">Тексттин орду (сүрөтсүз же сүрөттүү постто):</label>
         <select class="in" id="postPosIn" style="padding:9px 10px;font-size:13px">
-          <option value="center" selected>Сүрөттүн ортосуна</option>
-          <option value="bottom">Сүрөттүн ылдый жагына</option>
-          <option value="top">Сүрөттүн жогору жагына</option>
+          <option value="center" selected>Ортосуна</option>
+          <option value="left">Сол жагына / Ылдый жагына</option>
+          <option value="top">Жогору жагына</option>
         </select>
-        <label class="photo-lbl">Сүрөт тандоо:</label>
+        <label class="photo-lbl">Сүрөт тандоо (милдеттүү эмес):</label>
         <input type="file" id="postImgFile" accept="image/*" style="font-size:12px" />
         <input class="in" id="postImgUrl" type="text" placeholder="Же сүрөттүн шилтемеси (URL)..." style="padding:9px 10px;font-size:12.5px" />
         <label class="photo-lbl">Видео шилтемеси жана темасы (шилтеме койгондо тема сөзсүз):</label>
@@ -610,6 +614,27 @@ function isDirectVideoUrl(url) {
   return /\.(mp4|webm|ogg)(\?|#|$)/i.test(url);
 }
 
+function buildTextOnlyBlock(postObj) {
+  const posMode = postObj.pos || "center";
+  const alignClass = posMode === "left" || posMode === "bottom" ? "align-left" : posMode === "right" ? "align-right" : "align-center";
+  const box = document.createElement("div");
+  box.className = "text-only-box " + alignClass;
+
+  const tEl = document.createElement("div");
+  tEl.className = "post-plant";
+  tEl.textContent = postObj.plant;
+  box.appendChild(tEl);
+
+  if (postObj.para) {
+    const pEl = document.createElement("p");
+    pEl.className = "post-caption-txt";
+    pEl.style.marginTop = "6px";
+    pEl.textContent = postObj.para;
+    box.appendChild(pEl);
+  }
+  return box;
+}
+
 pubPostBtn.onclick = function () {
   const plantName = postPlantIn.value.trim();
   const paraText = postParaIn.value.trim();
@@ -723,18 +748,10 @@ function renderChat() {
     };
     actBtns.append(postEye, editPostBtn, delPostBtn);
     head.append(whoRow, actBtns);
-
-    const title = document.createElement("div"); title.className = "post-plant"; title.textContent = p.plant;
     card.append(head);
 
     if (!p.img) {
-      card.appendChild(title);
-      if (p.para) {
-        const paraEl = document.createElement("p");
-        paraEl.className = "post-caption-txt";
-        paraEl.textContent = p.para;
-        card.appendChild(paraEl);
-      }
+      card.appendChild(buildTextOnlyBlock(p));
     }
 
     if (editingPostId === p.id) {
@@ -750,14 +767,14 @@ function renderChat() {
       const paraEditIn = document.createElement("textarea");
       paraEditIn.className = "ta";
       paraEditIn.value = p.para || "";
-      paraEditIn.placeholder = "Абзац / Сүрөттүн үстүнө чыга турган текст...";
+      paraEditIn.placeholder = "Абзац / Посттун тексти...";
       paraEditIn.style.minHeight = "56px";
 
       const posEditIn = document.createElement("select");
       posEditIn.className = "in";
       posEditIn.style.padding = "8px 10px";
       posEditIn.style.fontSize = "12.5px";
-      [["center","Сүрөттүн ортосуна"],["bottom","Сүрөттүн ылдый жагына"],["top","Сүрөттүн жогору жагына"]].forEach(([val, lbl]) => {
+      [["center","Ортосуна"],["left","Сол жагына / Ылдый жагына"],["top","Жогору жагына"]].forEach(([val, lbl]) => {
         const opt = document.createElement("option");
         opt.value = val;
         opt.textContent = lbl;
@@ -846,18 +863,12 @@ function renderChat() {
       im.onclick = () => bumpPostViews(p.id);
       im.onerror = () => {
         mWrap.remove();
-        card.insertBefore(title, card.children[1] || null);
-        if (p.para) {
-          const fallbackPara = document.createElement("p");
-          fallbackPara.className = "post-caption-txt";
-          fallbackPara.textContent = p.para;
-          card.insertBefore(fallbackPara, card.children[2] || null);
-        }
+        card.insertBefore(buildTextOnlyBlock(p), card.children[1] || null);
       };
 
       const posMode = p.pos || "center";
       const ov = document.createElement("div");
-      ov.className = "media-text-overlay" + (posMode === "bottom" ? " pos-bottom" : posMode === "top" ? " pos-top" : "");
+      ov.className = "media-text-overlay" + (posMode === "bottom" || posMode === "left" ? " pos-bottom" : posMode === "top" ? " pos-top" : "");
       const ovTitle = document.createElement("div"); ovTitle.className = "over-title"; ovTitle.textContent = p.plant;
       ov.appendChild(ovTitle);
 
