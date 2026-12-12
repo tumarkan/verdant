@@ -29,7 +29,7 @@
     .btn:hover{background:var(--gh)}
     .btn-out{width:100%;padding:11px;border-radius:11px;border:1px solid var(--g);background:transparent;color:var(--g);font-size:13px;font-weight:600;cursor:pointer}
     .btn-del{width:100%;padding:11px;border-radius:11px;border:1px solid #a61b1b;background:transparent;color:#a61b1b;font-size:13px;font-weight:600;cursor:pointer}
-    .mini-del{padding:5px 8px;border-radius:8px;border:1px solid #a61b1b;background:transparent;color:#a61b1b;font-size:12px;font-weight:600;cursor:pointer}
+    .mini-del{padding:4px 7px;border-radius:8px;border:1px solid #a61b1b;background:transparent;color:#a61b1b;font-size:11px;font-weight:600;cursor:pointer;white-space:nowrap}
     .mini-act{padding:3px 7px;border-radius:7px;border:1px solid var(--ln);background:var(--ib);color:var(--td);font-size:11px;font-weight:600;cursor:pointer;white-space:nowrap}
     .mini-act.on{background:var(--g);color:#fff;border-color:var(--g)}
     .mini-act.del{border-color:#e0b4b4;color:#a61b1b}
@@ -51,11 +51,17 @@
     .tabs{display:flex;gap:5px;margin-bottom:14px}
     .tab{flex:1;padding:9px 4px;border-radius:10px;border:1px solid var(--ln);background:var(--ib);font-size:11.5px;font-weight:600;cursor:pointer;white-space:nowrap}
     .tab.on{background:var(--g);color:#fff;border-color:var(--g)}
-    .row{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 12px;border-radius:10px;border:1px solid var(--ln);background:var(--ib)}
-    .left-grp{display:flex;align-items:center;gap:8px;flex:1;min-width:0}
-    .p-btn{background:none;border:none;color:var(--td);font-size:14px;font-weight:600;text-align:left;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+    .list-bar{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px}
+    .list-bar-lbl{font-size:12px;font-weight:700;color:var(--tm)}
+    .row{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:9px 10px;border-radius:10px;border:1px solid var(--ln);background:var(--ib)}
+    .row.mark-del{border-color:#d98a8a;background:#fdf2f2}
+    .left-grp{display:flex;align-items:center;gap:7px;flex:1;min-width:0}
+    .p-btn{background:none;border:none;color:var(--td);font-size:13.5px;font-weight:600;text-align:left;cursor:pointer;text-decoration:underline;text-underline-offset:3px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+    .row-right{display:flex;align-items:center;gap:5px;flex-shrink:0}
+    .del-chk-wrap{display:inline-flex;align-items:center;gap:3px;font-size:11px;color:#a61b1b;font-weight:600;cursor:pointer}
+    .del-chk-in{width:15px;height:15px;accent-color:#a61b1b;cursor:pointer}
     .chk-in{width:17px;height:17px;accent-color:var(--g);flex-shrink:0;cursor:pointer}
-    .adv{display:flex;align-items:center;gap:4px;font-size:12px;color:var(--tm);cursor:pointer;white-space:nowrap}
+    .adv{display:flex;align-items:center;gap:3px;font-size:11.5px;color:var(--tm);cursor:pointer;white-space:nowrap}
     .adv input{accent-color:#b87a00}
     .tag{font-size:12px;font-weight:700;padding:3px 8px;border-radius:99px;background:#fff3cd;color:#6b4e00;border:1px solid #e6c667}
     .ok{font-size:12px;color:var(--tm)}
@@ -89,8 +95,8 @@
     .post-act-btns{display:flex;align-items:center;gap:4px;flex-wrap:wrap}
     .eye-cnt{display:inline-flex;align-items:center;gap:3px;padding:2px 7px;border-radius:999px;background:var(--bg);border:1px solid var(--ln);color:var(--g);font-size:11px;font-weight:700;white-space:nowrap}
     .post-plant{font-size:16px;font-weight:700;color:var(--g)}
-    .qa-flower-tag{font-family:'Alex Brush',cursive;font-size:15px;letter-spacing:0.3px;color:#7c4d12;padding:1px 2px;display:inline-block;align-self:flex-start;margin-bottom:6px}
-    .qa-topic-txt{font-family:system-ui,-apple-system,sans-serif;font-size:15.5px;font-weight:600;line-height:1.45;color:#154c5c;padding:2px 0;margin-top:6px;cursor:pointer}
+    .qa-flower-tag{font-family:'Alex Brush',cursive;font-size:15px;letter-spacing:0.3px;color:#7c4d12;padding:1px 2px;display:inline-block;align-self:flex-start;margin-bottom:8px}
+    .qa-topic-txt{font-family:system-ui,-apple-system,sans-serif;font-size:15.5px;font-weight:600;line-height:1.45;color:#154c5c;padding:2px 0;margin-top:8px;cursor:pointer}
     .post-caption-txt{font-size:14px;line-height:1.5;color:var(--td);white-space:pre-line}
     .simple-post-body{display:flex;flex-direction:column;gap:6px;padding:2px 0}
     .simple-post-body.align-center{text-align:center}
@@ -168,6 +174,10 @@
     </div>
 
     <div id="selView">
+      <div class="list-bar">
+        <span class="list-bar-lbl">Белгиленген гүлдөр</span>
+        <button class="mini-act" id="toggleSelListBtn" type="button">Жабуу</button>
+      </div>
       <div class="list" id="selList"></div>
     </div>
 
@@ -176,10 +186,14 @@
         <input class="in" id="newIn" type="text" placeholder="Жаңы гүл..." />
         <button class="sm" id="addBtn" type="button">+ Кошуу</button>
       </div>
+      <div class="list-bar">
+        <span class="list-bar-lbl">Каталог тизмеси</span>
+        <button class="mini-act" id="toggleCatListBtn" type="button">Жабуу</button>
+      </div>
       <div class="list" id="catList"></div>
       <div class="stack" style="margin-top:12px">
         <button class="btn" id="saveBtn" type="button">Белгиленгендерди сактоо</button>
-        <button class="btn-out" id="stepDelBtn" type="button">Белгиленген гүлдөрдү бирден өчүрүү</button>
+        <button class="btn-out" id="stepDelBtn" type="button">Белгиленген гүлдү бирден өчүрүү</button>
         <div class="msg" id="msgTxt"></div>
         <button class="btn-del" id="clearAllBtn" type="button">Бар гүлдөрдү жок деп өчүрүү</button>
       </div>
@@ -217,6 +231,10 @@
         </div>
       </div>
 
+      <div class="list-bar">
+        <span class="list-bar-lbl">Посттор тизмеси</span>
+        <button class="mini-act" id="toggleChatListBtn" type="button">Жабуу</button>
+      </div>
       <div class="list" id="postsList"></div>
     </div>
 
@@ -240,6 +258,10 @@
         </div>
       </div>
 
+      <div class="list-bar">
+        <span class="list-bar-lbl">Суроо-жооп тизмеси</span>
+        <button class="mini-act" id="toggleQaListBtn" type="button">Жабуу</button>
+      </div>
       <div class="list" id="qaList"></div>
     </div>
 
@@ -333,7 +355,9 @@ function makeUniqueSvg(name) {
 }
 
 const K_P = "vd_plants_v3", K_U = "vd_users_v3", K_PH = "vd_photos_v3", K_C = "vd_chat_v1", K_A = "vd_auth_v1", K_PR = "vd_profiles_v1", K_L = "vd_login_views_v1", K_Q = "vd_qa_v1", K_F = "vd_follows_v1";
-let cur = "", stepDelMode = false, prevTab = "sel", curDetailPlant = "", draftImg = "", draftAv = "", editingPostId = null, editingQaId = null, chatFilterMode = "all", chatSearchQuery = "", qaFilterMode = "all", qaSearchQuery = "";
+let cur = "", prevTab = "sel", curDetailPlant = "", draftImg = "", draftAv = "", editingPostId = null, editingQaId = null, editingCatPlant = "", chatFilterMode = "all", chatSearchQuery = "", qaFilterMode = "all", qaSearchQuery = "";
+let delMarkedSet = new Set();
+let listCollapsed = { sel: false, cat: false, chat: false, qa: false };
 
 function readStore(key, fallback) {
   try { const v = localStorage.getItem(key); return v ? JSON.parse(v) : fallback; } catch (e) { return fallback; }
@@ -520,9 +544,10 @@ function lockToLogin() {
   passIn.type = "password";
   togBtn.textContent = "Көрүү";
   errTxt.style.display = "none";
-  stepDelMode = false;
   editingPostId = null;
   editingQaId = null;
+  editingCatPlant = "";
+  delMarkedSet.clear();
   appSec.style.display = "none";
   brandHdr.style.display = "block";
   loginSec.style.display = "block";
@@ -603,6 +628,21 @@ tSel.onclick = () => openTab("sel");
 tCat.onclick = () => openTab("cat");
 tChat.onclick = () => openTab("chat");
 tQa.onclick = () => openTab("qa");
+
+function bindListCollapse(btnId, listId, key, renderFn) {
+  const btn = document.getElementById(btnId);
+  const listEl = document.getElementById(listId);
+  if (!btn || !listEl) return;
+  btn.onclick = () => {
+    listCollapsed[key] = !listCollapsed[key];
+    btn.textContent = listCollapsed[key] ? "Ачуу" : "Жабуу";
+    if (listCollapsed[key]) {
+      listEl.innerHTML = '<div class="empty">Тизме жабылды. Ачуу үчүн «Ачуу» баскычын басыңыз.</div>';
+    } else {
+      renderFn();
+    }
+  };
+}
 
 const profAvBox = document.getElementById("profAvBox"), profPreviewName = document.getElementById("profPreviewName"), profAccInfo = document.getElementById("profAccInfo"), profNameIn = document.getElementById("profNameIn"), profAvFile = document.getElementById("profAvFile"), profAvUrl = document.getElementById("profAvUrl"), saveProfBtn = document.getElementById("saveProfBtn"), clearAvBtn = document.getElementById("clearAvBtn"), backFromProfBtn = document.getElementById("backFromProfBtn"), toggleFollowMgrBtn = document.getElementById("toggleFollowMgrBtn"), followManagerBox = document.getElementById("followManagerBox"), followerNameIn = document.getElementById("followerNameIn"), addFollowerBtn = document.getElementById("addFollowerBtn"), followersList = document.getElementById("followersList");
 
@@ -848,6 +888,13 @@ pubPostBtn.onclick = function () {
 };
 
 function renderChat() {
+  const tBtn = document.getElementById("toggleChatListBtn");
+  if (tBtn) tBtn.textContent = listCollapsed.chat ? "Ачуу" : "Жабуу";
+  if (listCollapsed.chat) {
+    postsList.innerHTML = '<div class="empty">Тизме жабылды. Ачуу үчүн «Ачуу» баскычын басыңыз.</div>';
+    return;
+  }
+
   const rawPosts = getPosts();
   let changed = false;
   rawPosts.forEach(p => {
@@ -1223,6 +1270,13 @@ pubQaBtn.onclick = () => {
 };
 
 function renderQa() {
+  const tBtn = document.getElementById("toggleQaListBtn");
+  if (tBtn) tBtn.textContent = listCollapsed.qa ? "Ачуу" : "Жабуу";
+  if (listCollapsed.qa) {
+    qaList.innerHTML = '<div class="empty">Тизме жабылды. Ачуу үчүн «Ачуу» баскычын басыңыз.</div>';
+    return;
+  }
+
   const allItems = getQa();
   const filtered = allItems.filter(item => {
     const hasAns = Array.isArray(item.answers) && item.answers.length > 0;
@@ -1454,6 +1508,13 @@ backFromDetailBtn.onclick = () => openTab(prevTab);
 const selList = document.getElementById("selList"), catList = document.getElementById("catList"), newIn = document.getElementById("newIn"), addBtn = document.getElementById("addBtn"), saveBtn = document.getElementById("saveBtn"), stepDelBtn = document.getElementById("stepDelBtn"), clearAllBtn = document.getElementById("clearAllBtn");
 
 function renderSel() {
+  const tBtn = document.getElementById("toggleSelListBtn");
+  if (tBtn) tBtn.textContent = listCollapsed.sel ? "Ачуу" : "Жабуу";
+  if (listCollapsed.sel) {
+    selList.innerHTML = '<div class="empty">Тизме жабылды. Ачуу үчүн «Ачуу» баскычын басыңыз.</div>';
+    return;
+  }
+
   const u = getU(cur); selList.innerHTML = "";
   if (!u.owned.length) { selList.innerHTML = '<div class="empty">Белгиленген гүлдөр жок.</div>'; return; }
   u.owned.forEach(name => {
@@ -1465,25 +1526,153 @@ function renderSel() {
   });
 }
 
+function renamePlantEverywhere(oldName, newName) {
+  const trimmed = newName.trim();
+  if (!trimmed || trimmed === oldName) return false;
+  const plants = getP();
+  const idx = plants.indexOf(oldName);
+  if (idx >= 0) {
+    const dupIdx = plants.findIndex((x, i) => i !== idx && x.toLowerCase() === trimmed.toLowerCase());
+    if (dupIdx >= 0) {
+      plants.splice(idx, 1);
+    } else {
+      plants[idx] = trimmed;
+    }
+    setP(plants);
+  }
+
+  const allU = getAllU();
+  Object.keys(allU).forEach(accK => {
+    const rec = allU[accK] || { owned: [], adv: [] };
+    rec.owned = (rec.owned || []).map(x => x === oldName ? trimmed : x);
+    rec.owned = [...new Set(rec.owned)];
+    rec.adv = (rec.adv || []).map(x => x === oldName ? trimmed : x);
+    rec.adv = [...new Set(rec.adv)].filter(x => rec.owned.includes(x));
+    allU[accK] = rec;
+  });
+  writeStore(K_U, allU);
+
+  const photos = getPhotos();
+  if (photos[oldName]) {
+    if (!photos[trimmed]) photos[trimmed] = photos[oldName];
+    delete photos[oldName];
+    writeStore(K_PH, photos);
+  }
+
+  if (delMarkedSet.has(oldName)) {
+    delMarkedSet.delete(oldName);
+    delMarkedSet.add(trimmed);
+  }
+  return true;
+}
+
 function renderCat() {
+  const tBtn = document.getElementById("toggleCatListBtn");
+  if (tBtn) tBtn.textContent = listCollapsed.cat ? "Ачуу" : "Жабуу";
+  if (listCollapsed.cat) {
+    catList.innerHTML = '<div class="empty">Тизме жабылды. Ачуу үчүн «Ачуу» баскычын басыңыз.</div>';
+    return;
+  }
+
   const plants = getP(), u = getU(cur), oSet = new Set(u.owned), aSet = new Set(u.adv);
   catList.innerHTML = "";
   plants.forEach((name, i) => {
-    const row = document.createElement("div"); row.className = "row";
+    const isMarkedDel = delMarkedSet.has(name);
+    const row = document.createElement("div");
+    row.className = "row" + (isMarkedDel ? " mark-del" : "");
+
     const leftGrp = document.createElement("div"); leftGrp.className = "left-grp";
     const cb = document.createElement("input"); cb.type = "checkbox"; cb.className = "chk-in"; cb.dataset.o = name; cb.checked = oSet.has(name);
+
+    if (editingCatPlant === name) {
+      const editIn = document.createElement("input");
+      editIn.className = "in";
+      editIn.type = "text";
+      editIn.value = name;
+      editIn.style.padding = "6px 8px";
+      editIn.style.fontSize = "13px";
+
+      const saveRenBtn = document.createElement("button");
+      saveRenBtn.type = "button";
+      saveRenBtn.className = "sm";
+      saveRenBtn.style.padding = "5px 8px";
+      saveRenBtn.textContent = "Сактоо";
+
+      const cancelRenBtn = document.createElement("button");
+      cancelRenBtn.type = "button";
+      cancelRenBtn.className = "mini-act";
+      cancelRenBtn.textContent = "✕";
+      cancelRenBtn.onclick = () => {
+        editingCatPlant = "";
+        renderCat();
+      };
+
+      const applyRen = () => {
+        const nextVal = editIn.value.trim();
+        if (!nextVal) {
+          msgTxt.textContent = "Гүлдүн атын бош калтырбаңыз.";
+          return;
+        }
+        if (nextVal !== name) {
+          renamePlantEverywhere(name, nextVal);
+          msgTxt.textContent = "«" + name + "» -> «" + nextVal + "» деп оңдолду.";
+        }
+        editingCatPlant = "";
+        renderCat();
+      };
+
+      saveRenBtn.onclick = applyRen;
+      editIn.onkeydown = e => { if (e.key === "Enter") { e.preventDefault(); applyRen(); } };
+      leftGrp.append(cb, editIn, saveRenBtn, cancelRenBtn);
+      row.appendChild(leftGrp);
+      catList.appendChild(row);
+      return;
+    }
+
     const b = document.createElement("button"); b.type = "button"; b.className = "p-btn"; b.textContent = name; b.onclick = () => openPlantDetail(name);
     leftGrp.append(cb, b);
+
+    const rightGrp = document.createElement("div"); rightGrp.className = "row-right";
+
     const advL = document.createElement("label"); advL.className = "adv"; advL.htmlFor = "a" + i;
     const acb = document.createElement("input"); acb.type = "checkbox"; acb.id = "a" + i; acb.dataset.a = name; acb.checked = aSet.has(name);
     acb.onchange = () => { if (acb.checked) cb.checked = true; };
     const atx = document.createElement("span"); atx.textContent = "Кеңеш";
-    advL.append(acb, atx); row.append(leftGrp, advL);
-    if (stepDelMode && oSet.has(name)) {
-      const delB = document.createElement("button"); delB.type = "button"; delB.className = "mini-del"; delB.textContent = "Өчүрүү";
-      delB.onclick = () => { const nu = getU(cur); nu.owned = nu.owned.filter(x => x !== name); nu.adv = nu.adv.filter(x => x !== name); setU(cur, nu); renderCat(); msgTxt.textContent = "«" + name + "» белгиленгендерден өчүрүлдү."; };
-      row.appendChild(delB);
-    }
+    advL.append(acb, atx);
+
+    const renBtn = document.createElement("button");
+    renBtn.type = "button";
+    renBtn.className = "mini-act";
+    renBtn.textContent = "Оңдоо";
+    renBtn.title = "Гүлдүн атын оңдоо";
+    renBtn.onclick = () => {
+      editingCatPlant = name;
+      renderCat();
+    };
+
+    const delMarkLbl = document.createElement("label");
+    delMarkLbl.className = "del-chk-wrap";
+    delMarkLbl.title = "Өчүрүү үчүн галочка белгилеңиз, анан ылдыйдагы баскыч менен тастыктаңыз";
+    const delChk = document.createElement("input");
+    delChk.type = "checkbox";
+    delChk.className = "del-chk-in";
+    delChk.checked = isMarkedDel;
+    delChk.onchange = () => {
+      if (delChk.checked) {
+        delMarkedSet.add(name);
+        msgTxt.textContent = "«" + name + "» өчүрүүгө белгиленди. Тастыктоо үчүн «Белгиленген гүлдү бирден өчүрүү» баскычын басыңыз.";
+      } else {
+        delMarkedSet.delete(name);
+        msgTxt.textContent = "";
+      }
+      renderCat();
+    };
+    const delTxt = document.createElement("span");
+    delTxt.textContent = "Өчүрүү";
+    delMarkLbl.append(delChk, delTxt);
+
+    rightGrp.append(advL, renBtn, delMarkLbl);
+    row.append(leftGrp, rightGrp);
     catList.appendChild(row);
   });
 }
@@ -1497,22 +1686,47 @@ addBtn.onclick = () => {
 };
 
 saveBtn.onclick = () => {
+  if (listCollapsed.cat) {
+    openTab("sel");
+    return;
+  }
   const owned = [...catList.querySelectorAll('input[data-o]:checked')].map(x => x.dataset.o);
   const adv = [...catList.querySelectorAll('input[data-a]:checked')].map(x => x.dataset.a).filter(x => owned.includes(x));
-  setU(cur, {owned, adv}); stepDelMode = false; openTab("sel");
+  setU(cur, {owned, adv});
+  openTab("sel");
 };
 
 stepDelBtn.onclick = () => {
-  stepDelMode = !stepDelMode;
-  stepDelBtn.textContent = stepDelMode ? "Бирден өчүрүүнү бүтүрүү" : "Белгиленген гүлдөрдү бирден өчүрүү";
+  const markedList = [...delMarkedSet];
+  if (!markedList.length) {
+    msgTxt.textContent = "Адегенде өчүрө турган гүлдүн жанындагы «Өчүрүү» галочкасын белгилеңиз.";
+    return;
+  }
+  const targetName = markedList[0];
+  delMarkedSet.delete(targetName);
+
+  const nu = getU(cur);
+  nu.owned = (nu.owned || []).filter(x => x !== targetName);
+  nu.adv = (nu.adv || []).filter(x => x !== targetName);
+  setU(cur, nu);
+
+  const np = getP().filter(x => x !== targetName);
+  setP(np);
+
+  msgTxt.textContent = "«" + targetName + "» тастыкталып өчүрүлдү.";
   renderCat();
 };
 
 clearAllBtn.onclick = () => {
-  setU(cur, {owned:[], adv:[]}); stepDelMode = false;
-  stepDelBtn.textContent = "Белгиленген гүлдөрдү бирден өчүрүү";
+  delMarkedSet.clear();
+  setU(cur, {owned:[], adv:[]});
   renderCat(); msgTxt.textContent = "Бардык гүлдөр жок деп өчүрүлдү.";
 };
+
+bindListCollapse("toggleSelListBtn", "selList", "sel", renderSel);
+bindListCollapse("toggleCatListBtn", "catList", "cat", renderCat);
+bindListCollapse("toggleChatListBtn", "postsList", "chat", renderChat);
+bindListCollapse("toggleQaListBtn", "qaList", "qa", renderQa);
 </script>
 </body>
 </html>
