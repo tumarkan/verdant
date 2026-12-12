@@ -64,6 +64,9 @@
     .add{display:flex;gap:8px;margin-bottom:10px}
     .p-card{border:1px solid var(--ln);border-radius:14px;padding:14px;background:var(--ib)}
     .prof-top{display:flex;flex-direction:column;align-items:center;gap:8px;margin-bottom:14px;text-align:center}
+    .prof-badges{display:flex;gap:6px;flex-wrap:wrap;justify-content:center}
+    .fol-box{display:flex;flex-direction:column;gap:8px;padding:10px;border-radius:10px;border:1px solid var(--ln);background:var(--bg);margin-bottom:12px}
+    .fol-row{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:7px 9px;border-radius:8px;background:var(--ib);border:1px solid var(--ln);font-size:13px}
     .p-photo-box{width:100%;height:195px;border-radius:11px;overflow:hidden;background:#cfe3d3;display:flex;align-items:center;justify-content:center;margin-bottom:12px}
     .p-photo-box img{width:100%;height:100%;object-fit:cover;display:block}
     .p-name{font-size:20px;font-weight:700;color:var(--g);margin-bottom:6px}
@@ -86,21 +89,13 @@
     .post-act-btns{display:flex;align-items:center;gap:4px;flex-wrap:wrap}
     .eye-cnt{display:inline-flex;align-items:center;gap:3px;padding:2px 7px;border-radius:999px;background:var(--bg);border:1px solid var(--ln);color:var(--g);font-size:11px;font-weight:700;white-space:nowrap}
     .post-plant{font-size:16px;font-weight:700;color:var(--g)}
-    .qa-flower-tag{font-family:'Alex Brush',cursive;font-size:15px;letter-spacing:0.3px;color:#7c4d12;background:#fdf3e3;border:1px solid #e8cfa6;border-radius:8px;padding:2px 9px;display:inline-block;align-self:flex-start;margin-bottom:6px}
-    .qa-topic-txt{font-family:system-ui,-apple-system,sans-serif;font-size:15.5px;font-weight:600;line-height:1.45;color:#154c5c;background:#e6f2f5;border-left:3px solid #154c5c;border-radius:8px;padding:9px 11px;margin-top:6px;cursor:pointer}
+    .qa-flower-tag{font-family:'Alex Brush',cursive;font-size:15px;letter-spacing:0.3px;color:#7c4d12;padding:1px 2px;display:inline-block;align-self:flex-start;margin-bottom:6px}
+    .qa-topic-txt{font-family:system-ui,-apple-system,sans-serif;font-size:15.5px;font-weight:600;line-height:1.45;color:#154c5c;padding:2px 0;margin-top:6px;cursor:pointer}
     .post-caption-txt{font-size:14px;line-height:1.5;color:var(--td);white-space:pre-line}
-    .text-only-box{padding:14px 12px;border-radius:10px;background:var(--bg);border:1px solid var(--ln)}
-    .text-only-box.align-center{text-align:center}
-    .text-only-box.align-left{text-align:left}
-    .text-only-box.align-right{text-align:right}
-    .media-overlay-wrap{position:relative;border-radius:12px;overflow:hidden;background:#16261c}
-    .post-media-over{width:100%;min-height:240px;max-height:360px;object-fit:cover;display:block;cursor:pointer}
-    .media-text-overlay{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:18px 16px;background:rgba(12,22,16,0.48);pointer-events:none}
-    .media-text-overlay.pos-bottom{justify-content:flex-end;align-items:flex-start;text-align:left;background:linear-gradient(to top,rgba(12,22,16,0.88) 0%,rgba(12,22,16,0.45) 52%,rgba(12,22,16,0.08) 100%)}
-    .media-text-overlay.pos-top{justify-content:flex-start;align-items:flex-start;text-align:left;background:linear-gradient(to bottom,rgba(12,22,16,0.88) 0%,rgba(12,22,16,0.45) 52%,rgba(12,22,16,0.08) 100%)}
-    .over-title{color:#fff;font-size:20px;font-weight:800;line-height:1.25;text-shadow:0 2px 10px rgba(0,0,0,0.75);margin-bottom:8px}
-    .over-para{color:#f2f8f4;font-size:13.5px;line-height:1.45;white-space:pre-line;text-shadow:0 1px 8px rgba(0,0,0,0.85);background:rgba(12,22,16,0.45);padding:8px 12px;border-radius:10px;border:1px solid rgba(106,209,140,0.45)}
-    .media-text-overlay.pos-bottom .over-para,.media-text-overlay.pos-top .over-para{background:none;border:none;border-left:3px solid #6ad18c;border-radius:0;padding:0 0 0 9px}
+    .simple-post-body{display:flex;flex-direction:column;gap:6px;padding:2px 0}
+    .simple-post-body.align-center{text-align:center}
+    .simple-post-body.align-left{text-align:left}
+    .simple-post-body.align-right{text-align:right}
     .post-edit-box{display:flex;flex-direction:column;gap:6px;padding:10px;border-radius:10px;background:var(--bg);border:1px solid var(--ln)}
     .post-media{width:100%;border-radius:10px;max-height:240px;object-fit:cover;background:#cfe3d3;cursor:pointer}
     .post-vid{width:100%;border-radius:10px;max-height:240px;background:#16261c}
@@ -195,11 +190,11 @@
         <div class="photo-lbl">Пост жүктөө (сүрөттүү же сүрөтсүз текст)</div>
         <input class="in" id="postPlantIn" type="text" placeholder="Баш тема / Гүлдүн аты (мис: Хлорофитум)" />
         <textarea class="ta" id="postParaIn" placeholder="Абзац / Посттун тексти..."></textarea>
-        <label class="photo-lbl">Тексттин орду (сүрөтсүз же сүрөттүү постто):</label>
+        <label class="photo-lbl">Тексттин тегиздөөсү:</label>
         <select class="in" id="postPosIn" style="padding:9px 10px;font-size:13px">
           <option value="center" selected>Ортосуна</option>
-          <option value="left">Сол жагына / Ылдый жагына</option>
-          <option value="top">Жогору жагына</option>
+          <option value="left">Сол жагына</option>
+          <option value="right">Оң жагына</option>
         </select>
         <label class="photo-lbl">Сүрөт тандоо (милдеттүү эмес):</label>
         <input type="file" id="postImgFile" accept="image/*" style="font-size:12px" />
@@ -254,8 +249,24 @@
           <div class="av-lg" id="profAvBox"></div>
           <div class="p-name" id="profPreviewName" style="margin-bottom:0"></div>
           <div class="acc-sub" id="profAccInfo"></div>
-          <span class="eye-cnt" id="profLoginEye">👁 0 логин кирүү</span>
+          <div class="prof-badges">
+            <span class="eye-cnt" id="profFollowersBadge">👁 0 катталуучу</span>
+            <span class="eye-cnt" id="profFollowingBadge">0 катталган</span>
+            <span class="eye-cnt" id="profLoginEye">👁 0 кирүү</span>
+          </div>
+          <button class="sm" id="toggleFollowMgrBtn" type="button">Катталуучуларды башкаруу</button>
         </div>
+
+        <div class="fol-box" id="followManagerBox" style="display:none">
+          <div class="photo-lbl">Катталуучулар жана катталгандар</div>
+          <div class="add" style="margin-bottom:4px">
+            <input class="in" id="followerNameIn" type="text" placeholder="Аты же аккаунту (мис: Айгүл)..." style="padding:8px 10px;font-size:12.5px" />
+            <button class="sm" id="addFollowerBtn" type="button">+ Кошуу</button>
+          </div>
+          <div class="list" id="followersList"></div>
+          <div class="msg" id="folMsg"></div>
+        </div>
+
         <div class="photo-tools">
           <label class="photo-lbl">Аты-жөнүңүз (мис: Нишанова Т .):</label>
           <input class="in" id="profNameIn" type="text" placeholder="Аты-жөнүңүздү жазыңыз..." style="padding:9px 10px;font-size:13px" />
@@ -298,7 +309,7 @@
 const DEF = ["Хлорофитум","Эпипремнум золотистый","Alocasia Jacklyn","Alocasia Venom","Alocasia Regal Shields","Камелия","Азалия","Монстера","Спатифиллум","Замиокулькас"];
 
 const PLANT_PROFILES = {
-  "Хлорофитум": { bio: "Хлорофитум (анын ичинде хлорофитум вариегатный да популярдуу) — жашыл жана ак-сары тилкелүү жалбырактуу, үйдөгү эң жандуу өсүмдүктөрдүн бири. «Усики» бутактарында бат эле жаңы көчөттөрдү байлайт.", traits: ["Вариегаттык тилкелүү жалбырактуу түрлөрү бар","Тез көбөйөт жана жаңы көчөттөрдү берет","Абаны жашыл тазалайт","Кургакчылыкка да, ысыкка да чыдамдуу"] },
+  "Хлорофитум": { bio: "Хлорофитум (анын ичинде хлорофитум вариегатный да популярдуу) — жашыл жана ак-сары тилкелүү жалбырактуу, үйдөгү эң жандуу өсүмдүктөрдүн бири. «Усики» бутактарында бат эле жаңы көчөттөрдү байлайт.", traits: ["Вариегаттык тилкелүү жалбырактуу түрлөрү бар","Тез көбөйөт жана жаңы көчөттөрдү берет","Абаны жакшы тазалайт","Кургакчылыкка да, ысыкка да чыдамдуу"] },
   "Эпипремнум золотистый": { bio: "Эпипремнум золотистый — жүрөк формасындагы алтын-жашыл жалбырактары бар ийкемдүү лиана. Терезенин жанында салаңдап же тирөөч менен өйдө чырмалып өсөт.", traits: ["Алтын-жашыл өңдөгү кооз жалбырактары бар","Тез өсөт жана калемчеден оңой көбөйөт","Жарык аз жерлерге да көнөт","Сууну ашыкча бербесеңиз, ыңгайлуу өсөт"] },
   "Alocasia Jacklyn": { bio: "Alocasia Jacklyn — терең оймолуу, кесилген өзгөчө жалбырактары жана кара-жашыл тамырчалары менен айырмаланган кооз алоказия.", traits: ["Өзгөчө оймолуу жалбырак формасы бар","Түйүнүнөн (клубень) көбөйтүлөт","Жарык, бирок түз тийген күндөн корголгон жерди сүйөт","Топурагы аба өткөргүч жана жеңил болушу керек"] },
   "Alocasia Venom": { bio: "Alocasia Venom — кочкул, өзгөчө рельефтүү жалбырактары менен коллекциялык өсүмдүктөрдүн катарына кирген көрктүү гүл.", traits: ["Кочкул жана өзгөчө текстуралуу жалбырактар","Интерьерде өзгөчө акцент болуп турат","Абанын нымдуулугуна жана жылуулукка сезимтал","Сууну токтотуп койбой, туура режимде сугаруу маанилүү"] },
@@ -321,7 +332,7 @@ function makeUniqueSvg(name) {
   return "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(svg);
 }
 
-const K_P = "vd_plants_v3", K_U = "vd_users_v3", K_PH = "vd_photos_v3", K_C = "vd_chat_v1", K_A = "vd_auth_v1", K_PR = "vd_profiles_v1", K_L = "vd_login_views_v1", K_Q = "vd_qa_v1";
+const K_P = "vd_plants_v3", K_U = "vd_users_v3", K_PH = "vd_photos_v3", K_C = "vd_chat_v1", K_A = "vd_auth_v1", K_PR = "vd_profiles_v1", K_L = "vd_login_views_v1", K_Q = "vd_qa_v1", K_F = "vd_follows_v1";
 let cur = "", stepDelMode = false, prevTab = "sel", curDetailPlant = "", draftImg = "", draftAv = "", editingPostId = null, editingQaId = null, chatFilterMode = "all", chatSearchQuery = "", qaFilterMode = "all", qaSearchQuery = "";
 
 function readStore(key, fallback) {
@@ -349,6 +360,29 @@ const getAllProfiles = () => readStore(K_PR, {});
 const setAllProfiles = v => writeStore(K_PR, v);
 const getLoginViews = () => readStore(K_L, {});
 const setLoginViews = v => writeStore(K_L, v);
+const getAllFollows = () => readStore(K_F, {});
+const setAllFollows = v => writeStore(K_F, v);
+
+function getUserFollows(accKey) {
+  if (!accKey) return { followers: [], following: [] };
+  const map = getAllFollows();
+  const data = map[accKey.toLowerCase()];
+  if (!data) return { followers: [], following: [] };
+  return {
+    followers: Array.isArray(data.followers) ? data.followers : [],
+    following: Array.isArray(data.following) ? data.following : []
+  };
+}
+
+function setUserFollows(accKey, data) {
+  if (!accKey) return;
+  const map = getAllFollows();
+  map[accKey.toLowerCase()] = {
+    followers: Array.isArray(data.followers) ? data.followers : [],
+    following: Array.isArray(data.following) ? data.following : []
+  };
+  setAllFollows(map);
+}
 
 function getUserLoginCount(accKey) {
   if (!accKey) return 0;
@@ -452,9 +486,18 @@ const accSubLbl = document.getElementById("accSubLbl");
 const topAvBox = document.getElementById("topAvBox");
 const topLoginEye = document.getElementById("topLoginEye");
 const profLoginEye = document.getElementById("profLoginEye");
+const profFollowersBadge = document.getElementById("profFollowersBadge");
+const profFollowingBadge = document.getElementById("profFollowingBadge");
 const swBtn = document.getElementById("swBtn");
 const ownerHeaderBtn = document.getElementById("ownerHeaderBtn");
 const openBtn = document.getElementById("openBtn");
+
+function refreshFollowStats() {
+  if (!cur) return;
+  const fol = getUserFollows(cur);
+  if (profFollowersBadge) profFollowersBadge.textContent = "👁 " + fol.followers.length + " катталуучу";
+  if (profFollowingBadge) profFollowingBadge.textContent = fol.following.length + " катталган";
+}
 
 function refreshTopUser() {
   if (!cur) return;
@@ -466,6 +509,7 @@ function refreshTopUser() {
   fillAvatarEl(topAvBox, cur, dName);
   topLoginEye.textContent = "👁 " + lCnt;
   if (profLoginEye) profLoginEye.textContent = "👁 " + lCnt + " кирүү";
+  refreshFollowStats();
 }
 
 function lockToLogin() {
@@ -530,7 +574,7 @@ swBtn.onclick = lockToLogin;
 
 const tSel = document.getElementById("tSel"), tCat = document.getElementById("tCat"), tChat = document.getElementById("tChat"), tQa = document.getElementById("tQa");
 const selView = document.getElementById("selView"), catView = document.getElementById("catView"), chatView = document.getElementById("chatView"), qaView = document.getElementById("qaView"), profileView = document.getElementById("profileView"), detailView = document.getElementById("detailView"), mainTabs = document.getElementById("mainTabs");
-const msgTxt = document.getElementById("msgTxt"), postMsg = document.getElementById("postMsg"), qaMsg = document.getElementById("qaMsg"), profMsg = document.getElementById("profMsg");
+const msgTxt = document.getElementById("msgTxt"), postMsg = document.getElementById("postMsg"), qaMsg = document.getElementById("qaMsg"), profMsg = document.getElementById("profMsg"), folMsg = document.getElementById("folMsg");
 
 function hideAllSubViews() {
   selView.style.display = "none";
@@ -543,7 +587,7 @@ function hideAllSubViews() {
 
 function openTab(t) {
   if (!cur) { lockToLogin(); return; }
-  msgTxt.textContent = ""; postMsg.textContent = ""; qaMsg.textContent = ""; profMsg.textContent = "";
+  msgTxt.textContent = ""; postMsg.textContent = ""; qaMsg.textContent = ""; profMsg.textContent = ""; folMsg.textContent = "";
   hideAllSubViews();
   mainTabs.style.display = "flex";
   tSel.classList.toggle("on", t === "sel");
@@ -560,7 +604,88 @@ tCat.onclick = () => openTab("cat");
 tChat.onclick = () => openTab("chat");
 tQa.onclick = () => openTab("qa");
 
-const profAvBox = document.getElementById("profAvBox"), profPreviewName = document.getElementById("profPreviewName"), profAccInfo = document.getElementById("profAccInfo"), profNameIn = document.getElementById("profNameIn"), profAvFile = document.getElementById("profAvFile"), profAvUrl = document.getElementById("profAvUrl"), saveProfBtn = document.getElementById("saveProfBtn"), clearAvBtn = document.getElementById("clearAvBtn"), backFromProfBtn = document.getElementById("backFromProfBtn");
+const profAvBox = document.getElementById("profAvBox"), profPreviewName = document.getElementById("profPreviewName"), profAccInfo = document.getElementById("profAccInfo"), profNameIn = document.getElementById("profNameIn"), profAvFile = document.getElementById("profAvFile"), profAvUrl = document.getElementById("profAvUrl"), saveProfBtn = document.getElementById("saveProfBtn"), clearAvBtn = document.getElementById("clearAvBtn"), backFromProfBtn = document.getElementById("backFromProfBtn"), toggleFollowMgrBtn = document.getElementById("toggleFollowMgrBtn"), followManagerBox = document.getElementById("followManagerBox"), followerNameIn = document.getElementById("followerNameIn"), addFollowerBtn = document.getElementById("addFollowerBtn"), followersList = document.getElementById("followersList");
+
+function renderFollowersList() {
+  if (!cur || !followersList) return;
+  const fol = getUserFollows(cur);
+  followersList.innerHTML = "";
+  if (!fol.followers.length) {
+    followersList.innerHTML = '<div class="empty">Азырынча катталуучулар тизмеси бош.</div>';
+    refreshFollowStats();
+    return;
+  }
+  fol.followers.forEach((person, idx) => {
+    const row = document.createElement("div"); row.className = "fol-row";
+    const nameSpan = document.createElement("span");
+    nameSpan.style.fontWeight = "600";
+    nameSpan.textContent = person;
+
+    const rightGrp = document.createElement("div");
+    rightGrp.style.display = "flex";
+    rightGrp.style.gap = "5px";
+
+    const isFollowingBack = fol.following.some(x => x.toLowerCase() === person.toLowerCase());
+    const subBtn = document.createElement("button");
+    subBtn.type = "button";
+    subBtn.className = "mini-act" + (isFollowingBack ? " on" : "");
+    subBtn.textContent = isFollowingBack ? "Катталганмын" : "Катталуу";
+    subBtn.onclick = () => {
+      const latest = getUserFollows(cur);
+      const existsIdx = latest.following.findIndex(x => x.toLowerCase() === person.toLowerCase());
+      if (existsIdx >= 0) latest.following.splice(existsIdx, 1);
+      else latest.following.push(person);
+      setUserFollows(cur, latest);
+      renderFollowersList();
+    };
+
+    const rmBtn = document.createElement("button");
+    rmBtn.type = "button";
+    rmBtn.className = "mini-act del";
+    rmBtn.textContent = "Өчүрүү";
+    rmBtn.onclick = () => {
+      const latest = getUserFollows(cur);
+      latest.followers.splice(idx, 1);
+      setUserFollows(cur, latest);
+      folMsg.textContent = "«" + person + "» өчүрүлдү.";
+      renderFollowersList();
+    };
+
+    rightGrp.append(subBtn, rmBtn);
+    row.append(nameSpan, rightGrp);
+    followersList.appendChild(row);
+  });
+  refreshFollowStats();
+}
+
+toggleFollowMgrBtn.onclick = () => {
+  const isOpen = followManagerBox.style.display !== "none";
+  followManagerBox.style.display = isOpen ? "none" : "flex";
+  if (!isOpen) renderFollowersList();
+};
+
+function addFollowerEntry() {
+  if (!cur) return;
+  const val = followerNameIn.value.trim();
+  if (!val) {
+    folMsg.textContent = "Катталуучунун атын жазыңыз.";
+    followerNameIn.focus();
+    return;
+  }
+  const latest = getUserFollows(cur);
+  if (latest.followers.some(x => x.toLowerCase() === val.toLowerCase())) {
+    folMsg.textContent = "Бул адам тизмеде бар.";
+    return;
+  }
+  latest.followers.push(val);
+  setUserFollows(cur, latest);
+  followerNameIn.value = "";
+  folMsg.textContent = "«" + val + "» кошулду.";
+  renderFollowersList();
+}
+
+addFollowerBtn.onclick = addFollowerEntry;
+followerNameIn.onkeydown = e => { if (e.key === "Enter") { e.preventDefault(); addFollowerEntry(); } };
 
 function renderProfileEditor() {
   const pr = getProfile(cur);
@@ -572,6 +697,7 @@ function renderProfileEditor() {
   profAccInfo.textContent = cur;
   fillAvatarEl(profAvBox, cur, getDisplayName(cur));
   refreshTopUser();
+  if (followManagerBox.style.display !== "none") renderFollowersList();
 }
 
 ownerHeaderBtn.onclick = () => {
@@ -664,11 +790,11 @@ function isDirectVideoUrl(url) {
   return /\.(mp4|webm|ogg)(\?|#|$)/i.test(url);
 }
 
-function buildTextOnlyBlock(postObj) {
+function buildSimplePostBody(postObj) {
   const posMode = postObj.pos || "center";
-  const alignClass = posMode === "left" || posMode === "bottom" ? "align-left" : posMode === "right" ? "align-right" : "align-center";
+  const alignClass = posMode === "left" ? "align-left" : posMode === "right" ? "align-right" : "align-center";
   const box = document.createElement("div");
-  box.className = "text-only-box " + alignClass;
+  box.className = "simple-post-body " + alignClass;
 
   const tEl = document.createElement("div");
   tEl.className = "post-plant";
@@ -678,7 +804,6 @@ function buildTextOnlyBlock(postObj) {
   if (postObj.para) {
     const pEl = document.createElement("p");
     pEl.className = "post-caption-txt";
-    pEl.style.marginTop = "6px";
     pEl.textContent = postObj.para;
     box.appendChild(pEl);
   }
@@ -798,11 +923,7 @@ function renderChat() {
     };
     actBtns.append(postEye, editPostBtn, delPostBtn);
     head.append(whoRow, actBtns);
-    card.append(head);
-
-    if (!p.img) {
-      card.appendChild(buildTextOnlyBlock(p));
-    }
+    card.append(head, buildSimplePostBody(p));
 
     if (editingPostId === p.id) {
       const editBox = document.createElement("div"); editBox.className = "post-edit-box";
@@ -824,7 +945,7 @@ function renderChat() {
       posEditIn.className = "in";
       posEditIn.style.padding = "8px 10px";
       posEditIn.style.fontSize = "12.5px";
-      [["center","Ортосуна"],["left","Сол жагына / Ылдый жагына"],["top","Жогору жагына"]].forEach(([val, lbl]) => {
+      [["center","Ортосуна"],["left","Сол жагына"],["right","Оң жагына"]].forEach(([val, lbl]) => {
         const opt = document.createElement("option");
         opt.value = val;
         opt.textContent = lbl;
@@ -905,30 +1026,13 @@ function renderChat() {
     }
 
     if (p.img) {
-      const mWrap = document.createElement("div"); mWrap.className = "media-overlay-wrap";
       const im = document.createElement("img");
-      im.className = "post-media-over";
+      im.className = "post-media";
       im.src = p.img;
       im.alt = p.plant;
       im.onclick = () => bumpPostViews(p.id);
-      im.onerror = () => {
-        mWrap.remove();
-        card.insertBefore(buildTextOnlyBlock(p), card.children[1] || null);
-      };
-
-      const posMode = p.pos || "center";
-      const ov = document.createElement("div");
-      ov.className = "media-text-overlay" + (posMode === "bottom" || posMode === "left" ? " pos-bottom" : posMode === "top" ? " pos-top" : "");
-      const ovTitle = document.createElement("div"); ovTitle.className = "over-title"; ovTitle.textContent = p.plant;
-      ov.appendChild(ovTitle);
-
-      if (p.para) {
-        const ovPara = document.createElement("div"); ovPara.className = "over-para"; ovPara.textContent = p.para;
-        ov.appendChild(ovPara);
-      }
-
-      mWrap.append(im, ov);
-      card.appendChild(mWrap);
+      im.onerror = () => { im.style.display = "none"; };
+      card.appendChild(im);
     }
 
     const videoSource = p.vidUrl || p.vid || "";
