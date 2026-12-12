@@ -30,7 +30,7 @@
     .btn-out{width:100%;padding:11px;border-radius:11px;border:1px solid var(--g);background:transparent;color:var(--g);font-size:13px;font-weight:600;cursor:pointer}
     .btn-del{width:100%;padding:11px;border-radius:11px;border:1px solid #a61b1b;background:transparent;color:#a61b1b;font-size:13px;font-weight:600;cursor:pointer}
     .mini-del{padding:5px 8px;border-radius:8px;border:1px solid #a61b1b;background:transparent;color:#a61b1b;font-size:12px;font-weight:600;cursor:pointer}
-    .mini-act{padding:3px 7px;border-radius:7px;border:1px solid var(--ln);background:var(--ib);color:var(--td);font-size:11px;font-weight:600;cursor:pointer}
+    .mini-act{padding:3px 7px;border-radius:7px;border:1px solid var(--ln);background:var(--ib);color:var(--td);font-size:11px;font-weight:600;cursor:pointer;white-space:nowrap}
     .mini-act.on{background:var(--g);color:#fff;border-color:var(--g)}
     .mini-act.del{border-color:#e0b4b4;color:#a61b1b}
     .err{display:none;color:#a61b1b;font-size:13px}
@@ -81,11 +81,13 @@
     .vid-bar{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 10px;border-radius:10px;background:var(--bg);border:1px solid var(--ll)}
     .vid-cap{font-size:12.5px;font-weight:700;color:var(--g);min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
     .post-card{display:flex;flex-direction:column;gap:8px;padding:12px;border-radius:12px;border:1px solid var(--ln);background:var(--ib)}
-    .post-head{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:12px;color:var(--tm);font-weight:600}
+    .post-head{display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;font-size:12px;color:var(--tm);font-weight:600}
     .who-row{display:inline-flex;align-items:center;gap:6px;min-width:0}
-    .post-act-btns{display:flex;align-items:center;gap:5px;flex-shrink:0}
+    .post-act-btns{display:flex;align-items:center;gap:4px;flex-wrap:wrap}
     .eye-cnt{display:inline-flex;align-items:center;gap:3px;padding:2px 7px;border-radius:999px;background:var(--bg);border:1px solid var(--ln);color:var(--g);font-size:11px;font-weight:700;white-space:nowrap}
     .post-plant{font-size:16px;font-weight:700;color:var(--g)}
+    .qa-flower-tag{font-family:'Alex Brush',cursive;font-size:15px;letter-spacing:0.3px;color:#7c4d12;background:#fdf3e3;border:1px solid #e8cfa6;border-radius:8px;padding:2px 9px;display:inline-block;align-self:flex-start;margin-bottom:6px}
+    .qa-topic-txt{font-family:system-ui,-apple-system,sans-serif;font-size:15.5px;font-weight:600;line-height:1.45;color:#154c5c;background:#e6f2f5;border-left:3px solid #154c5c;border-radius:8px;padding:9px 11px;margin-top:6px;cursor:pointer}
     .post-caption-txt{font-size:14px;line-height:1.5;color:var(--td);white-space:pre-line}
     .text-only-box{padding:14px 12px;border-radius:10px;background:var(--bg);border:1px solid var(--ln)}
     .text-only-box.align-center{text-align:center}
@@ -110,8 +112,8 @@
     .cmt-btns{display:flex;align-items:center;gap:4px;flex-shrink:0}
     .cmt-who{font-weight:700;color:var(--g);font-size:12px}
     .cmt-form{display:flex;gap:6px}
-    .qa-status-wait{font-size:11px;font-weight:700;padding:2px 8px;border-radius:999px;background:#fff3cd;color:#6b4e00;border:1px solid #e6c667}
-    .qa-status-done{font-size:11px;font-weight:700;padding:2px 8px;border-radius:999px;background:#d8efe0;color:#1b4d2e;border:1px solid #8ac49d}
+    .qa-status-wait{font-size:11px;font-weight:700;padding:2px 8px;border-radius:999px;background:#fff3cd;color:#6b4e00;border:1px solid #e6c667;white-space:nowrap}
+    .qa-status-done{font-size:11px;font-weight:700;padding:2px 8px;border-radius:999px;background:#d8efe0;color:#1b4d2e;border:1px solid #8ac49d;white-space:nowrap}
     .best-badge{font-size:11px;font-weight:700;color:var(--g)}
   </style>
 </head>
@@ -227,7 +229,7 @@
       <div class="post-box">
         <div class="photo-lbl">Жаңы суроо берүү</div>
         <input class="in" id="qaPlantIn" type="text" placeholder="Кайсы гүл жөнүндө (мис: Алокази Сабрина)..." style="padding:9px 10px;font-size:13px" />
-        <textarea class="ta" id="qaQuestionIn" placeholder="Сурооңузду жазыңыз (мис: Кантип туура сугарам жана жарык кайда коём?)..."></textarea>
+        <textarea class="ta" id="qaQuestionIn" placeholder="Сурооңузду / темаңызды жазыңыз..."></textarea>
         <button class="btn" id="pubQaBtn" type="button">Суроо жөнөтүү</button>
         <div class="msg" id="qaMsg"></div>
       </div>
@@ -296,7 +298,7 @@
 const DEF = ["Хлорофитум","Эпипремнум золотистый","Alocasia Jacklyn","Alocasia Venom","Alocasia Regal Shields","Камелия","Азалия","Монстера","Спатифиллум","Замиокулькас"];
 
 const PLANT_PROFILES = {
-  "Хлорофитум": { bio: "Хлорофитум (анын ичинде хлорофитум вариегатный да популярдуу) — жашыл жана ак-сары тилкелүү жалбырактуу, үйдөгү эң жандуу өсүмдүктөрдүн бири. «Усики» бутактарында бат эле жаңы көчөттөрдү байлайт.", traits: ["Вариегаттык тилкелүү жалбырактуу түрлөрү бар","Тез көбөйөт жана жаңы көчөттөрдү берет","Абаны жакшы тазалайт","Кургакчылыкка да, ысыкка да чыдамдуу"] },
+  "Хлорофитум": { bio: "Хлорофитум (анын ичинде хлорофитум вариегатный да популярдуу) — жашыл жана ак-сары тилкелүү жалбырактуу, үйдөгү эң жандуу өсүмдүктөрдүн бири. «Усики» бутактарында бат эле жаңы көчөттөрдү байлайт.", traits: ["Вариегаттык тилкелүү жалбырактуу түрлөрү бар","Тез көбөйөт жана жаңы көчөттөрдү берет","Абаны жашыл тазалайт","Кургакчылыкка да, ысыкка да чыдамдуу"] },
   "Эпипремнум золотистый": { bio: "Эпипремнум золотистый — жүрөк формасындагы алтын-жашыл жалбырактары бар ийкемдүү лиана. Терезенин жанында салаңдап же тирөөч менен өйдө чырмалып өсөт.", traits: ["Алтын-жашыл өңдөгү кооз жалбырактары бар","Тез өсөт жана калемчеден оңой көбөйөт","Жарык аз жерлерге да көнөт","Сууну ашыкча бербесеңиз, ыңгайлуу өсөт"] },
   "Alocasia Jacklyn": { bio: "Alocasia Jacklyn — терең оймолуу, кесилген өзгөчө жалбырактары жана кара-жашыл тамырчалары менен айырмаланган кооз алоказия.", traits: ["Өзгөчө оймолуу жалбырак формасы бар","Түйүнүнөн (клубень) көбөйтүлөт","Жарык, бирок түз тийген күндөн корголгон жерди сүйөт","Топурагы аба өткөргүч жана жеңил болушу керек"] },
   "Alocasia Venom": { bio: "Alocasia Venom — кочкул, өзгөчө рельефтүү жалбырактары менен коллекциялык өсүмдүктөрдүн катарына кирген көрктүү гүл.", traits: ["Кочкул жана өзгөчө текстуралуу жалбырактар","Интерьерде өзгөчө акцент болуп турат","Абанын нымдуулугуна жана жылуулукка сезимтал","Сууну токтотуп койбой, туура режимде сугаруу маанилүү"] },
@@ -1095,7 +1097,7 @@ pubQaBtn.onclick = () => {
   const plantVal = qaPlantIn.value.trim();
   const qVal = qaQuestionIn.value.trim();
   if (!qVal) {
-    qaMsg.textContent = "Сурооңузду жазыңыз.";
+    qaMsg.textContent = "Сурооңузду / темаңызды жазыңыз.";
     qaQuestionIn.focus();
     return;
   }
@@ -1178,14 +1180,11 @@ function renderQa() {
     head.append(whoRow, actBtns);
 
     const plantTag = document.createElement("div");
-    plantTag.style.fontSize = "12px";
-    plantTag.style.fontWeight = "700";
-    plantTag.style.color = "var(--ll)";
+    plantTag.className = "qa-flower-tag";
     plantTag.textContent = "Гүл: " + item.plant;
 
     const qText = document.createElement("div");
-    qText.className = "post-plant";
-    qText.style.cursor = "pointer";
+    qText.className = "qa-topic-txt";
     qText.textContent = item.question;
     qText.onclick = () => bumpQaViews(item.id);
 
