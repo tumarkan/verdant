@@ -6,6 +6,7 @@
   <meta name="google" content="notranslate" />
   <title>Verdant</title>
   <link href="https://fonts.googleapis.com/css2?family=Alex+Brush&display=swap" rel="stylesheet">
+  <!-- [СЕКЦИЯ 1: СТИЛДЕР (CSS)] -->
   <style>
     :root{--bg:#dceade;--g:#235838;--gh:#194229;--ll:#4a9663;--td:#16261c;--tm:#4b6153;--ln:#b9cfbe;--ib:#eef5ef}
     *{box-sizing:border-box;margin:0;padding:0}
@@ -95,8 +96,10 @@
     .post-act-btns{display:flex;align-items:center;gap:4px;flex-wrap:wrap}
     .eye-cnt{display:inline-flex;align-items:center;gap:3px;padding:2px 7px;border-radius:999px;background:var(--bg);border:1px solid var(--ln);color:var(--g);font-size:11px;font-weight:700;white-space:nowrap}
     .post-plant{font-size:16px;font-weight:700;color:var(--g)}
-    .qa-flower-tag{font-family:'Alex Brush',cursive;font-size:15px;letter-spacing:0.3px;color:#7c4d12;padding:1px 2px;display:inline-block;align-self:flex-start;margin-bottom:8px}
-    .qa-topic-txt{font-family:system-ui,-apple-system,sans-serif;font-size:16px;font-weight:800;line-height:1.45;color:#0b5ed7;padding:2px 0;margin-top:8px;cursor:pointer}
+    .qa-flower-row{display:inline-flex;align-items:baseline;gap:6px;align-self:flex-start;margin-bottom:6px;flex-wrap:wrap}
+    .qa-flower-prefix{font-family:system-ui,-apple-system,sans-serif;font-size:14px;font-weight:700;color:#16261c}
+    .qa-flower-name{font-family:system-ui,-apple-system,sans-serif;font-size:15px;font-weight:800;text-transform:uppercase;letter-spacing:0.4px;color:#0b5ed7}
+    .qa-topic-txt{font-family:Georgia,'Times New Roman',serif;font-size:16px;font-weight:600;line-height:1.5;color:#194229;padding:2px 0;margin-top:6px;cursor:pointer}
     .post-caption-txt{font-size:14px;line-height:1.5;color:var(--td);white-space:pre-line}
     .simple-post-body{display:flex;flex-direction:column;gap:6px;padding:2px 0}
     .simple-post-body.align-center{text-align:center}
@@ -120,6 +123,7 @@
 </head>
 <body>
 <div class="wrap">
+  <!-- [СЕКЦИЯ 2: БАШ БЕТИ ЖАНА КИРҮҮ (HTML)] -->
   <header class="hdr" id="brandHdr">
     <svg width="70" height="70" viewBox="0 0 100 100" fill="none">
       <path d="M49 84C30 73 16 53 18 24C37 26 49 43 49 84Z" fill="#4A9663"/>
@@ -148,6 +152,7 @@
     </div>
   </section>
 
+  <!-- [СЕКЦИЯ 3: НЕГИЗГИ ТИРКЕМЕ БӨЛҮМДӨРҮ (HTML)] -->
   <section id="appSec" style="display:none">
     <div class="top">
       <button class="owner-trigger" id="ownerHeaderBtn" type="button" title="Профиль жана аты-жөнүн өзгөртүү">
@@ -241,7 +246,7 @@
     <div id="qaView" style="display:none">
       <div class="post-box">
         <div class="photo-lbl">Жаңы суроо берүү</div>
-        <input class="in" id="qaPlantIn" type="text" placeholder="Кайсы гүл жөнүндө (мис: Алокази Сабрина)..." style="padding:9px 10px;font-size:13px" />
+        <input class="in" id="qaPlantIn" type="text" placeholder="Кайсы гүл жөнүндө (мис: Алоказии Сабрина)..." style="padding:9px 10px;font-size:13px" />
         <textarea class="ta" id="qaQuestionIn" placeholder="Сурооңузду / темаңызды жазыңыз..."></textarea>
         <button class="btn" id="pubQaBtn" type="button">Суроо жөнөтүү</button>
         <div class="msg" id="qaMsg"></div>
@@ -327,6 +332,7 @@
   </section>
 </div>
 
+<!-- [СЕКЦИЯ 4: БАШТАПКЫ МААЛЫМАТТАР (JS)] -->
 <script>
 const DEF = ["Хлорофитум","Эпипремнум золотистый","Alocasia Jacklyn","Alocasia Venom","Alocasia Regal Shields","Камелия","Азалия","Монстера","Спатифиллум","Замиокулькас"];
 
@@ -353,7 +359,10 @@ function makeUniqueSvg(name) {
   const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="420" height="220" viewBox="0 0 420 220"><rect width="420" height="220" rx="12" fill="${pal[2]}"/><circle cx="210" cy="102" r="66" fill="#ffffff" opacity="0.45"/><g transform="translate(210,162) rotate(${angle})"><path d="M0 0 C-38 -25 -56 -68 -42 -118 C-12 -110 4 -68 0 0Z" fill="${pal[1]}"/><path d="M0 0 C38 -25 56 -68 42 -118 C12 -110 -4 -68 0 0Z" fill="${pal[0]}"/><path d="M0 0 C-18 -42 -14 -92 0 -132 C14 -92 18 -42 0 0Z" fill="${pal[0]}" opacity="0.82"/></g><rect x="18" y="182" width="384" height="26" rx="8" fill="#ffffff" opacity="0.72"/><text x="210" y="200" text-anchor="middle" font-family="system-ui,Arial,sans-serif" font-size="13" font-weight="bold" fill="#16261c">${safe}</text></svg>`;
   return "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(svg);
 }
+</script>
 
+<!-- [СЕКЦИЯ 5: САКТОО ЖАНА БАШКАРУУ ЛОГИКАСЫ (JS)] -->
+<script>
 const K_P = "vd_plants_v3", K_U = "vd_users_v3", K_PH = "vd_photos_v3", K_C = "vd_chat_v1", K_A = "vd_auth_v1", K_PR = "vd_profiles_v1", K_L = "vd_login_views_v1", K_Q = "vd_qa_v1", K_F = "vd_follows_v1";
 let cur = "", prevTab = "sel", curDetailPlant = "", draftImg = "", draftAv = "", editingPostId = null, editingQaId = null, editingCatPlant = "", chatFilterMode = "all", chatSearchQuery = "", qaFilterMode = "all", qaSearchQuery = "";
 let delMarkedSet = new Set();
@@ -1338,8 +1347,14 @@ function renderQa() {
     head.append(whoRow, actBtns);
 
     const plantTag = document.createElement("div");
-    plantTag.className = "qa-flower-tag";
-    plantTag.textContent = "Гүл: " + item.plant;
+    plantTag.className = "qa-flower-row";
+    const prefixSpan = document.createElement("span");
+    prefixSpan.className = "qa-flower-prefix";
+    prefixSpan.textContent = "Гүл:";
+    const nameSpan = document.createElement("span");
+    nameSpan.className = "qa-flower-name";
+    nameSpan.textContent = item.plant;
+    plantTag.append(prefixSpan, nameSpan);
 
     const qText = document.createElement("div");
     qText.className = "qa-topic-txt";
