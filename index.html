@@ -6,20 +6,22 @@
   <meta name="google" content="notranslate" />
   <title>Verdant</title>
   <link href="https://fonts.googleapis.com/css2?family=Alex+Brush&display=swap" rel="stylesheet">
-  <!-- [СЕКЦИЯ 1: СТИЛДЕР (CSS)] -->
   <style>
     :root{--bg:#dceade;--g:#235838;--gh:#194229;--ll:#4a9663;--td:#16261c;--tm:#4b6153;--ln:#b9cfbe;--ib:#eef5ef}
     *{box-sizing:border-box;margin:0;padding:0}
     html,body{min-height:100vh;background:var(--bg);color:var(--td);font-family:system-ui,-apple-system,sans-serif}
-    .wrap{max-width:440px;margin:0 auto;padding:24px 16px 36px}
-    .hdr{text-align:center;margin-bottom:18px}
+    .wrap{max-width:440px;margin:0 auto;padding:20px 16px 36px}
+    .lang-bar{display:flex;gap:5px;justify-content:center;margin-bottom:12px;flex-wrap:wrap}
+    .lang-btn{padding:6px 10px;border-radius:9px;border:1px solid var(--ln);background:var(--ib);color:var(--td);font-size:11.5px;font-weight:700;cursor:pointer;white-space:nowrap}
+    .lang-btn.on{background:var(--g);color:#fff;border-color:var(--g)}
+    .hdr{text-align:center;margin-bottom:16px}
     .title{font-family:'Alex Brush',cursive;font-size:48px;color:var(--g);line-height:1}
     .sub{font-size:13px;color:var(--tm);margin-top:4px}
     .soc{display:flex;flex-direction:column;gap:8px}
     .soc a{display:flex;align-items:center;justify-content:center;padding:11px;border-radius:11px;text-decoration:none;font-size:14px;font-weight:600}
     .fb{background:var(--g);color:#fff}
     .ig{background:var(--ib);color:var(--g);border:1px solid var(--ll)}
-    .or{display:flex;align-items:center;gap:10px;margin:15px 0;font-size:12px;color:var(--tm)}
+    .or{display:flex;align-items:center;gap:10px;margin:14px 0;font-size:12px;color:var(--tm)}
     .or::before,.or::after{content:"";flex:1;height:1px;background:var(--ln)}
     .reg-card{border:1px solid var(--ln);border-radius:14px;padding:14px;background:var(--ib);margin-bottom:10px}
     .reg-title{font-size:15px;font-weight:700;color:var(--g);margin-bottom:4px}
@@ -41,7 +43,7 @@
     .mini-act.on{background:var(--g);color:#fff;border-color:var(--g)}
     .mini-act.del{border-color:#e0b4b4;color:#a61b1b}
     .err{display:none;color:#a61b1b;background:#fdf2f2;border:1px solid #e5b3b3;border-radius:9px;padding:8px 10px;font-size:12.5px;font-weight:600;line-height:1.4}
-    .top{display:flex;justify-content:space-between;align-items:center;gap:8px;padding-bottom:12px;border-bottom:1px solid var(--ln);margin-bottom:14px}
+    .top{display:flex;justify-content:space-between;align-items:center;gap:8px;padding-bottom:10px;border-bottom:1px solid var(--ln);margin-bottom:10px}
     .owner-trigger{display:flex;align-items:center;gap:10px;min-width:0;flex:1;background:none;border:none;padding:4px 6px 4px 0;border-radius:12px;text-align:left;cursor:pointer;color:var(--td)}
     .owner-trigger:hover .acc{color:var(--gh)}
     .av-sm{width:38px;height:38px;border-radius:50%;object-fit:cover;background:var(--g);color:#fff;font-size:15px;font-weight:700;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;border:1.5px solid var(--ll);overflow:hidden}
@@ -129,7 +131,13 @@
 </head>
 <body>
 <div class="wrap">
-  <!-- [СЕКЦИЯ 2: БАШ БЕТИ ЖАНА МИЛДЕТТҮҮ КАТТАЛУУ (HTML)] -->
+  <div class="lang-bar" id="loginLangBar" role="group" aria-label="Language">
+    <button class="lang-btn on" data-lang="ky" type="button">Кыргызча</button>
+    <button class="lang-btn" data-lang="ru" type="button">Русский</button>
+    <button class="lang-btn" data-lang="uz" type="button">Oʻzbekcha</button>
+    <button class="lang-btn" data-lang="kk" type="button">Қазақша</button>
+  </div>
+
   <header class="hdr" id="brandHdr">
     <svg width="70" height="70" viewBox="0 0 100 100" fill="none">
       <path d="M49 84C30 73 16 53 18 24C37 26 49 43 49 84Z" fill="#4A9663"/>
@@ -138,7 +146,7 @@
       <path d="M52 82C62 64 71 46 79 29" stroke="#DCEADE" stroke-width="2.2" stroke-linecap="round"/>
     </svg>
     <h1 class="title">Verdant</h1>
-    <p class="sub">Өсүмдүктөр жөнүндө баарлашуу</p>
+    <p class="sub" id="hdrSubTxt">Өсүмдүктөр жөнүндө баарлашуу</p>
   </header>
 
   <section id="loginSec">
@@ -146,46 +154,35 @@
       <a class="fb" href="https://www.facebook.com/" target="_blank" rel="noopener">Facebook</a>
       <a class="ig" href="https://www.instagram.com/" target="_blank" rel="noopener">Instagram</a>
     </div>
-    <div class="or">же толук катталуу</div>
+    <div class="or" id="orRegTxt">же толук катталуу</div>
 
     <div class="reg-card">
-      <div class="reg-title">Милдеттүү катталуу аянты</div>
-      <div class="reg-note">Кирүү үчүн төмөнкү бардык талааларды толук жазыңыз: аты-жөнү, телефон номери, электрондук почта жана жашаган область.</div>
+      <div class="reg-title" id="regTitleTxt">Милдеттүү катталуу аянты</div>
+      <div class="reg-note" id="regNoteTxt">Кирүү үчүн төмөнкү бардык талааларды толук жазыңыз: аты-жөнү, телефон номери, электрондук почта жана жашаган область.</div>
 
       <div class="form" id="loginForm">
         <div class="fld-grp">
-          <label class="fld-lbl" for="fullNameIn">Аты жана фамилиясы <span class="req-star">*</span></label>
+          <label class="fld-lbl" for="fullNameIn"><span id="lblFullName">Аты жана фамилиясы</span> <span class="req-star">*</span></label>
           <input class="in" id="fullNameIn" type="text" placeholder="Мисалы: Айгүл Токтосунова" autocomplete="name" required />
         </div>
 
         <div class="fld-grp">
-          <label class="fld-lbl" for="phoneIn">Телефон номери <span class="req-star">*</span></label>
+          <label class="fld-lbl" for="phoneIn"><span id="lblPhone">Телефон номери</span> <span class="req-star">*</span></label>
           <input class="in" id="phoneIn" type="tel" placeholder="Мисалы: +996 700 123 456" autocomplete="tel" required />
         </div>
 
         <div class="fld-grp">
-          <label class="fld-lbl" for="emailIn">Электрондук почта <span class="req-star">*</span></label>
+          <label class="fld-lbl" for="emailIn"><span id="lblEmail">Электрондук почта</span> <span class="req-star">*</span></label>
           <input class="in" id="emailIn" type="email" placeholder="Мисалы: name@example.com" autocomplete="email" required />
         </div>
 
         <div class="fld-grp">
-          <label class="fld-lbl" for="regionIn">Жашаган область <span class="req-star">*</span></label>
-          <select class="in" id="regionIn" required>
-            <option value="">-- Областты тандаңыз --</option>
-            <option value="Бишкек ш.">Бишкек ш.</option>
-            <option value="Чүй облусу">Чүй облусу</option>
-            <option value="Ош ш.">Ош ш.</option>
-            <option value="Ош облусу">Ош облусу</option>
-            <option value="Ысык-Көл облусу">Ысык-Көл облусу</option>
-            <option value="Жалал-Абад облусу">Жалал-Абад облусу</option>
-            <option value="Нарын облусу">Нарын облусу</option>
-            <option value="Талас облусу">Талас облусу</option>
-            <option value="Баткен облусу">Баткен облусу</option>
-          </select>
+          <label class="fld-lbl" for="regionIn"><span id="lblRegion">Жашаган область</span> <span class="req-star">*</span></label>
+          <select class="in" id="regionIn" required></select>
         </div>
 
         <div class="fld-grp">
-          <label class="fld-lbl" for="passIn">Сыр сөз <span class="req-star">*</span></label>
+          <label class="fld-lbl" for="passIn"><span id="lblPass">Сыр сөз</span> <span class="req-star">*</span></label>
           <div class="in-box">
             <input class="in" id="passIn" type="password" placeholder="Кеминде 4 белги" autocomplete="new-password" style="padding-right:64px" required />
             <button class="toggle" id="togBtn" type="button">Көрүү</button>
@@ -198,10 +195,9 @@
     </div>
   </section>
 
-  <!-- [СЕКЦИЯ 3: НЕГИЗГИ ТИРКЕМЕ БӨЛҮМДӨРҮ (HTML)] -->
   <section id="appSec" style="display:none">
     <div class="top">
-      <button class="owner-trigger" id="ownerHeaderBtn" type="button" title="Профиль жана маалыматтарды көрүү/өзгөртүү">
+      <button class="owner-trigger" id="ownerHeaderBtn" type="button" title="Профиль">
         <span class="av-sm" id="topAvBox"></span>
         <div class="acc-wrap">
           <div class="owner-title-row">
@@ -217,6 +213,13 @@
       </div>
     </div>
 
+    <div class="lang-bar" id="appLangBar" role="group" aria-label="Language">
+      <button class="lang-btn on" data-lang="ky" type="button">Кыргызча</button>
+      <button class="lang-btn" data-lang="ru" type="button">Русский</button>
+      <button class="lang-btn" data-lang="uz" type="button">Oʻzbekcha</button>
+      <button class="lang-btn" data-lang="kk" type="button">Қазақша</button>
+    </div>
+
     <div class="tabs" id="mainTabs">
       <button class="tab on" id="tSel" type="button">Белгиленгендер</button>
       <button class="tab" id="tCat" type="button">Каталог</button>
@@ -226,7 +229,7 @@
 
     <div id="selView">
       <div class="list-bar">
-        <span class="list-bar-lbl">Белгиленген гүлдөр</span>
+        <span class="list-bar-lbl" id="selBarLbl">Белгиленген гүлдөр</span>
         <button class="mini-act" id="toggleSelListBtn" type="button">Жабуу</button>
       </div>
       <div class="list" id="selList"></div>
@@ -238,7 +241,7 @@
         <button class="sm" id="addBtn" type="button">+ Кошуу</button>
       </div>
       <div class="list-bar">
-        <span class="list-bar-lbl">Каталог тизмеси</span>
+        <span class="list-bar-lbl" id="catBarLbl">Каталог тизмеси</span>
         <button class="mini-act" id="toggleCatListBtn" type="button">Жабуу</button>
       </div>
       <div class="list" id="catList"></div>
@@ -252,19 +255,15 @@
 
     <div id="chatView" style="display:none">
       <div class="post-box">
-        <div class="photo-lbl">Пост жүктөө (сүрөттүү же сүрөтсүз текст)</div>
+        <div class="photo-lbl" id="chatBoxTitle">Пост жүктөө (сүрөттүү же сүрөтсүз текст)</div>
         <input class="in" id="postPlantIn" type="text" placeholder="Баш тема / Гүлдүн аты (мис: Хлорофитум)" />
         <textarea class="ta" id="postParaIn" placeholder="Абзац / Посттун тексти..."></textarea>
-        <label class="photo-lbl">Тексттин тегиздөөсү:</label>
-        <select class="in" id="postPosIn" style="padding:9px 10px;font-size:13px">
-          <option value="center" selected>Ортосуна</option>
-          <option value="left">Сол жагына</option>
-          <option value="right">Оң жагына</option>
-        </select>
-        <label class="photo-lbl">Сүрөт тандоо (милдеттүү эмес):</label>
+        <label class="photo-lbl" id="lblPostPos">Тексттин тегиздөөсү:</label>
+        <select class="in" id="postPosIn" style="padding:9px 10px;font-size:13px"></select>
+        <label class="photo-lbl" id="lblPostImg">Сүрөт тандоо (милдеттүү эмес):</label>
         <input type="file" id="postImgFile" accept="image/*" style="font-size:12px" />
         <input class="in" id="postImgUrl" type="text" placeholder="Же сүрөттүн шилтемеси (URL)..." style="padding:9px 10px;font-size:12.5px" />
-        <label class="photo-lbl">Видео шилтемеси жана темасы (шилтеме койгондо тема сөзсүз):</label>
+        <label class="photo-lbl" id="lblPostVid">Видео шилтемеси жана темасы (шилтеме койгондо тема сөзсүз):</label>
         <input class="in" id="postVidUrl" type="text" placeholder="Видео шилтемеси (URL)..." style="padding:9px 10px;font-size:12.5px" />
         <input class="in" id="postVidTitle" type="text" placeholder="Темасы (мис: Хлорофитумду сугаруу)..." style="padding:9px 10px;font-size:12.5px" />
         <button class="btn" id="pubPostBtn" type="button">Жүктөө</button>
@@ -283,7 +282,7 @@
       </div>
 
       <div class="list-bar">
-        <span class="list-bar-lbl">Посттор тизмеси</span>
+        <span class="list-bar-lbl" id="chatListLbl">Посттор тизмеси</span>
         <button class="mini-act" id="toggleChatListBtn" type="button">Жабуу</button>
       </div>
       <div class="list" id="postsList"></div>
@@ -291,7 +290,7 @@
 
     <div id="qaView" style="display:none">
       <div class="post-box">
-        <div class="photo-lbl">Жаңы суроо берүү</div>
+        <div class="photo-lbl" id="qaBoxTitle">Жаңы суроо берүү</div>
         <input class="in" id="qaPlantIn" type="text" placeholder="Кайсы гүл жөнүндө (мис: Алоказии Сабрина)..." style="padding:9px 10px;font-size:13px" />
         <textarea class="ta" id="qaQuestionIn" placeholder="Сурооңузду / темаңызды жазыңыз..."></textarea>
         <button class="btn" id="pubQaBtn" type="button">Суроо жөнөтүү</button>
@@ -310,7 +309,7 @@
       </div>
 
       <div class="list-bar">
-        <span class="list-bar-lbl">Суроо-жооп тизмеси</span>
+        <span class="list-bar-lbl" id="qaListLbl">Суроо-жооп тизмеси</span>
         <button class="mini-act" id="toggleQaListBtn" type="button">Жабуу</button>
       </div>
       <div class="list" id="qaList"></div>
@@ -323,15 +322,15 @@
           <div class="p-name" id="profPreviewName" style="margin-bottom:0"></div>
           <div class="acc-sub" id="profAccInfo"></div>
           <div class="prof-badges">
-            <span class="eye-cnt" id="profFollowersBadge">👁 0 катталуучу</span>
-            <span class="eye-cnt" id="profFollowingBadge">0 катталган</span>
-            <span class="eye-cnt" id="profLoginEye">👁 0 кирүү</span>
+            <span class="eye-cnt" id="profFollowersBadge">👁 0</span>
+            <span class="eye-cnt" id="profFollowingBadge">0</span>
+            <span class="eye-cnt" id="profLoginEye">👁 0</span>
           </div>
           <button class="sm" id="toggleFollowMgrBtn" type="button">Катталуучуларды башкаруу</button>
         </div>
 
         <div class="fol-box" id="followManagerBox" style="display:none">
-          <div class="photo-lbl">Катталуучулар жана катталгандар</div>
+          <div class="photo-lbl" id="folBoxTitle">Катталуучулар жана катталгандар</div>
           <div class="add" style="margin-bottom:4px">
             <input class="in" id="followerNameIn" type="text" placeholder="Аты же аккаунту (мис: Айгүл)..." style="padding:8px 10px;font-size:12.5px" />
             <button class="sm" id="addFollowerBtn" type="button">+ Кошуу</button>
@@ -341,30 +340,19 @@
         </div>
 
         <div class="photo-tools">
-          <label class="photo-lbl">Аты жана фамилиясы *:</label>
+          <label class="photo-lbl" id="lblProfName">Аты жана фамилиясы *:</label>
           <input class="in" id="profNameIn" type="text" placeholder="Аты жана фамилиясы..." style="padding:9px 10px;font-size:13px" />
 
-          <label class="photo-lbl">Телефон номери *:</label>
+          <label class="photo-lbl" id="lblProfPhone">Телефон номери *:</label>
           <input class="in" id="profPhoneIn" type="tel" placeholder="+996 700 123 456" style="padding:9px 10px;font-size:13px" />
 
-          <label class="photo-lbl">Электрондук почта *:</label>
+          <label class="photo-lbl" id="lblProfEmail">Электрондук почта *:</label>
           <input class="in" id="profEmailIn" type="email" placeholder="name@example.com" style="padding:9px 10px;font-size:13px" />
 
-          <label class="photo-lbl">Жашаган область *:</label>
-          <select class="in" id="profRegionIn" style="padding:9px 10px;font-size:13px">
-            <option value="">-- Областты тандаңыз --</option>
-            <option value="Бишкек ш.">Бишкек ш.</option>
-            <option value="Чүй облусу">Чүй облусу</option>
-            <option value="Ош ш.">Ош ш.</option>
-            <option value="Ош облусу">Ош облусу</option>
-            <option value="Ысык-Көл облусу">Ысык-Көл облусу</option>
-            <option value="Жалал-Абад облусу">Жалал-Абад облусу</option>
-            <option value="Нарын облусу">Нарын облусу</option>
-            <option value="Талас облусу">Талас облусу</option>
-            <option value="Баткен облусу">Баткен облусу</option>
-          </select>
+          <label class="photo-lbl" id="lblProfRegion">Жашаган область *:</label>
+          <select class="in" id="profRegionIn" style="padding:9px 10px;font-size:13px"></select>
 
-          <label class="photo-lbl">Аватар (телефондон сүрөт же шилтеме):</label>
+          <label class="photo-lbl" id="lblProfAv">Аватар (телефондон сүрөт же шилтеме):</label>
           <input type="file" id="profAvFile" accept="image/*" style="font-size:12px" />
           <input class="in" id="profAvUrl" type="text" placeholder="Же аватардын шилтемеси (URL)..." style="padding:9px 10px;font-size:12.5px" />
           <div style="display:flex;gap:8px">
@@ -384,7 +372,7 @@
         <p class="p-bio" id="pBio"></p>
         <ul class="p-traits" id="pTraits"></ul>
         <div class="photo-tools">
-          <div class="photo-lbl">Бул гүлдүн жеке сүрөтүн коюу / алмаштыруу:</div>
+          <div class="photo-lbl" id="lblDetailPhoto">Бул гүлдүн жеке сүрөтүн коюу / алмаштыруу:</div>
           <input type="file" id="photoFileIn" accept="image/*" style="font-size:12px" />
           <input class="in" id="photoUrlIn" type="text" placeholder="Же сүрөттүн шилтемесин (URL) чаптаңыз..." style="padding:9px 10px;font-size:12.5px" />
           <div style="display:flex;gap:8px">
@@ -398,1527 +386,3 @@
     </div>
   </section>
 </div>
-
-<!-- [СЕКЦИЯ 4: БАШТАПКЫ МААЛЫМАТТАР (JS)] -->
-<script>
-const DEF = ["Хлорофитум","Эпипремнум золотистый","Alocasia Jacklyn","Alocasia Venom","Alocasia Regal Shields","Камелия","Азалия","Монстера","Спатифиллум","Замиокулькас"];
-
-const PLANT_PROFILES = {
-  "Хлорофитум": { bio: "Хлорофитум (анын ичинде хлорофитум вариегатный да популярдуу) — жашыл жана ак-сары тилкелүү жалбырактуу, үйдөгү эң жандуу өсүмдүктөрдүн бири. «Усики» бутактарында бат эле жаңы көчөттөрдү байлайт.", traits: ["Вариегаттык тилкелүү жалбырактуу түрлөрү бар","Тез көбөйөт жана жаңы көчөттөрдү берет","Абаны жакшы тазалайт","Кургакчылыкка да, ысыкка да чыдамдуу"] },
-  "Эпипремнум золотистый": { bio: "Эпипремнум золотистый — жүрөк формасындагы алтын-жашыл жалбырактары бар ийкемдүү лиана. Терезенин жанында салаңдап же тирөөч менен өйдө чырмалып өсөт.", traits: ["Алтын-жашыл өңдөгү кооз жалбырактары бар","Тез өсөт жана калемчеден оңой көбөйөт","Жарык аз жерлерге да көнөт","Сууну ашыкча бербесеңиз, ыңгайлуу өсөт"] },
-  "Alocasia Jacklyn": { bio: "Alocasia Jacklyn — терең оймолуу, кесилген өзгөчө жалбырактары жана кара-жашыл тамырчалары менен айырмаланган кооз алоказия.", traits: ["Өзгөчө оймолуу жалбырак формасы бар","Түйүнүнөн (клубень) көбөйтүлөт","Жарык, бирок түз тийген күндөн корголгон жерди сүйөт","Топурагы аба өткөргүч жана жеңил болушу керек"] },
-  "Alocasia Venom": { bio: "Alocasia Venom — кочкул, өзгөчө рельефтүү жалбырактары менен коллекциялык өсүмдүктөрдүн катарына кирген көрктүү гүл.", traits: ["Кочкул жана өзгөчө текстуралуу жалбырактар","Интерьерде өзгөчө акцент болуп турат","Абанын нымдуулугуна жана жылуулукка сезимтал","Сууну токтотуп койбой, туура режимде сугаруу маанилүү"] },
-  "Alocasia Regal Shields": { bio: "Alocasia Regal Shields — чоң, калың жалбырактарынын үстү кочкул жашыл, асты кызгылт-күрөң реңкте болуп көрк берип турган алоказия.", traits: ["Чоң жана калың жалбырактары бар","Жалбырагынын арты кочкул кызгылт-күрөң түстө","Түйүн аркылуу көбөйтүлөт","Сууну токтотуп албай, жумшак сугаруу талап кылынат"] },
-  "Камелия": { bio: "Камелия — жалтырак, кочкул жашыл жалбырактары жана розага окшош назик гүлдөрү менен өзгөчөлөнгөн кооз өсүмдүк.", traits: ["Жалтырак жашыл жалбырактары жана кооз гүлдөрү бар","Салкыныраак жана жарык жерди жакшы көрөт","Кычкылдатылган, жеңил топуракты сүйөт","Гүл бүчүрлөрү байлаганда кескин орун алмаштырбаган оң"] },
-  "Азалия": { bio: "Азалия — гүлдөгөн маалда бүткүл бадалы назик гүлдөргө толуп, бөлмөгө өзгөчө көрк берген кооз гүлдүү өсүмдүк.", traits: ["Көп жана кооз гүлдөйт","Салкыныраак, жарык жерди жактырат","Топурагын өтө кургатып жибербөө керек","Гүлдөп бүткөндөн кийин формасын келтирип кыркса болот"] },
-  "Монстера": { bio: "Монстера — чоң, тешиктүү жана оймолуу жалбырактары бар, аба тамырлары (воздушные корни) өсүп чыгуучу белгилүү интерьер гүлү.", traits: ["Чоң оймолуу жалбырактары жана аба тамырлары бар","Интерьерге абдан кооз көрк берет","Убакыттын өтүшү менен бийик жана кенен өсөт","Жарык, бирок түз күндөн корголгон жерде жакшы өсөт"] },
-  "Спатифиллум": { bio: "Спатифиллум — жарашыктуу жашыл жалбырактары жана ак «желкен» гүлдөрү менен үйдө тынч, жагымдуу көрүнүш жараткан гүл.", traits: ["Кооз жашыл жалбырактары жана ак гүлдөрү бар","Абаны жакшы тазалайт","Суу сураганда жалбырактары бир аз ылдыйлайт","Жарыктан бир аз көлөкөгө чейинки жерлерде өсөт"] },
-  "Замиокулькас": { bio: "Замиокулькас — жылтырак, калың жалбырактары жана жер астындагы түйүндөрү бар, үйдө ишенимдүү өскөн өсүмдүк.", traits: ["Жылтырак жана тыгыз жалбырактары бар","Жер астындагы түйүндөрүндө ным сактайт","Сууну аз талап кылат, ашыкча суудан сактоо керек","Интерьерде узак убакыт кооз сакталат"] }
-};
-const PALETTES = [["#235838","#4a9663","#a8d5ba"],["#1f4e5f","#3b8ea5","#ace0ec"],["#3b5249","#6b8f71","#c4d7c7"],["#4a3f35","#8c7a6b","#dfd6cd"],["#2c5e4f","#52a68a","#b5e5d4"],["#3d4f2f","#739652","#cfe3b8"]];
-
-function makeUniqueSvg(name) {
-  let hash = 0;
-  for (let i = 0; i < name.length; i++) hash = name.charCodeAt(i) + ((hash << 5) - hash);
-  const pal = PALETTES[Math.abs(hash) % PALETTES.length];
-  const safe = name.replace(/[<>&"]/g, "");
-  const angle = (Math.abs(hash) % 24) - 12;
-  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="420" height="220" viewBox="0 0 420 220"><rect width="420" height="220" rx="12" fill="${pal[2]}"/><circle cx="210" cy="102" r="66" fill="#ffffff" opacity="0.45"/><g transform="translate(210,162) rotate(${angle})"><path d="M0 0 C-38 -25 -56 -68 -42 -118 C-12 -110 4 -68 0 0Z" fill="${pal[1]}"/><path d="M0 0 C38 -25 56 -68 42 -118 C12 -110 -4 -68 0 0Z" fill="${pal[0]}"/><path d="M0 0 C-18 -42 -14 -92 0 -132 C14 -92 18 -42 0 0Z" fill="${pal[0]}" opacity="0.82"/></g><rect x="18" y="182" width="384" height="26" rx="8" fill="#ffffff" opacity="0.72"/><text x="210" y="200" text-anchor="middle" font-family="system-ui,Arial,sans-serif" font-size="13" font-weight="bold" fill="#16261c">${safe}</text></svg>`;
-  return "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(svg);
-}
-</script>
-
-<!-- [СЕКЦИЯ 5: САКТОО ЖАНА БАШКАРУУ ЛОГИКАСЫ (JS)] -->
-<script>
-const K_P = "vd_plants_v3", K_U = "vd_users_v3", K_PH = "vd_photos_v3", K_C = "vd_chat_v1", K_A = "vd_auth_v1", K_PR = "vd_profiles_v1", K_L = "vd_login_views_v1", K_Q = "vd_qa_v1", K_F = "vd_follows_v1";
-let cur = "", prevTab = "sel", curDetailPlant = "", draftImg = "", draftAv = "", editingPostId = null, editingQaId = null, editingCatPlant = "", chatFilterMode = "all", chatSearchQuery = "", qaFilterMode = "all", qaSearchQuery = "";
-let delMarkedSet = new Set();
-let listCollapsed = { sel: false, cat: false, chat: false, qa: false };
-
-function readStore(key, fallback) {
-  try { const v = localStorage.getItem(key); return v ? JSON.parse(v) : fallback; } catch (e) { return fallback; }
-}
-function writeStore(key, val) {
-  try { localStorage.setItem(key, JSON.stringify(val)); return true; } catch (e) { return false; }
-}
-
-const getP = () => { const p = readStore(K_P, null); return Array.isArray(p) && p.length ? p : [...DEF]; };
-const setP = v => writeStore(K_P, v);
-const getAllU = () => readStore(K_U, {});
-const getU = k => getAllU()[k] || {owned:[],adv:[]};
-const setU = (k,d) => { const a = getAllU(); a[k] = d; writeStore(K_U, a); };
-const getPhotos = () => readStore(K_PH, {});
-const setPhoto = (name, src) => { const p = getPhotos(); p[name] = src; writeStore(K_PH, p); };
-const removePhoto = name => { const p = getPhotos(); delete p[name]; writeStore(K_PH, p); };
-const getPosts = () => readStore(K_C, []);
-const setPosts = v => writeStore(K_C, v);
-const getQa = () => readStore(K_Q, []);
-const setQa = v => writeStore(K_Q, v);
-const getAuthMap = () => readStore(K_A, {});
-const setAuthMap = v => writeStore(K_A, v);
-const getAllProfiles = () => readStore(K_PR, {});
-const setAllProfiles = v => writeStore(K_PR, v);
-const getLoginViews = () => readStore(K_L, {});
-const setLoginViews = v => writeStore(K_L, v);
-const getAllFollows = () => readStore(K_F, {});
-const setAllFollows = v => writeStore(K_F, v);
-
-function getUserFollows(accKey) {
-  if (!accKey) return { followers: [], following: [] };
-  const map = getAllFollows();
-  const data = map[accKey.toLowerCase()];
-  if (!data) return { followers: [], following: [] };
-  return {
-    followers: Array.isArray(data.followers) ? data.followers : [],
-    following: Array.isArray(data.following) ? data.following : []
-  };
-}
-
-function setUserFollows(accKey, data) {
-  if (!accKey) return;
-  const map = getAllFollows();
-  map[accKey.toLowerCase()] = {
-    followers: Array.isArray(data.followers) ? data.followers : [],
-    following: Array.isArray(data.following) ? data.following : []
-  };
-  setAllFollows(map);
-}
-
-function getUserLoginCount(accKey) {
-  if (!accKey) return 0;
-  const map = getLoginViews();
-  const c = map[accKey.toLowerCase()];
-  return typeof c === "number" && c > 0 ? c : 1;
-}
-
-function incrementUserLoginCount(accKey) {
-  if (!accKey) return 1;
-  const map = getLoginViews();
-  const k = accKey.toLowerCase();
-  const next = (typeof map[k] === "number" && map[k] > 0 ? map[k] : 0) + 1;
-  map[k] = next;
-  setLoginViews(map);
-  return next;
-}
-
-function makeEyeBadge(count, suffix) {
-  const span = document.createElement("span");
-  span.className = "eye-cnt";
-  span.title = "Көрүүлөрдүн цифрасы";
-  const num = Number.isFinite(count) && count >= 0 ? count : 1;
-  span.textContent = "👁 " + num + (suffix ? " " + suffix : "");
-  return span;
-}
-
-function bumpPostViews(postId) {
-  const all = getPosts();
-  const target = all.find(x => x.id === postId);
-  if (target) {
-    target.views = (typeof target.views === "number" && target.views >= 0 ? target.views : 1) + 1;
-    setPosts(all);
-    renderChat();
-  }
-}
-
-function bumpQaViews(qaId) {
-  const all = getQa();
-  const target = all.find(x => x.id === qaId);
-  if (target) {
-    target.views = (typeof target.views === "number" && target.views >= 0 ? target.views : 1) + 1;
-    setQa(all);
-    renderQa();
-  }
-}
-
-function copyTextFallback(text) {
-  if (navigator.clipboard && navigator.clipboard.writeText) {
-    navigator.clipboard.writeText(text).catch(() => {});
-  }
-  const ta = document.createElement("textarea");
-  ta.value = text;
-  ta.style.position = "fixed";
-  ta.style.opacity = "0";
-  document.body.appendChild(ta);
-  ta.select();
-  try { document.execCommand("copy"); } catch (e) {}
-  ta.remove();
-}
-
-function getProfile(accKey) {
-  const k = (accKey || "").toLowerCase();
-  const map = getAllProfiles();
-  return map[k] || { name: "", phone: "", email: "", region: "", avatar: "" };
-}
-
-function getDisplayName(accKey) {
-  const pr = getProfile(accKey);
-  return (pr.name && pr.name.trim()) ? pr.name.trim() : accKey;
-}
-
-function fillAvatarEl(el, accKey, fallbackName) {
-  el.innerHTML = "";
-  const pr = getProfile(accKey);
-  const labelText = (fallbackName || getDisplayName(accKey) || "?").trim();
-  const initial = labelText ? labelText.charAt(0).toUpperCase() : "?";
-  if (pr.avatar) {
-    const im = document.createElement("img");
-    im.src = pr.avatar;
-    im.alt = labelText;
-    im.onerror = () => {
-      el.innerHTML = "";
-      el.textContent = initial;
-    };
-    el.appendChild(im);
-  } else {
-    el.textContent = initial;
-  }
-}
-
-const brandHdr = document.getElementById("brandHdr");
-const togBtn = document.getElementById("togBtn");
-const fullNameIn = document.getElementById("fullNameIn");
-const phoneIn = document.getElementById("phoneIn");
-const emailIn = document.getElementById("emailIn");
-const regionIn = document.getElementById("regionIn");
-const passIn = document.getElementById("passIn");
-const errTxt = document.getElementById("errTxt");
-const loginSec = document.getElementById("loginSec");
-const appSec = document.getElementById("appSec");
-const accLbl = document.getElementById("accLbl");
-const accSubLbl = document.getElementById("accSubLbl");
-const topAvBox = document.getElementById("topAvBox");
-const topLoginEye = document.getElementById("topLoginEye");
-const profLoginEye = document.getElementById("profLoginEye");
-const profFollowersBadge = document.getElementById("profFollowersBadge");
-const profFollowingBadge = document.getElementById("profFollowingBadge");
-const swBtn = document.getElementById("swBtn");
-const ownerHeaderBtn = document.getElementById("ownerHeaderBtn");
-const openBtn = document.getElementById("openBtn");
-
-function refreshFollowStats() {
-  if (!cur) return;
-  const fol = getUserFollows(cur);
-  if (profFollowersBadge) profFollowersBadge.textContent = "👁 " + fol.followers.length + " катталуучу";
-  if (profFollowingBadge) profFollowingBadge.textContent = fol.following.length + " катталган";
-}
-
-function refreshTopUser() {
-  if (!cur) return;
-  const pr = getProfile(cur);
-  const dName = getDisplayName(cur);
-  const lCnt = getUserLoginCount(cur);
-  accLbl.textContent = dName;
-  const metaParts = [pr.region, pr.phone, pr.email || cur].filter(Boolean);
-  accSubLbl.textContent = metaParts.length ? metaParts.join(" • ") : "Профилди көрүү / өзгөртүү";
-  fillAvatarEl(topAvBox, cur, dName);
-  topLoginEye.textContent = "👁 " + lCnt;
-  if (profLoginEye) profLoginEye.textContent = "👁 " + lCnt + " кирүү";
-  refreshFollowStats();
-}
-
-function lockToLogin() {
-  cur = "";
-  draftAv = "";
-  fullNameIn.value = "";
-  phoneIn.value = "";
-  emailIn.value = "";
-  regionIn.value = "";
-  passIn.value = "";
-  passIn.type = "password";
-  togBtn.textContent = "Көрүү";
-  errTxt.style.display = "none";
-  editingPostId = null;
-  editingQaId = null;
-  editingCatPlant = "";
-  delMarkedSet.clear();
-  appSec.style.display = "none";
-  brandHdr.style.display = "block";
-  loginSec.style.display = "block";
-}
-
-window.addEventListener("DOMContentLoaded", lockToLogin);
-window.addEventListener("pageshow", lockToLogin);
-
-togBtn.onclick = () => {
-  const h = passIn.type === "password";
-  passIn.type = h ? "text" : "password";
-  togBtn.textContent = h ? "Жашыруу" : "Көрүү";
-};
-
-function isValidEmail(val) {
-  return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val);
-}
-
-function hasValidPhone(val) {
-  const digits = val.replace(/\D/g, "");
-  return digits.length >= 9;
-}
-
-function showRegError(msg, focusEl) {
-  errTxt.textContent = msg;
-  errTxt.style.display = "block";
-  if (focusEl && typeof focusEl.focus === "function") focusEl.focus();
-}
-
-function doLogin() {
-  const fullName = fullNameIn.value.trim();
-  const phone = phoneIn.value.trim();
-  const email = emailIn.value.trim();
-  const region = regionIn.value.trim();
-  const pass = passIn.value.trim();
-
-  if (!fullName || fullName.split(/\s+/).length < 2) {
-    showRegError("Аты жана фамилияңызды толук жазыңыз (мисалы: Айгүл Токтосунова).", fullNameIn);
-    return;
-  }
-  if (!phone || !hasValidPhone(phone)) {
-    showRegError("Телефон номериңизди туура жана толук жазыңыз (кеминде 9 сан).", phoneIn);
-    return;
-  }
-  if (!email || !isValidEmail(email)) {
-    showRegError("Жарактуу электрондук почта дарегин жазыңыз (мисалы: name@example.com).", emailIn);
-    return;
-  }
-  if (!region) {
-    showRegError("Жашаган облусуңузду тандаңыз.", regionIn);
-    return;
-  }
-  if (!pass || pass.length < 4) {
-    showRegError("Сыр сөздү кеминде 4 белгиден турган кылып жазыңыз.", passIn);
-    return;
-  }
-
-  const emailKey = email.toLowerCase();
-  const authMap = getAuthMap();
-  const profilesMap = getAllProfiles();
-
-  if (authMap[emailKey] && authMap[emailKey] !== pass) {
-    showRegError("Бул электрондук почта мурда катталган, бирок сыр сөз туура эмес.", passIn);
-    return;
-  }
-
-  if (!authMap[emailKey]) {
-    authMap[emailKey] = pass;
-    setAuthMap(authMap);
-  }
-
-  const existingProfile = profilesMap[emailKey] || {};
-  profilesMap[emailKey] = {
-    ...existingProfile,
-    name: fullName,
-    phone: phone,
-    email: email,
-    region: region,
-    avatar: existingProfile.avatar || ""
-  };
-  if (!writeStore(K_PR, profilesMap)) {
-    showRegError("Маалыматты сактоодо ката кетти. Кайра аракет кылыңыз.");
-    return;
-  }
-
-  errTxt.style.display = "none";
-  cur = email;
-  incrementUserLoginCount(cur);
-  refreshTopUser();
-  brandHdr.style.display = "none";
-  loginSec.style.display = "none";
-  appSec.style.display = "block";
-  openTab(getU(cur).owned.length ? "sel" : "cat");
-}
-
-openBtn.onclick = doLogin;
-[fullNameIn, phoneIn, emailIn, regionIn, passIn].forEach(el => {
-  el.onkeydown = e => { if (e.key === "Enter") { e.preventDefault(); doLogin(); } };
-});
-
-swBtn.onclick = lockToLogin;
-
-const tSel = document.getElementById("tSel"), tCat = document.getElementById("tCat"), tChat = document.getElementById("tChat"), tQa = document.getElementById("tQa");
-const selView = document.getElementById("selView"), catView = document.getElementById("catView"), chatView = document.getElementById("chatView"), qaView = document.getElementById("qaView"), profileView = document.getElementById("profileView"), detailView = document.getElementById("detailView"), mainTabs = document.getElementById("mainTabs");
-const msgTxt = document.getElementById("msgTxt"), postMsg = document.getElementById("postMsg"), qaMsg = document.getElementById("qaMsg"), profMsg = document.getElementById("profMsg"), folMsg = document.getElementById("folMsg");
-
-function hideAllSubViews() {
-  selView.style.display = "none";
-  catView.style.display = "none";
-  chatView.style.display = "none";
-  qaView.style.display = "none";
-  profileView.style.display = "none";
-  detailView.style.display = "none";
-}
-
-function openTab(t) {
-  if (!cur) { lockToLogin(); return; }
-  msgTxt.textContent = ""; postMsg.textContent = ""; qaMsg.textContent = ""; profMsg.textContent = ""; folMsg.textContent = "";
-  hideAllSubViews();
-  mainTabs.style.display = "flex";
-  tSel.classList.toggle("on", t === "sel");
-  tCat.classList.toggle("on", t === "cat");
-  tChat.classList.toggle("on", t === "chat");
-  tQa.classList.toggle("on", t === "qa");
-  if (t === "sel") { prevTab = "sel"; selView.style.display = "block"; renderSel(); }
-  else if (t === "cat") { prevTab = "cat"; catView.style.display = "block"; renderCat(); }
-  else if (t === "qa") { prevTab = "qa"; qaView.style.display = "block"; renderQa(); }
-  else { prevTab = "chat"; chatView.style.display = "block"; renderChat(); }
-}
-tSel.onclick = () => openTab("sel");
-tCat.onclick = () => openTab("cat");
-tChat.onclick = () => openTab("chat");
-tQa.onclick = () => openTab("qa");
-
-function bindListCollapse(btnId, listId, key, renderFn) {
-  const btn = document.getElementById(btnId);
-  const listEl = document.getElementById(listId);
-  if (!btn || !listEl) return;
-  btn.onclick = () => {
-    listCollapsed[key] = !listCollapsed[key];
-    btn.textContent = listCollapsed[key] ? "Ачуу" : "Жабуу";
-    if (listCollapsed[key]) {
-      listEl.innerHTML = '<div class="empty">Тизме жабылды. Ачуу үчүн «Ачуу» баскычын басыңыз.</div>';
-    } else {
-      renderFn();
-    }
-  };
-}
-
-const profAvBox = document.getElementById("profAvBox"), profPreviewName = document.getElementById("profPreviewName"), profAccInfo = document.getElementById("profAccInfo"), profNameIn = document.getElementById("profNameIn"), profPhoneIn = document.getElementById("profPhoneIn"), profEmailIn = document.getElementById("profEmailIn"), profRegionIn = document.getElementById("profRegionIn"), profAvFile = document.getElementById("profAvFile"), profAvUrl = document.getElementById("profAvUrl"), saveProfBtn = document.getElementById("saveProfBtn"), clearAvBtn = document.getElementById("clearAvBtn"), backFromProfBtn = document.getElementById("backFromProfBtn"), toggleFollowMgrBtn = document.getElementById("toggleFollowMgrBtn"), followManagerBox = document.getElementById("followManagerBox"), followerNameIn = document.getElementById("followerNameIn"), addFollowerBtn = document.getElementById("addFollowerBtn"), followersList = document.getElementById("followersList");
-
-function renderFollowersList() {
-  if (!cur || !followersList) return;
-  const fol = getUserFollows(cur);
-  followersList.innerHTML = "";
-  if (!fol.followers.length) {
-    followersList.innerHTML = '<div class="empty">Азырынча катталуучулар тизмеси бош.</div>';
-    refreshFollowStats();
-    return;
-  }
-  fol.followers.forEach((person, idx) => {
-    const row = document.createElement("div"); row.className = "fol-row";
-    const nameSpan = document.createElement("span");
-    nameSpan.style.fontWeight = "600";
-    nameSpan.textContent = person;
-
-    const rightGrp = document.createElement("div");
-    rightGrp.style.display = "flex";
-    rightGrp.style.gap = "5px";
-
-    const isFollowingBack = fol.following.some(x => x.toLowerCase() === person.toLowerCase());
-    const subBtn = document.createElement("button");
-    subBtn.type = "button";
-    subBtn.className = "mini-act" + (isFollowingBack ? " on" : "");
-    subBtn.textContent = isFollowingBack ? "Катталганмын" : "Катталуу";
-    subBtn.onclick = () => {
-      const latest = getUserFollows(cur);
-      const existsIdx = latest.following.findIndex(x => x.toLowerCase() === person.toLowerCase());
-      if (existsIdx >= 0) latest.following.splice(existsIdx, 1);
-      else latest.following.push(person);
-      setUserFollows(cur, latest);
-      renderFollowersList();
-    };
-
-    const rmBtn = document.createElement("button");
-    rmBtn.type = "button";
-    rmBtn.className = "mini-act del";
-    rmBtn.textContent = "Өчүрүү";
-    rmBtn.onclick = () => {
-      const latest = getUserFollows(cur);
-      latest.followers.splice(idx, 1);
-      setUserFollows(cur, latest);
-      folMsg.textContent = "«" + person + "» өчүрүлдү.";
-      renderFollowersList();
-    };
-
-    rightGrp.append(subBtn, rmBtn);
-    row.append(nameSpan, rightGrp);
-    followersList.appendChild(row);
-  });
-  refreshFollowStats();
-}
-
-toggleFollowMgrBtn.onclick = () => {
-  const isOpen = followManagerBox.style.display !== "none";
-  followManagerBox.style.display = isOpen ? "none" : "flex";
-  if (!isOpen) renderFollowersList();
-};
-
-function addFollowerEntry() {
-  if (!cur) return;
-  const val = followerNameIn.value.trim();
-  if (!val) {
-    folMsg.textContent = "Катталуучунун атын жазыңыз.";
-    followerNameIn.focus();
-    return;
-  }
-  const latest = getUserFollows(cur);
-  if (latest.followers.some(x => x.toLowerCase() === val.toLowerCase())) {
-    folMsg.textContent = "Бул адам тизмеде бар.";
-    return;
-  }
-  latest.followers.push(val);
-  setUserFollows(cur, latest);
-  followerNameIn.value = "";
-  folMsg.textContent = "«" + val + "» кошулду.";
-  renderFollowersList();
-}
-
-addFollowerBtn.onclick = addFollowerEntry;
-followerNameIn.onkeydown = e => { if (e.key === "Enter") { e.preventDefault(); addFollowerEntry(); } };
-
-function renderProfileEditor() {
-  const pr = getProfile(cur);
-  draftAv = pr.avatar || "";
-  profNameIn.value = pr.name || "";
-  profPhoneIn.value = pr.phone || "";
-  profEmailIn.value = pr.email || cur;
-  profRegionIn.value = pr.region || "";
-  profAvFile.value = "";
-  profAvUrl.value = pr.avatar && !pr.avatar.startsWith("data:image/") ? pr.avatar : "";
-  profPreviewName.textContent = getDisplayName(cur);
-  const infoParts = [pr.region, pr.phone, pr.email || cur].filter(Boolean);
-  profAccInfo.textContent = infoParts.join(" • ");
-  fillAvatarEl(profAvBox, cur, getDisplayName(cur));
-  refreshTopUser();
-  if (followManagerBox.style.display !== "none") renderFollowersList();
-}
-
-ownerHeaderBtn.onclick = () => {
-  if (!cur) { lockToLogin(); return; }
-  profMsg.textContent = "";
-  hideAllSubViews();
-  mainTabs.style.display = "none";
-  profileView.style.display = "block";
-  renderProfileEditor();
-};
-
-profAvFile.onchange = () => {
-  const f = profAvFile.files && profAvFile.files[0];
-  if (f) {
-    readFileAsDataUrl(f, res => {
-      draftAv = res;
-      profAvUrl.value = "";
-      profMsg.textContent = "Сүрөт тандалды. Сактоону басыңыз.";
-    });
-  }
-};
-
-saveProfBtn.onclick = () => {
-  if (!cur) return;
-  const typedName = profNameIn.value.trim();
-  const typedPhone = profPhoneIn.value.trim();
-  const typedEmail = profEmailIn.value.trim();
-  const typedRegion = profRegionIn.value.trim();
-  const typedUrl = profAvUrl.value.trim();
-
-  if (!typedName || typedName.split(/\s+/).length < 2) {
-    profMsg.textContent = "Аты жана фамилияңызды толук жазыңыз.";
-    profNameIn.focus();
-    return;
-  }
-  if (!typedPhone || !hasValidPhone(typedPhone)) {
-    profMsg.textContent = "Телефон номериңизди туура жазыңыз.";
-    profPhoneIn.focus();
-    return;
-  }
-  if (!typedEmail || !isValidEmail(typedEmail)) {
-    profMsg.textContent = "Жарактуу электрондук почта жазыңыз.";
-    profEmailIn.focus();
-    return;
-  }
-  if (!typedRegion) {
-    profMsg.textContent = "Жашаган облусуңузду тандаңыз.";
-    profRegionIn.focus();
-    return;
-  }
-
-  const finalAvatar = typedUrl || draftAv || "";
-  const map = getAllProfiles();
-  const oldKey = cur.toLowerCase();
-  const newKey = typedEmail.toLowerCase();
-
-  if (oldKey !== newKey) {
-    const authMap = getAuthMap();
-    if (authMap[oldKey]) {
-      authMap[newKey] = authMap[oldKey];
-      delete authMap[oldKey];
-      setAuthMap(authMap);
-    }
-    delete map[oldKey];
-    cur = typedEmail;
-  }
-
-  map[newKey] = {
-    name: typedName,
-    phone: typedPhone,
-    email: typedEmail,
-    region: typedRegion,
-    avatar: finalAvatar
-  };
-
-  if (!writeStore(K_PR, map)) {
-    profMsg.textContent = "Сүрөт өтө чоң; башка сүрөт же шилтеме тандаңыз.";
-    return;
-  }
-  draftAv = finalAvatar;
-  refreshTopUser();
-  renderProfileEditor();
-  profMsg.textContent = "Бардык каттоо маалыматтары сакталды.";
-};
-
-clearAvBtn.onclick = () => {
-  if (!cur) return;
-  const map = getAllProfiles();
-  const curPr = map[cur.toLowerCase()] || { name: "", phone: "", email: cur, region: "", avatar: "" };
-  curPr.avatar = "";
-  map[cur.toLowerCase()] = curPr;
-  setAllProfiles(map);
-  draftAv = "";
-  refreshTopUser();
-  renderProfileEditor();
-  profMsg.textContent = "Аватар өчүрүлдү.";
-};
-
-backFromProfBtn.onclick = () => openTab(prevTab);
-
-function readFileAsDataUrl(file, cb) { const r = new FileReader(); r.onload = () => cb(r.result); r.readAsDataURL(file); }
-
-const postPlantIn = document.getElementById("postPlantIn"), postParaIn = document.getElementById("postParaIn"), postPosIn = document.getElementById("postPosIn"), postImgFile = document.getElementById("postImgFile"), postImgUrl = document.getElementById("postImgUrl"), postVidUrl = document.getElementById("postVidUrl"), postVidTitle = document.getElementById("postVidTitle"), pubPostBtn = document.getElementById("pubPostBtn"), postsList = document.getElementById("postsList"), chatSearchIn = document.getElementById("chatSearchIn"), resetChatFltBtn = document.getElementById("resetChatFltBtn"), fltAllBtn = document.getElementById("fltAllBtn"), fltVidBtn = document.getElementById("fltVidBtn");
-
-chatSearchIn.oninput = () => {
-  chatSearchQuery = chatSearchIn.value.trim().toLowerCase();
-  renderChat();
-};
-
-resetChatFltBtn.onclick = () => {
-  chatSearchIn.value = "";
-  chatSearchQuery = "";
-  chatFilterMode = "all";
-  fltAllBtn.classList.add("on");
-  fltVidBtn.classList.remove("on");
-  renderChat();
-};
-
-fltAllBtn.onclick = () => {
-  chatFilterMode = "all";
-  fltAllBtn.classList.add("on");
-  fltVidBtn.classList.remove("on");
-  renderChat();
-};
-
-fltVidBtn.onclick = () => {
-  chatFilterMode = "video";
-  fltVidBtn.classList.add("on");
-  fltAllBtn.classList.remove("on");
-  renderChat();
-};
-
-postImgFile.onchange = () => { const f = postImgFile.files && postImgFile.files[0]; if (f) readFileAsDataUrl(f, res => { draftImg = res; postMsg.textContent = "Сүрөт тандалды."; }); };
-
-function isDirectVideoUrl(url) {
-  return /\.(mp4|webm|ogg)(\?|#|$)/i.test(url);
-}
-
-function buildSimplePostBody(postObj) {
-  const posMode = postObj.pos || "center";
-  const alignClass = posMode === "left" ? "align-left" : posMode === "right" ? "align-right" : "align-center";
-  const box = document.createElement("div");
-  box.className = "simple-post-body " + alignClass;
-
-  const tEl = document.createElement("div");
-  tEl.className = "post-plant";
-  tEl.textContent = postObj.plant;
-  box.appendChild(tEl);
-
-  if (postObj.para) {
-    const pEl = document.createElement("p");
-    pEl.className = "post-caption-txt";
-    pEl.textContent = postObj.para;
-    box.appendChild(pEl);
-  }
-  return box;
-}
-
-pubPostBtn.onclick = function () {
-  const plantName = postPlantIn.value.trim();
-  const paraText = postParaIn.value.trim();
-  const textPos = postPosIn.value || "center";
-  const imgSrc = draftImg || postImgUrl.value.trim();
-  const vidUrl = postVidUrl.value.trim();
-  const vidTitle = postVidTitle.value.trim();
-
-  if (vidUrl.length > 0 && vidTitle.length === 0) {
-    postMsg.textContent = "Шилтеме койгондо сөзсүз тема жазыңыз (мис: Хлорофитумду сугаруу).";
-    postVidTitle.focus();
-    return false;
-  }
-  if (!plantName && !paraText && !imgSrc && !vidUrl && !vidTitle) {
-    postMsg.textContent = "Тема же абзац жазыңыз, сүрөт же видео шилтеме кошуңуз.";
-    return false;
-  }
-
-  const initialComments = [];
-  if (vidTitle) {
-    initialComments.push({ who: cur, whoName: getDisplayName(cur), text: vidTitle, views: 1 });
-  }
-
-  const posts = getPosts();
-  const newPost = { id: Date.now().toString(), author: cur, authorName: getDisplayName(cur), plant: plantName || vidTitle || "Гүл", para: paraText, pos: textPos, img: imgSrc, vidUrl: vidUrl, vidTitle: vidTitle, views: 1, comments: initialComments };
-  posts.unshift(newPost);
-  while (!writeStore(K_C, posts)) {
-    if (posts.length <= 1) {
-      postMsg.textContent = "Сүрөт өтө чоң; кичирээк сүрөт же шилтеме колдонуңуз.";
-      return false;
-    }
-    posts.pop();
-  }
-  postPlantIn.value = ""; postParaIn.value = ""; postPosIn.value = "center"; postImgFile.value = ""; postImgUrl.value = ""; postVidUrl.value = ""; postVidTitle.value = ""; draftImg = "";
-  postMsg.textContent = "Жүктөлдү."; renderChat();
-};
-
-function renderChat() {
-  const tBtn = document.getElementById("toggleChatListBtn");
-  if (tBtn) tBtn.textContent = listCollapsed.chat ? "Ачуу" : "Жабуу";
-  if (listCollapsed.chat) {
-    postsList.innerHTML = '<div class="empty">Тизме жабылды. Ачуу үчүн «Ачуу» баскычын басыңыз.</div>';
-    return;
-  }
-
-  const rawPosts = getPosts();
-  let changed = false;
-  rawPosts.forEach(p => {
-    if (typeof p.views !== "number" || p.views < 1) {
-      p.views = 1;
-      changed = true;
-    }
-    if (Array.isArray(p.comments)) {
-      p.comments.forEach(c => {
-        if (typeof c.views !== "number" || c.views < 1) {
-          c.views = 1;
-          changed = true;
-        }
-      });
-    }
-  });
-  if (changed) setPosts(rawPosts);
-
-  const allPosts = getPosts();
-  const posts = allPosts.filter(p => {
-    const vSrc = p.vidUrl || p.vid || "";
-    if (chatFilterMode === "video" && !vSrc) return false;
-    if (chatSearchQuery) {
-      const hay = [
-        p.plant || "",
-        p.para || "",
-        p.vidTitle || "",
-        p.authorName || "",
-        p.author || "",
-        ...(Array.isArray(p.comments) ? p.comments.map(c => c.text || "") : [])
-      ].join(" ").toLowerCase();
-      if (!hay.includes(chatSearchQuery)) return false;
-    }
-    return true;
-  });
-
-  postsList.innerHTML = "";
-  if (!posts.length) {
-    postsList.innerHTML = allPosts.length
-      ? '<div class="empty">Изделген тема же видео табылган жок.</div>'
-      : '<div class="empty">Азырынча жүктөлгөн гүлдөр жок.</div>';
-    return;
-  }
-
-  posts.forEach(p => {
-    const card = document.createElement("div"); card.className = "post-card";
-    const head = document.createElement("div"); head.className = "post-head";
-
-    const whoRow = document.createElement("div"); whoRow.className = "who-row";
-    const avEl = document.createElement("span"); avEl.className = "av-xs";
-    const resolvedAuthorName = (p.author && p.author.toLowerCase() === cur.toLowerCase())
-      ? getDisplayName(cur)
-      : (p.authorName || p.author);
-    fillAvatarEl(avEl, p.author, resolvedAuthorName);
-    const authorSpan = document.createElement("span"); authorSpan.textContent = resolvedAuthorName;
-    whoRow.append(avEl, authorSpan);
-
-    const actBtns = document.createElement("div"); actBtns.className = "post-act-btns";
-    const postEye = makeEyeBadge(p.views);
-
-    const editPostBtn = document.createElement("button"); editPostBtn.type = "button"; editPostBtn.className = "mini-act"; editPostBtn.textContent = "Оңдоо";
-    editPostBtn.onclick = () => {
-      editingPostId = editingPostId === p.id ? null : p.id;
-      renderChat();
-    };
-
-    const delPostBtn = document.createElement("button"); delPostBtn.type = "button"; delPostBtn.className = "mini-act del"; delPostBtn.textContent = "Постту өчүрүү";
-    delPostBtn.onclick = () => {
-      if (editingPostId === p.id) editingPostId = null;
-      const nextPosts = getPosts().filter(x => x.id !== p.id);
-      setPosts(nextPosts);
-      renderChat();
-    };
-    actBtns.append(postEye, editPostBtn, delPostBtn);
-    head.append(whoRow, actBtns);
-    card.append(head, buildSimplePostBody(p));
-
-    if (editingPostId === p.id) {
-      const editBox = document.createElement("div"); editBox.className = "post-edit-box";
-      const plantEditIn = document.createElement("input");
-      plantEditIn.className = "in";
-      plantEditIn.type = "text";
-      plantEditIn.value = p.plant || "";
-      plantEditIn.placeholder = "Баш тема / Гүлдүн аты...";
-      plantEditIn.style.padding = "8px 10px";
-      plantEditIn.style.fontSize = "12.5px";
-
-      const paraEditIn = document.createElement("textarea");
-      paraEditIn.className = "ta";
-      paraEditIn.value = p.para || "";
-      paraEditIn.placeholder = "Абзац / Посттун тексти...";
-      paraEditIn.style.minHeight = "56px";
-
-      const posEditIn = document.createElement("select");
-      posEditIn.className = "in";
-      posEditIn.style.padding = "8px 10px";
-      posEditIn.style.fontSize = "12.5px";
-      [["center","Ортосуна"],["left","Сол жагына"],["right","Оң жагына"]].forEach(([val, lbl]) => {
-        const opt = document.createElement("option");
-        opt.value = val;
-        opt.textContent = lbl;
-        if ((p.pos || "center") === val) opt.selected = true;
-        posEditIn.appendChild(opt);
-      });
-
-      const vidTitleEditIn = document.createElement("input");
-      vidTitleEditIn.className = "in";
-      vidTitleEditIn.type = "text";
-      vidTitleEditIn.value = p.vidTitle || "";
-      vidTitleEditIn.placeholder = "Видеонун темасы...";
-      vidTitleEditIn.style.padding = "8px 10px";
-      vidTitleEditIn.style.fontSize = "12.5px";
-
-      const vidUrlEditIn = document.createElement("input");
-      vidUrlEditIn.className = "in";
-      vidUrlEditIn.type = "text";
-      vidUrlEditIn.value = p.vidUrl || p.vid || "";
-      vidUrlEditIn.placeholder = "Видео шилтемеси (URL)...";
-      vidUrlEditIn.style.padding = "8px 10px";
-      vidUrlEditIn.style.fontSize = "12.5px";
-
-      const editMsg = document.createElement("div"); editMsg.className = "msg";
-
-      const saveRow = document.createElement("div");
-      saveRow.style.display = "flex";
-      saveRow.style.gap = "6px";
-
-      const savePostBtn = document.createElement("button");
-      savePostBtn.type = "button";
-      savePostBtn.className = "sm";
-      savePostBtn.textContent = "Сактоо";
-
-      const cancelPostBtn = document.createElement("button");
-      cancelPostBtn.type = "button";
-      cancelPostBtn.className = "mini-act";
-      cancelPostBtn.textContent = "Жокко чыгаруу";
-      cancelPostBtn.onclick = () => {
-        editingPostId = null;
-        renderChat();
-      };
-
-      savePostBtn.onclick = () => {
-        const nextPlant = plantEditIn.value.trim();
-        const nextPara = paraEditIn.value.trim();
-        const nextPos = posEditIn.value || "center";
-        const nextVidTitle = vidTitleEditIn.value.trim();
-        const nextVidUrl = vidUrlEditIn.value.trim();
-        if (nextVidUrl.length > 0 && nextVidTitle.length === 0) {
-          editMsg.textContent = "Шилтеме болгондо сөзсүз тема жазыңыз.";
-          vidTitleEditIn.focus();
-          return;
-        }
-        if (!nextPlant && !nextPara && !nextVidTitle && !nextVidUrl && !p.img) {
-          editMsg.textContent = "Постту бош калтырууга болбойт.";
-          return;
-        }
-        const all = getPosts();
-        const target = all.find(x => x.id === p.id);
-        if (target) {
-          target.plant = nextPlant || nextVidTitle || "Гүл";
-          target.para = nextPara;
-          target.pos = nextPos;
-          target.vidTitle = nextVidTitle;
-          target.vidUrl = nextVidUrl;
-          delete target.vid;
-          setPosts(all);
-        }
-        editingPostId = null;
-        postMsg.textContent = "Пост жаңыланды.";
-        renderChat();
-      };
-
-      saveRow.append(savePostBtn, cancelPostBtn);
-      editBox.append(plantEditIn, paraEditIn, posEditIn, vidTitleEditIn, vidUrlEditIn, editMsg, saveRow);
-      card.appendChild(editBox);
-    }
-
-    if (p.img) {
-      const im = document.createElement("img");
-      im.className = "post-media";
-      im.src = p.img;
-      im.alt = p.plant;
-      im.onclick = () => bumpPostViews(p.id);
-      im.onerror = () => { im.style.display = "none"; };
-      card.appendChild(im);
-    }
-
-    const videoSource = p.vidUrl || p.vid || "";
-    const labelText = p.vidTitle || p.plant || "Видео";
-    if (videoSource) {
-      const vBar = document.createElement("div"); vBar.className = "vid-bar";
-      const vCap = document.createElement("span"); vCap.className = "vid-cap"; vCap.textContent = "Тема: " + labelText;
-      const copyBtn = document.createElement("button"); copyBtn.type = "button"; copyBtn.className = "mini-act"; copyBtn.textContent = "Шилтемени көчүрүү";
-      copyBtn.onclick = () => {
-        copyTextFallback(videoSource);
-        postMsg.textContent = "Видео шилтемеси көчүрүлдү.";
-        bumpPostViews(p.id);
-      };
-      vBar.append(vCap, copyBtn);
-      card.appendChild(vBar);
-
-      if (videoSource.startsWith("data:video/") || isDirectVideoUrl(videoSource)) {
-        const vd = document.createElement("video");
-        vd.className = "post-vid";
-        vd.src = videoSource;
-        vd.controls = true;
-        vd.playsInline = true;
-        vd.onplay = () => bumpPostViews(p.id);
-        card.appendChild(vd);
-      } else {
-        const a = document.createElement("a");
-        a.className = "vid-link";
-        a.href = videoSource;
-        a.target = "_blank";
-        a.rel = "noopener noreferrer";
-        a.textContent = "▶ " + labelText;
-        a.onclick = () => bumpPostViews(p.id);
-        card.appendChild(a);
-      }
-    }
-
-    const cBox = document.createElement("div"); cBox.className = "cmt-list";
-    (p.comments || []).forEach((c, idx) => {
-      const ci = document.createElement("div"); ci.className = "cmt-item";
-      const topLine = document.createElement("div"); topLine.className = "cmt-top";
-
-      const cWhoRow = document.createElement("div"); cWhoRow.className = "who-row";
-      const cAv = document.createElement("span"); cAv.className = "av-xs";
-      const resolvedCmtName = (c.who && c.who.toLowerCase() === cur.toLowerCase())
-        ? getDisplayName(cur)
-        : (c.whoName || c.who);
-      fillAvatarEl(cAv, c.who, resolvedCmtName);
-      const who = document.createElement("span"); who.className = "cmt-who"; who.textContent = resolvedCmtName;
-      cWhoRow.append(cAv, who);
-
-      const btns = document.createElement("div"); btns.className = "cmt-btns";
-      const cmtEye = makeEyeBadge(c.views);
-      const editBtn = document.createElement("button"); editBtn.type = "button"; editBtn.className = "mini-act"; editBtn.textContent = "Оңдоо";
-      const delCmtBtn = document.createElement("button"); delCmtBtn.type = "button"; delCmtBtn.className = "mini-act del"; delCmtBtn.textContent = "Өчүрүү";
-
-      delCmtBtn.onclick = () => {
-        const all = getPosts();
-        const target = all.find(x => x.id === p.id);
-        if (target && Array.isArray(target.comments)) {
-          target.comments.splice(idx, 1);
-          setPosts(all);
-          renderChat();
-        }
-      };
-
-      const bodyWrap = document.createElement("div");
-      const txtNode = document.createElement("span"); txtNode.textContent = c.text;
-      bodyWrap.appendChild(txtNode);
-
-      editBtn.onclick = () => {
-        if (ci.querySelector(".cmt-edit-row")) return;
-        const editRow = document.createElement("div");
-        editRow.style.display = "flex";
-        editRow.style.gap = "6px";
-        editRow.style.marginTop = "4px";
-        editRow.className = "cmt-edit-row";
-
-        const editIn = document.createElement("input");
-        editIn.className = "in";
-        editIn.type = "text";
-        editIn.value = c.text;
-        editIn.style.padding = "7px 9px";
-        editIn.style.fontSize = "12.5px";
-
-        const saveEditBtn = document.createElement("button");
-        saveEditBtn.type = "button";
-        saveEditBtn.className = "sm";
-        saveEditBtn.textContent = "Сактоо";
-
-        const applyEdit = () => {
-          const updated = editIn.value.trim();
-          if (!updated) return;
-          const all = getPosts();
-          const target = all.find(x => x.id === p.id);
-          if (target && Array.isArray(target.comments) && target.comments[idx]) {
-            target.comments[idx].text = updated;
-            target.comments[idx].views = (target.comments[idx].views || 1) + 1;
-            setPosts(all);
-            renderChat();
-          }
-        };
-
-        saveEditBtn.onclick = applyEdit;
-        editIn.onkeydown = e => { if (e.key === "Enter") { e.preventDefault(); applyEdit(); } };
-        editRow.append(editIn, saveEditBtn);
-        ci.appendChild(editRow);
-        editIn.focus();
-      };
-
-      btns.append(cmtEye, editBtn, delCmtBtn);
-      topLine.append(cWhoRow, btns);
-      ci.append(topLine, bodyWrap);
-      cBox.appendChild(ci);
-    });
-
-    const cForm = document.createElement("div"); cForm.className = "cmt-form";
-    const cIn = document.createElement("input"); cIn.className = "in"; cIn.type = "text"; cIn.placeholder = "Комментарий жазуу..."; cIn.style.padding = "9px 10px"; cIn.style.fontSize = "13px";
-    const cBtn = document.createElement("button"); cBtn.className = "sm"; cBtn.type = "button"; cBtn.textContent = "Жөнөтүү";
-    const sendCmt = () => {
-      const txt = cIn.value.trim(); if (!txt) return;
-      const all = getPosts(), target = all.find(x => x.id === p.id);
-      if (target) {
-        target.comments = target.comments || [];
-        target.comments.push({ who: cur, whoName: getDisplayName(cur), text: txt, views: 1 });
-        target.views = (target.views || 1) + 1;
-        setPosts(all);
-        renderChat();
-      }
-    };
-    cBtn.onclick = sendCmt; cIn.onkeydown = e => { if (e.key === "Enter") { e.preventDefault(); sendCmt(); } };
-    cForm.append(cIn, cBtn); card.append(cBox, cForm); postsList.appendChild(card);
-  });
-}
-
-const qaPlantIn = document.getElementById("qaPlantIn"), qaQuestionIn = document.getElementById("qaQuestionIn"), pubQaBtn = document.getElementById("pubQaBtn"), qaSearchIn = document.getElementById("qaSearchIn"), resetQaFltBtn = document.getElementById("resetQaFltBtn"), qaFltAllBtn = document.getElementById("qaFltAllBtn"), qaFltWaitBtn = document.getElementById("qaFltWaitBtn"), qaList = document.getElementById("qaList");
-
-qaSearchIn.oninput = () => {
-  qaSearchQuery = qaSearchIn.value.trim().toLowerCase();
-  renderQa();
-};
-
-resetQaFltBtn.onclick = () => {
-  qaSearchIn.value = "";
-  qaSearchQuery = "";
-  qaFilterMode = "all";
-  qaFltAllBtn.classList.add("on");
-  qaFltWaitBtn.classList.remove("on");
-  renderQa();
-};
-
-qaFltAllBtn.onclick = () => {
-  qaFilterMode = "all";
-  qaFltAllBtn.classList.add("on");
-  qaFltWaitBtn.classList.remove("on");
-  renderQa();
-};
-
-qaFltWaitBtn.onclick = () => {
-  qaFilterMode = "wait";
-  qaFltWaitBtn.classList.add("on");
-  qaFltAllBtn.classList.remove("on");
-  renderQa();
-};
-
-pubQaBtn.onclick = () => {
-  const plantVal = qaPlantIn.value.trim();
-  const qVal = qaQuestionIn.value.trim();
-  if (!qVal) {
-    qaMsg.textContent = "Сурооңузду / темаңызды жазыңыз.";
-    qaQuestionIn.focus();
-    return;
-  }
-  const items = getQa();
-  items.unshift({
-    id: Date.now().toString(),
-    author: cur,
-    authorName: getDisplayName(cur),
-    plant: plantVal || "Жалпы гүл",
-    question: qVal,
-    views: 1,
-    answers: []
-  });
-  setQa(items);
-  qaPlantIn.value = "";
-  qaQuestionIn.value = "";
-  qaMsg.textContent = "Суроо жөнөтүлдү.";
-  renderQa();
-};
-
-function renderQa() {
-  const tBtn = document.getElementById("toggleQaListBtn");
-  if (tBtn) tBtn.textContent = listCollapsed.qa ? "Ачуу" : "Жабуу";
-  if (listCollapsed.qa) {
-    qaList.innerHTML = '<div class="empty">Тизме жабылды. Ачуу үчүн «Ачуу» баскычын басыңыз.</div>';
-    return;
-  }
-
-  const allItems = getQa();
-  const filtered = allItems.filter(item => {
-    const hasAns = Array.isArray(item.answers) && item.answers.length > 0;
-    if (qaFilterMode === "wait" && hasAns) return false;
-    if (qaSearchQuery) {
-      const hay = [
-        item.plant || "",
-        item.question || "",
-        item.authorName || "",
-        item.author || "",
-        ...(Array.isArray(item.answers) ? item.answers.map(a => a.text || "") : [])
-      ].join(" ").toLowerCase();
-      if (!hay.includes(qaSearchQuery)) return false;
-    }
-    return true;
-  });
-
-  qaList.innerHTML = "";
-  if (!filtered.length) {
-    qaList.innerHTML = allItems.length
-      ? '<div class="empty">Изделген суроо табылган жок.</div>'
-      : '<div class="empty">Азырынча суроолор жок. Биринчи суроону бериңиз!</div>';
-    return;
-  }
-
-  filtered.forEach(item => {
-    const card = document.createElement("div"); card.className = "post-card";
-    const head = document.createElement("div"); head.className = "post-head";
-
-    const whoRow = document.createElement("div"); whoRow.className = "who-row";
-    const avEl = document.createElement("span"); avEl.className = "av-xs";
-    const resolvedName = (item.author && item.author.toLowerCase() === cur.toLowerCase())
-      ? getDisplayName(cur)
-      : (item.authorName || item.author);
-    fillAvatarEl(avEl, item.author, resolvedName);
-    const authorSpan = document.createElement("span"); authorSpan.textContent = resolvedName;
-    whoRow.append(avEl, authorSpan);
-
-    const actBtns = document.createElement("div"); actBtns.className = "post-act-btns";
-    const hasAns = Array.isArray(item.answers) && item.answers.length > 0;
-    const statusBadge = document.createElement("span");
-    statusBadge.className = hasAns ? "qa-status-done" : "qa-status-wait";
-    statusBadge.textContent = hasAns ? "Жооп бар" : "Жооп күтүүдө";
-
-    const qEye = makeEyeBadge(item.views);
-    const editQBtn = document.createElement("button"); editQBtn.type = "button"; editQBtn.className = "mini-act"; editQBtn.textContent = "Оңдоо";
-    editQBtn.onclick = () => {
-      editingQaId = editingQaId === item.id ? null : item.id;
-      renderQa();
-    };
-
-    const delQBtn = document.createElement("button"); delQBtn.type = "button"; delQBtn.className = "mini-act del"; delQBtn.textContent = "Өчүрүү";
-    delQBtn.onclick = () => {
-      if (editingQaId === item.id) editingQaId = null;
-      setQa(getQa().filter(x => x.id !== item.id));
-      renderQa();
-    };
-    actBtns.append(statusBadge, qEye, editQBtn, delQBtn);
-    head.append(whoRow, actBtns);
-
-    const plantTag = document.createElement("div");
-    plantTag.className = "qa-flower-row";
-    const prefixSpan = document.createElement("span");
-    prefixSpan.className = "qa-flower-prefix";
-    prefixSpan.textContent = "Гүл:";
-    const nameSpan = document.createElement("span");
-    nameSpan.className = "qa-flower-name";
-    nameSpan.textContent = item.plant;
-    plantTag.append(prefixSpan, nameSpan);
-
-    const qText = document.createElement("div");
-    qText.className = "qa-topic-txt";
-    qText.textContent = item.question;
-    qText.onclick = () => bumpQaViews(item.id);
-
-    card.append(head, plantTag, qText);
-
-    if (editingQaId === item.id) {
-      const editBox = document.createElement("div"); editBox.className = "post-edit-box";
-      const pIn = document.createElement("input");
-      pIn.className = "in";
-      pIn.type = "text";
-      pIn.value = item.plant || "";
-      pIn.style.padding = "8px 10px";
-      pIn.style.fontSize = "12.5px";
-
-      const qIn = document.createElement("textarea");
-      qIn.className = "ta";
-      qIn.value = item.question || "";
-      qIn.style.minHeight = "56px";
-
-      const rowB = document.createElement("div");
-      rowB.style.display = "flex";
-      rowB.style.gap = "6px";
-
-      const saveQBtn = document.createElement("button");
-      saveQBtn.type = "button";
-      saveQBtn.className = "sm";
-      saveQBtn.textContent = "Сактоо";
-      saveQBtn.onclick = () => {
-        const nq = qIn.value.trim();
-        if (!nq) return;
-        const all = getQa();
-        const t = all.find(x => x.id === item.id);
-        if (t) {
-          t.plant = pIn.value.trim() || "Жалпы гүл";
-          t.question = nq;
-          setQa(all);
-        }
-        editingQaId = null;
-        renderQa();
-      };
-
-      const cancelQBtn = document.createElement("button");
-      cancelQBtn.type = "button";
-      cancelQBtn.className = "mini-act";
-      cancelQBtn.textContent = "Жокко чыгаруу";
-      cancelQBtn.onclick = () => {
-        editingQaId = null;
-        renderQa();
-      };
-
-      rowB.append(saveQBtn, cancelQBtn);
-      editBox.append(pIn, qIn, rowB);
-      card.appendChild(editBox);
-    }
-
-    const ansList = document.createElement("div"); ansList.className = "cmt-list";
-    (item.answers || []).forEach((a, idx) => {
-      const ai = document.createElement("div");
-      ai.className = "cmt-item" + (a.best ? " best-ans" : "");
-
-      const topL = document.createElement("div"); topL.className = "cmt-top";
-      const aWhoRow = document.createElement("div"); aWhoRow.className = "who-row";
-      const aAv = document.createElement("span"); aAv.className = "av-xs";
-      const resAName = (a.who && a.who.toLowerCase() === cur.toLowerCase())
-        ? getDisplayName(cur)
-        : (a.whoName || a.who);
-      fillAvatarEl(aAv, a.who, resAName);
-      const aWho = document.createElement("span"); aWho.className = "cmt-who"; aWho.textContent = resAName;
-      aWhoRow.append(aAv, aWho);
-      if (a.best) {
-        const bSpan = document.createElement("span");
-        bSpan.className = "best-badge";
-        bSpan.textContent = "✓ Мыкты жооп";
-        aWhoRow.appendChild(bSpan);
-      }
-
-      const aBtns = document.createElement("div"); aBtns.className = "cmt-btns";
-      const bestBtn = document.createElement("button");
-      bestBtn.type = "button";
-      bestBtn.className = "mini-act" + (a.best ? " on" : "");
-      bestBtn.textContent = a.best ? "Мыкты" : "✓";
-      bestBtn.title = "Мыкты жооп деп белгилөө";
-      bestBtn.onclick = () => {
-        const all = getQa();
-        const t = all.find(x => x.id === item.id);
-        if (t && Array.isArray(t.answers)) {
-          t.answers.forEach((ans, i) => { ans.best = (i === idx && !a.best); });
-          setQa(all);
-          renderQa();
-        }
-      };
-
-      const delABtn = document.createElement("button");
-      delABtn.type = "button";
-      delABtn.className = "mini-act del";
-      delABtn.textContent = "Өчүрүү";
-      delABtn.onclick = () => {
-        const all = getQa();
-        const t = all.find(x => x.id === item.id);
-        if (t && Array.isArray(t.answers)) {
-          t.answers.splice(idx, 1);
-          setQa(all);
-          renderQa();
-        }
-      };
-
-      aBtns.append(bestBtn, delABtn);
-      topL.append(aWhoRow, aBtns);
-
-      const aBody = document.createElement("div");
-      aBody.textContent = a.text;
-      ai.append(topL, aBody);
-      ansList.appendChild(ai);
-    });
-
-    const aForm = document.createElement("div"); aForm.className = "cmt-form";
-    const aIn = document.createElement("input"); aIn.className = "in"; aIn.type = "text"; aIn.placeholder = "Жооп жазуу..."; aIn.style.padding = "9px 10px"; aIn.style.fontSize = "13px";
-    const aBtn = document.createElement("button"); aBtn.className = "sm"; aBtn.type = "button"; aBtn.textContent = "Жооп берүү";
-    const sendAns = () => {
-      const txt = aIn.value.trim();
-      if (!txt) return;
-      const all = getQa();
-      const t = all.find(x => x.id === item.id);
-      if (t) {
-        t.answers = t.answers || [];
-        t.answers.push({ who: cur, whoName: getDisplayName(cur), text: txt, best: false });
-        t.views = (t.views || 1) + 1;
-        setQa(all);
-        renderQa();
-      }
-    };
-    aBtn.onclick = sendAns;
-    aIn.onkeydown = e => { if (e.key === "Enter") { e.preventDefault(); sendAns(); } };
-    aForm.append(aIn, aBtn);
-
-    card.append(ansList, aForm);
-    qaList.appendChild(card);
-  });
-}
-
-const pPhotoBox = document.getElementById("pPhotoBox"), pName = document.getElementById("pName"), pBio = document.getElementById("pBio"), pTraits = document.getElementById("pTraits"), photoFileIn = document.getElementById("photoFileIn"), photoUrlIn = document.getElementById("photoUrlIn"), savePhotoUrlBtn = document.getElementById("savePhotoUrlBtn"), resetPhotoBtn = document.getElementById("resetPhotoBtn"), photoMsg = document.getElementById("photoMsg"), backFromDetailBtn = document.getElementById("backFromDetailBtn");
-
-function renderPhoto(name) {
-  const saved = getPhotos()[name]; pPhotoBox.innerHTML = "";
-  const img = document.createElement("img"); img.alt = name; img.src = saved || makeUniqueSvg(name);
-  img.onerror = () => { img.src = makeUniqueSvg(name); }; pPhotoBox.appendChild(img);
-}
-
-function openPlantDetail(name) {
-  curDetailPlant = name; hideAllSubViews();
-  mainTabs.style.display = "none"; detailView.style.display = "block"; photoMsg.textContent = ""; photoFileIn.value = "";
-  photoUrlIn.value = getPhotos()[name] && !getPhotos()[name].startsWith("data:image/") ? getPhotos()[name] : "";
-  const prof = PLANT_PROFILES[name] || { bio: name + " — үйдө өстүрүүгө ылайыктуу кооз өсүмдүк.", traits: [name + " өзүнө мүнөздүү формада жана түстө өсөт", "Жарык жана сугаруу режими туура сакталса жакшы өнүгөт"] };
-  pName.textContent = name; pBio.textContent = prof.bio; renderPhoto(name); pTraits.innerHTML = "";
-  prof.traits.forEach(tr => { const li = document.createElement("li"); li.textContent = tr; pTraits.appendChild(li); });
-}
-
-photoFileIn.onchange = () => { const file = photoFileIn.files && photoFileIn.files[0]; if (file && curDetailPlant) readFileAsDataUrl(file, res => { setPhoto(curDetailPlant, res); renderPhoto(curDetailPlant); photoMsg.textContent = "Телефондогу сүрөт сакталды."; }); };
-savePhotoUrlBtn.onclick = () => { if (!curDetailPlant) return; const url = photoUrlIn.value.trim(); if (!url) { photoMsg.textContent = "Сүрөттүн шилтемесин жазыңыз же файл тандаңыз."; return; } setPhoto(curDetailPlant, url); renderPhoto(curDetailPlant); photoMsg.textContent = "Сүрөт шилтемеси сакталды."; };
-resetPhotoBtn.onclick = () => { if (!curDetailPlant) return; removePhoto(curDetailPlant); photoUrlIn.value = ""; photoFileIn.value = ""; renderPhoto(curDetailPlant); photoMsg.textContent = "Баштапкы көрүнүш кайтарылды."; };
-backFromDetailBtn.onclick = () => openTab(prevTab);
-
-const selList = document.getElementById("selList"), catList = document.getElementById("catList"), newIn = document.getElementById("newIn"), addBtn = document.getElementById("addBtn"), saveBtn = document.getElementById("saveBtn"), stepDelBtn = document.getElementById("stepDelBtn"), clearAllBtn = document.getElementById("clearAllBtn");
-
-function renderSel() {
-  const tBtn = document.getElementById("toggleSelListBtn");
-  if (tBtn) tBtn.textContent = listCollapsed.sel ? "Ачуу" : "Жабуу";
-  if (listCollapsed.sel) {
-    selList.innerHTML = '<div class="empty">Тизме жабылды. Ачуу үчүн «Ачуу» баскычын басыңыз.</div>';
-    return;
-  }
-
-  const u = getU(cur); selList.innerHTML = "";
-  if (!u.owned.length) { selList.innerHTML = '<div class="empty">Белгиленген гүлдөр жок.</div>'; return; }
-  u.owned.forEach(name => {
-    const d = document.createElement("div"); d.className = "row";
-    const b = document.createElement("button"); b.type = "button"; b.className = "p-btn"; b.textContent = name; b.onclick = () => openPlantDetail(name);
-    const badge = document.createElement("span");
-    if (u.adv.includes(name)) { badge.className = "tag"; badge.textContent = "Кеңеш керек"; } else { badge.className = "ok"; badge.textContent = "Бар"; }
-    d.append(b, badge); selList.appendChild(d);
-  });
-}
-
-function renamePlantEverywhere(oldName, newName) {
-  const trimmed = newName.trim();
-  if (!trimmed || trimmed === oldName) return false;
-  const plants = getP();
-  const idx = plants.indexOf(oldName);
-  if (idx >= 0) {
-    const dupIdx = plants.findIndex((x, i) => i !== idx && x.toLowerCase() === trimmed.toLowerCase());
-    if (dupIdx >= 0) {
-      plants.splice(idx, 1);
-    } else {
-      plants[idx] = trimmed;
-    }
-    setP(plants);
-  }
-
-  const allU = getAllU();
-  Object.keys(allU).forEach(accK => {
-    const rec = allU[accK] || { owned: [], adv: [] };
-    rec.owned = (rec.owned || []).map(x => x === oldName ? trimmed : x);
-    rec.owned = [...new Set(rec.owned)];
-    rec.adv = (rec.adv || []).map(x => x === oldName ? trimmed : x);
-    rec.adv = [...new Set(rec.adv)].filter(x => rec.owned.includes(x));
-    allU[accK] = rec;
-  });
-  writeStore(K_U, allU);
-
-  const photos = getPhotos();
-  if (photos[oldName]) {
-    if (!photos[trimmed]) photos[trimmed] = photos[oldName];
-    delete photos[oldName];
-    writeStore(K_PH, photos);
-  }
-
-  if (delMarkedSet.has(oldName)) {
-    delMarkedSet.delete(oldName);
-    delMarkedSet.add(trimmed);
-  }
-  return true;
-}
-
-function renderCat() {
-  const tBtn = document.getElementById("toggleCatListBtn");
-  if (tBtn) tBtn.textContent = listCollapsed.cat ? "Ачуу" : "Жабуу";
-  if (listCollapsed.cat) {
-    catList.innerHTML = '<div class="empty">Тизме жабылды. Ачуу үчүн «Ачуу» баскычын басыңыз.</div>';
-    return;
-  }
-
-  const plants = getP(), u = getU(cur), oSet = new Set(u.owned), aSet = new Set(u.adv);
-  catList.innerHTML = "";
-  plants.forEach((name, i) => {
-    const isMarkedDel = delMarkedSet.has(name);
-    const row = document.createElement("div");
-    row.className = "row" + (isMarkedDel ? " mark-del" : "");
-
-    const leftGrp = document.createElement("div"); leftGrp.className = "left-grp";
-    const cb = document.createElement("input"); cb.type = "checkbox"; cb.className = "chk-in"; cb.dataset.o = name; cb.checked = oSet.has(name);
-
-    if (editingCatPlant === name) {
-      const editIn = document.createElement("input");
-      editIn.className = "in";
-      editIn.type = "text";
-      editIn.value = name;
-      editIn.style.padding = "6px 8px";
-      editIn.style.fontSize = "13px";
-
-      const saveRenBtn = document.createElement("button");
-      saveRenBtn.type = "button";
-      saveRenBtn.className = "sm";
-      saveRenBtn.style.padding = "5px 8px";
-      saveRenBtn.textContent = "Сактоо";
-
-      const cancelRenBtn = document.createElement("button");
-      cancelRenBtn.type = "button";
-      cancelRenBtn.className = "mini-act";
-      cancelRenBtn.textContent = "✕";
-      cancelRenBtn.onclick = () => {
-        editingCatPlant = "";
-        renderCat();
-      };
-
-      const applyRen = () => {
-        const nextVal = editIn.value.trim();
-        if (!nextVal) {
-          msgTxt.textContent = "Гүлдүн атын бош калтырбаңыз.";
-          return;
-        }
-        if (nextVal !== name) {
-          renamePlantEverywhere(name, nextVal);
-          msgTxt.textContent = "«" + name + "» -> «" + nextVal + "» деп оңдолду.";
-        }
-        editingCatPlant = "";
-        renderCat();
-      };
-
-      saveRenBtn.onclick = applyRen;
-      editIn.onkeydown = e => { if (e.key === "Enter") { e.preventDefault(); applyRen(); } };
-      leftGrp.append(cb, editIn, saveRenBtn, cancelRenBtn);
-      row.appendChild(leftGrp);
-      catList.appendChild(row);
-      return;
-    }
-
-    const b = document.createElement("button"); b.type = "button"; b.className = "p-btn"; b.textContent = name; b.onclick = () => openPlantDetail(name);
-    leftGrp.append(cb, b);
-
-    const rightGrp = document.createElement("div"); rightGrp.className = "row-right";
-
-    const advL = document.createElement("label"); advL.className = "adv"; advL.htmlFor = "a" + i;
-    const acb = document.createElement("input"); acb.type = "checkbox"; acb.id = "a" + i; acb.dataset.a = name; acb.checked = aSet.has(name);
-    acb.onchange = () => { if (acb.checked) cb.checked = true; };
-    const atx = document.createElement("span"); atx.textContent = "Кеңеш";
-    advL.append(acb, atx);
-
-    const renBtn = document.createElement("button");
-    renBtn.type = "button";
-    renBtn.className = "mini-act";
-    renBtn.textContent = "Оңдоо";
-    renBtn.title = "Гүлдүн атын оңдоо";
-    renBtn.onclick = () => {
-      editingCatPlant = name;
-      renderCat();
-    };
-
-    const delMarkLbl = document.createElement("label");
-    delMarkLbl.className = "del-chk-wrap";
-    delMarkLbl.title = "Өчүрүү үчүн галочка белгилеңиз, анан ылдыйдагы баскыч менен тастыктаңыз";
-    const delChk = document.createElement("input");
-    delChk.type = "checkbox";
-    delChk.className = "del-chk-in";
-    delChk.checked = isMarkedDel;
-    delChk.onchange = () => {
-      if (delChk.checked) {
-        delMarkedSet.add(name);
-        msgTxt.textContent = "«" + name + "» өчүрүүгө белгиленди. Тастыктоо үчүн «Белгиленген гүлдү бирден өчүрүү» баскычын басыңыз.";
-      } else {
-        delMarkedSet.delete(name);
-        msgTxt.textContent = "";
-      }
-      renderCat();
-    };
-    const delTxt = document.createElement("span");
-    delTxt.textContent = "Өчүрүү";
-    delMarkLbl.append(delChk, delTxt);
-
-    rightGrp.append(advL, renBtn, delMarkLbl);
-    row.append(leftGrp, rightGrp);
-    catList.appendChild(row);
-  });
-}
-
-addBtn.onclick = () => {
-  const n = newIn.value.trim(); if (!n) return;
-  const p = getP(), found = p.find(x => x.toLowerCase() === n.toLowerCase()) || n;
-  if (!p.includes(found)) { p.push(found); setP(p); }
-  const u = getU(cur); if (!u.owned.includes(found)) { u.owned.push(found); setU(cur, u); }
-  newIn.value = ""; renderCat(); msgTxt.textContent = "«" + found + "» кошулду.";
-};
-
-saveBtn.onclick = () => {
-  if (listCollapsed.cat) {
-    openTab("sel");
-    return;
-  }
-  const owned = [...catList.querySelectorAll('input[data-o]:checked')].map(x => x.dataset.o);
-  const adv = [...catList.querySelectorAll('input[data-a]:checked')].map(x => x.dataset.a).filter(x => owned.includes(x));
-  setU(cur, {owned, adv});
-  openTab("sel");
-};
-
-stepDelBtn.onclick = () => {
-  const markedList = [...delMarkedSet];
-  if (!markedList.length) {
-    msgTxt.textContent = "Адегенде өчүрө турган гүлдүн жанындагы «Өчүрүү» галочкасын белгилеңиз.";
-    return;
-  }
-  const targetName = markedList[0];
-  delMarkedSet.delete(targetName);
-
-  const nu = getU(cur);
-  nu.owned = (nu.owned || []).filter(x => x !== targetName);
-  nu.adv = (nu.adv || []).filter(x => x !== targetName);
-  setU(cur, nu);
-
-  const np = getP().filter(x => x !== targetName);
-  setP(np);
-
-  msgTxt.textContent = "«" + targetName + "» тастыкталып өчүрүлдү.";
-  renderCat();
-};
-
-clearAllBtn.onclick = () => {
-  delMarkedSet.clear();
-  setU(cur, {owned:[], adv:[]});
-  renderCat(); msgTxt.textContent = "Бардык гүлдөр жок деп өчүрүлдү.";
-};
-
-bindListCollapse("toggleSelListBtn", "selList", "sel", renderSel);
-bindListCollapse("toggleCatListBtn", "catList", "cat", renderCat);
-bindListCollapse("toggleChatListBtn", "postsList", "chat", renderChat);
-bindListCollapse("toggleQaListBtn", "qaList", "qa", renderQa);
-</script>
-</body>
-</html>
