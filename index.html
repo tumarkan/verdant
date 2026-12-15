@@ -11,14 +11,15 @@
     *{box-sizing:border-box;margin:0;padding:0}
     html,body{min-height:100vh;background:var(--bg);color:var(--td);font-family:system-ui,-apple-system,sans-serif;overflow-wrap:break-word}
     .wrap{max-width:440px;margin:0 auto;padding:20px 16px 36px;overflow-wrap:break-word}
-    .lang-wrap{position:relative;display:flex;flex-direction:column;align-items:center;margin-bottom:12px}
-    .lang-trig{display:inline-flex;align-items:center;gap:8px;padding:7px 12px;border-radius:11px;border:1px solid var(--ln);background:var(--ib);color:var(--td);font-size:12.5px;font-weight:700;cursor:pointer}
-    .lang-trig:hover{border-color:var(--g)}
-    .burger-2{display:inline-flex;flex-direction:column;justify-content:center;gap:4px;width:15px;height:14px;flex-shrink:0}
+    .lang-wrap{position:relative;display:flex;flex-direction:column;align-items:flex-end;margin-bottom:12px}
+    .lang-bar{display:inline-flex;align-items:center;gap:6px}
+    .lang-btn-only{display:inline-flex;align-items:center;padding:7px 12px;border-radius:11px;border:1px solid var(--ln);background:var(--ib);color:var(--td);font-size:12.5px;font-weight:700;cursor:pointer;white-space:nowrap}
+    .lang-btn-only:hover{border-color:var(--g)}
+    .burger-btn{display:inline-flex;align-items:center;justify-content:center;width:34px;height:32px;border-radius:11px;border:1px solid var(--ln);background:var(--ib);cursor:pointer;flex-shrink:0}
+    .burger-btn:hover{border-color:var(--g)}
+    .burger-2{display:inline-flex;flex-direction:column;justify-content:center;gap:4px;width:15px;height:14px}
     .burger-2 span{display:block;width:15px;height:2px;border-radius:2px;background:var(--g)}
-    .lang-trig-lbl{white-space:nowrap}
-    .dots-3{font-size:15px;line-height:1;font-weight:800;color:var(--g);padding-left:2px}
-    .lang-menu{display:none;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:8px;padding:8px;border-radius:12px;border:1px solid var(--ln);background:var(--ib);box-shadow:0 4px 14px rgba(22,38,28,.08)}
+    .lang-menu{display:none;flex-wrap:wrap;gap:6px;justify-content:flex-end;margin-top:8px;padding:8px;border-radius:12px;border:1px solid var(--ln);background:var(--ib);box-shadow:0 4px 14px rgba(22,38,28,.08)}
     .lang-menu.open{display:flex}
     .lang-btn{padding:6px 10px;border-radius:9px;border:1px solid var(--ln);background:#fff;color:var(--td);font-size:11.5px;font-weight:700;cursor:pointer;white-space:nowrap}
     .lang-btn.on{background:var(--g);color:#fff;border-color:var(--g)}
@@ -140,11 +141,14 @@
 <body>
 <div class="wrap">
   <div class="lang-wrap" id="loginLangWrap">
-    <button class="lang-trig" data-lang-trig type="button" aria-expanded="false">
-      <span class="burger-2" aria-hidden="true"><span></span><span></span></span>
-      <span class="lang-trig-lbl">Тил</span>
-      <span class="dots-3" aria-hidden="true">⋮</span>
-    </button>
+    <div class="lang-bar">
+      <button class="lang-btn-only" data-lang-trig type="button" aria-expanded="false">
+        <span class="lang-trig-lbl">Тил</span>
+      </button>
+      <button class="burger-btn" data-lang-trig type="button" aria-expanded="false" aria-label="Menu">
+        <span class="burger-2" aria-hidden="true"><span></span><span></span></span>
+      </button>
+    </div>
     <div class="lang-menu" id="loginLangMenu" role="group" aria-label="Language">
       <button class="lang-btn on" data-lang="ky" type="button">Кыргызча</button>
       <button class="lang-btn" data-lang="ru" type="button">Русский</button>
@@ -240,11 +244,14 @@
     </div>
 
     <div class="lang-wrap" id="appLangWrap">
-      <button class="lang-trig" data-lang-trig type="button" aria-expanded="false">
-        <span class="burger-2" aria-hidden="true"><span></span><span></span></span>
-        <span class="lang-trig-lbl">Тил</span>
-        <span class="dots-3" aria-hidden="true">⋮</span>
-      </button>
+      <div class="lang-bar">
+        <button class="lang-btn-only" data-lang-trig type="button" aria-expanded="false">
+          <span class="lang-trig-lbl">Тил</span>
+        </button>
+        <button class="burger-btn" data-lang-trig type="button" aria-expanded="false" aria-label="Menu">
+          <span class="burger-2" aria-hidden="true"><span></span><span></span></span>
+        </button>
+      </div>
       <div class="lang-menu" id="appLangMenu" role="group" aria-label="Language">
         <button class="lang-btn on" data-lang="ky" type="button">Кыргызча</button>
         <button class="lang-btn" data-lang="ru" type="button">Русский</button>
@@ -515,7 +522,7 @@ const I18N = {
     errWrongPass: "Бул электрондук почта мурда катталган, бирок сыр сөз туура эмес.",
     errSave: "Маалыматты сактоодо ката кетти. Кайра аракет кылыңыз.",
     followersSuffix: "катталуучу", followingSuffix: "катталган", loginsSuffix: "кирүү",
-    profSubFallback: "Профилди көрүү / өзгөртүү", profSaved: "Бардык каттоо маалыматтары сакталды.", avCleared: "Аватар өчүрүлдү.",
+    profSubFallback: "Профильди көрүү / өзгөртүү", profSaved: "Бардык каттоо маалыматтары сакталды.", avCleared: "Аватар өчүрүлдү.",
     emptyPosts: "Азырынча жүктөлгөн гүлдөр жок.", noSearchPosts: "Изделген тема же видео табылган жок.",
     emptyQa: "Азырынча суроолор жок. Биринчи суроону бериңиз!", noSearchQa: "Изделген суроо табылган жок.",
     delPostBtn: "Постту өчүрүү", saveShort: "Сактоо", cancelShort: "Жокко чыгаруу", copyLinkBtn: "Шилтемени көчүрүү",
@@ -1694,4 +1701,4 @@ bindListCollapse("toggleQaListBtn", "qaList", "qa", renderQa);
 lockToLogin();
 </script>
 </body>
-                                                                       </html>
+</html>
