@@ -11,11 +11,11 @@
     *{box-sizing:border-box;margin:0;padding:0}
     html,body{min-height:100vh;background:var(--bg);color:var(--td);font-family:system-ui,-apple-system,sans-serif;overflow-wrap:break-word}
     .wrap{max-width:440px;margin:0 auto;padding:20px 16px 36px;overflow-wrap:break-word}
-    .lang-wrap{position:relative;display:flex;flex-direction:column;align-items:flex-end;margin-bottom:12px}
+    .lang-wrap{position:relative;display:flex;flex-direction:column;align-items:flex-end;margin-bottom:10px}
     .lang-bar{display:inline-flex;align-items:center;gap:6px}
-    .lang-btn-only{display:inline-flex;align-items:center;padding:7px 12px;border-radius:11px;border:1px solid var(--ln);background:var(--ib);color:var(--td);font-size:12.5px;font-weight:700;cursor:pointer;white-space:nowrap}
+    .lang-btn-only{display:inline-flex;align-items:center;padding:6px 11px;border-radius:11px;border:1px solid var(--ln);background:var(--ib);color:var(--td);font-size:12px;font-weight:700;cursor:pointer;white-space:nowrap}
     .lang-btn-only:hover{border-color:var(--g)}
-    .burger-btn{display:inline-flex;align-items:center;justify-content:center;width:34px;height:32px;border-radius:11px;border:1px solid var(--ln);background:var(--ib);cursor:pointer;flex-shrink:0}
+    .burger-btn{display:inline-flex;align-items:center;justify-content:center;width:32px;height:30px;border-radius:11px;border:1px solid var(--ln);background:var(--ib);cursor:pointer;flex-shrink:0}
     .burger-btn:hover{border-color:var(--g)}
     .burger-2{display:inline-flex;flex-direction:column;justify-content:center;gap:4px;width:15px;height:14px}
     .burger-2 span{display:block;width:15px;height:2px;border-radius:2px;background:var(--g)}
@@ -52,20 +52,20 @@
     .mini-act.on{background:var(--g);color:#fff;border-color:var(--g)}
     .mini-act.del{border-color:#e0b4b4;color:#a61b1b}
     .err{display:none;color:#a61b1b;background:#fdf2f2;border:1px solid #e5b3b3;border-radius:9px;padding:8px 10px;font-size:12.5px;font-weight:600;line-height:1.4}
-    .top{display:flex;justify-content:space-between;align-items:center;gap:8px;padding-bottom:10px;border-bottom:1px solid var(--ln);margin-bottom:10px}
-    .owner-trigger{display:flex;align-items:center;gap:10px;min-width:0;flex:1;background:none;border:none;padding:4px 6px 4px 0;border-radius:12px;text-align:left;cursor:pointer;color:var(--td)}
+    .top{display:flex;justify-content:space-between;align-items:center;gap:6px;padding-bottom:10px;border-bottom:1px solid var(--ln);margin-bottom:8px}
+    .owner-trigger{display:flex;align-items:center;gap:8px;min-width:0;flex:1;background:none;border:none;padding:4px 4px 4px 0;border-radius:12px;text-align:left;cursor:pointer;color:var(--td)}
     .owner-trigger:hover .acc{color:var(--gh)}
-    .av-sm{width:38px;height:38px;border-radius:50%;object-fit:cover;background:var(--g);color:#fff;font-size:15px;font-weight:700;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;border:1.5px solid var(--ll);overflow:hidden}
+    .av-sm{width:36px;height:36px;border-radius:50%;object-fit:cover;background:var(--g);color:#fff;font-size:14px;font-weight:700;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;border:1.5px solid var(--ll);overflow:hidden}
     .av-xs{width:22px;height:22px;border-radius:50%;object-fit:cover;background:var(--g);color:#fff;font-size:10.5px;font-weight:700;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;border:1px solid var(--ll);overflow:hidden}
     .av-lg{width:84px;height:84px;border-radius:50%;object-fit:cover;background:var(--g);color:#fff;font-size:28px;font-weight:700;display:inline-flex;align-items:center;justify-content:center;border:2px solid var(--ll);overflow:hidden}
     .av-lg img,.av-sm img,.av-xs img{width:100%;height:100%;object-fit:cover;display:block}
     .acc-wrap{display:flex;flex-direction:column;min-width:0}
-    .owner-title-row{display:flex;align-items:center;gap:6px;min-width:0}
-    .acc{font-size:17px;font-weight:700;color:var(--td);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-    .chev{font-size:20px;font-weight:600;color:var(--g);line-height:1;flex-shrink:0}
+    .owner-title-row{display:flex;align-items:center;gap:4px;min-width:0}
+    .acc{font-size:15.5px;font-weight:700;color:var(--td);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .chev{font-size:18px;font-weight:600;color:var(--g);line-height:1;flex-shrink:0}
     .acc-sub{display:none}
-    .top-btns{display:flex;gap:6px;flex-shrink:0;align-items:center}
-    .sm{padding:7px 10px;border-radius:9px;border:1px solid var(--g);background:transparent;color:var(--g);font-size:12px;font-weight:600;cursor:pointer}
+    .top-btns{display:flex;gap:5px;flex-shrink:0;align-items:center}
+    .sm{padding:6px 9px;border-radius:9px;border:1px solid var(--g);background:transparent;color:var(--g);font-size:11.5px;font-weight:600;cursor:pointer;white-space:nowrap}
     .tabs{display:flex;gap:5px;margin-bottom:14px}
     .tab{flex:1;padding:9px 4px;border-radius:10px;border:1px solid var(--ln);background:var(--ib);font-size:11.5px;font-weight:600;cursor:pointer;white-space:nowrap}
     .tab.on{background:var(--g);color:#fff;border-color:var(--g)}
@@ -111,7 +111,7 @@
     .post-head{display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;font-size:12px;color:var(--tm);font-weight:600}
     .who-row{display:inline-flex;align-items:center;gap:6px;min-width:0}
     .post-act-btns{display:flex;align-items:center;gap:4px;flex-wrap:wrap}
-    .eye-cnt{display:inline-flex;align-items:center;gap:3px;padding:2px 7px;border-radius:999px;background:var(--bg);border:1px solid var(--ln);color:var(--g);font-size:11px;font-weight:700;white-space:nowrap}
+    .eye-cnt{display:inline-flex;align-items:center;gap:3px;padding:2px 6px;border-radius:999px;background:var(--bg);border:1px solid var(--ln);color:var(--g);font-size:11px;font-weight:700;white-space:nowrap}
     .post-plant{font-size:16px;font-weight:700;color:var(--g)}
     .qa-flower-row{display:inline-flex;align-items:baseline;gap:6px;align-self:flex-start;margin-bottom:6px;flex-wrap:wrap}
     .qa-flower-prefix{font-family:system-ui,-apple-system,sans-serif;font-size:14px;font-weight:700;color:#16261c}
@@ -140,34 +140,34 @@
 </head>
 <body>
 <div class="wrap">
-  <div class="lang-wrap" id="loginLangWrap">
-    <div class="lang-bar">
-      <button class="lang-btn-only" data-lang-trig type="button" aria-expanded="false">
-        <span class="lang-trig-lbl">Тил</span>
-      </button>
-      <button class="burger-btn" data-lang-trig type="button" aria-expanded="false" aria-label="Menu">
-        <span class="burger-2" aria-hidden="true"><span></span><span></span></span>
-      </button>
-    </div>
-    <div class="lang-menu" id="loginLangMenu" role="group" aria-label="Language">
-      <button class="lang-btn on" data-lang="ky" type="button">KG</button>
-      <button class="lang-btn" data-lang="ru" type="button">RU</button>
-      <button class="lang-btn" data-lang="uz" type="button">UZ</button>
-    </div>
-  </div>
-
-  <header class="hdr" id="brandHdr">
-    <svg width="70" height="70" viewBox="0 0 100 100" fill="none">
-      <path d="M49 84C30 73 16 53 18 24C37 26 49 43 49 84Z" fill="#4A9663"/>
-      <path d="M48 82C38 64 29 46 21 29" stroke="#DCEADE" stroke-width="2.2" stroke-linecap="round"/>
-      <path d="M51 84C70 73 84 53 82 24C63 26 51 43 51 84Z" fill="#235838"/>
-      <path d="M52 82C62 64 71 46 79 29" stroke="#DCEADE" stroke-width="2.2" stroke-linecap="round"/>
-    </svg>
-    <h1 class="title">Verdant</h1>
-    <p class="sub" id="hdrSubTxt">Өсүмдүктөр жөнүндө баарлашуу</p>
-  </header>
-
   <section id="loginSec">
+    <div class="lang-wrap" id="loginLangWrap">
+      <div class="lang-bar">
+        <button class="lang-btn-only" data-lang-trig type="button" aria-expanded="false">
+          <span class="lang-trig-lbl">Тил</span>
+        </button>
+        <button class="burger-btn" data-lang-trig type="button" aria-expanded="false" aria-label="Menu">
+          <span class="burger-2" aria-hidden="true"><span></span><span></span></span>
+        </button>
+      </div>
+      <div class="lang-menu" id="loginLangMenu" role="group" aria-label="Language">
+        <button class="lang-btn on" data-lang="ky" type="button">KG</button>
+        <button class="lang-btn" data-lang="ru" type="button">RU</button>
+        <button class="lang-btn" data-lang="uz" type="button">UZ</button>
+      </div>
+    </div>
+
+    <header class="hdr" id="brandHdr">
+      <svg width="70" height="70" viewBox="0 0 100 100" fill="none">
+        <path d="M49 84C30 73 16 53 18 24C37 26 49 43 49 84Z" fill="#4A9663"/>
+        <path d="M48 82C38 64 29 46 21 29" stroke="#DCEADE" stroke-width="2.2" stroke-linecap="round"/>
+        <path d="M51 84C70 73 84 53 82 24C63 26 51 43 51 84Z" fill="#235838"/>
+        <path d="M52 82C62 64 71 46 79 29" stroke="#DCEADE" stroke-width="2.2" stroke-linecap="round"/>
+      </svg>
+      <h1 class="title">Verdant</h1>
+      <p class="sub" id="hdrSubTxt">Өсүмдүктөр жөнүндө баарлашуу</p>
+    </header>
+
     <div class="soc">
       <a class="fb" href="https://www.facebook.com/" target="_blank" rel="noopener">Facebook</a>
       <a class="ig" href="https://www.instagram.com/" target="_blank" rel="noopener">Instagram</a>
@@ -1631,4 +1631,4 @@ bindListCollapse("toggleQaListBtn", "qaList", "qa", renderQa);
 lockToLogin();
 </script>
 </body>
-  </html>
+</html>
