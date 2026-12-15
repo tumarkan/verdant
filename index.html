@@ -11,8 +11,12 @@
     *{box-sizing:border-box;margin:0;padding:0}
     html,body{min-height:100vh;background:var(--bg);color:var(--td);font-family:system-ui,-apple-system,sans-serif;overflow-wrap:break-word}
     .wrap{max-width:440px;margin:0 auto;padding:20px 16px 36px;overflow-wrap:break-word}
-    .lang-bar{display:flex;gap:5px;justify-content:center;margin-bottom:12px;flex-wrap:wrap}
-    .lang-btn{padding:6px 10px;border-radius:9px;border:1px solid var(--ln);background:var(--ib);color:var(--td);font-size:11.5px;font-weight:700;cursor:pointer;white-space:nowrap}
+    .lang-wrap{position:relative;display:flex;flex-direction:column;align-items:center;margin-bottom:12px}
+    .lang-trig{display:inline-flex;align-items:center;gap:6px;padding:7px 14px;border-radius:10px;border:1px solid var(--ln);background:var(--ib);color:var(--td);font-size:12.5px;font-weight:700;cursor:pointer}
+    .lang-trig:hover{border-color:var(--g)}
+    .lang-menu{display:none;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:8px;padding:8px;border-radius:12px;border:1px solid var(--ln);background:var(--ib);box-shadow:0 4px 14px rgba(22,38,28,.08)}
+    .lang-menu.open{display:flex}
+    .lang-btn{padding:6px 10px;border-radius:9px;border:1px solid var(--ln);background:#fff;color:var(--td);font-size:11.5px;font-weight:700;cursor:pointer;white-space:nowrap}
     .lang-btn.on{background:var(--g);color:#fff;border-color:var(--g)}
     .hdr{text-align:center;margin-bottom:16px}
     .title{font-family:'Alex Brush',cursive;font-size:48px;color:var(--g);line-height:1}
@@ -34,7 +38,7 @@
     .in{width:100%;padding:11px 12px;border-radius:11px;border:1px solid var(--ln);background:#fff;color:var(--td);font-size:13.5px;outline:none}
     .in:focus{border-color:var(--g)}
     .ta{width:100%;padding:10px 12px;border-radius:11px;border:1px solid var(--ln);background:var(--ib);color:var(--td);font-size:13px;outline:none;resize:vertical;min-height:66px;font-family:inherit;line-height:1.45}
-    .toggle{position:absolute;right:10px;top:50%;transform:translateY(-50%);background:none;border:none;color:var(--tm);font-size:12px;font-weight:600;cursor:pointer}
+    .toggle{position:absolute;right:10px;top:50%;transform:translateY(-50%);background:var(--ib);border:1px solid var(--ln);border-radius:7px;padding:4px 8px;color:var(--td);font-size:12px;font-weight:600;cursor:pointer}
     .btn{width:100%;padding:12px;border:none;border-radius:11px;background:var(--g);color:#fff;font-size:14px;font-weight:600;cursor:pointer}
     .btn:hover{background:var(--gh)}
     .btn-out{width:100%;padding:11px;border-radius:11px;border:1px solid var(--g);background:transparent;color:var(--g);font-size:13px;font-weight:600;cursor:pointer}
@@ -131,11 +135,16 @@
 </head>
 <body>
 <div class="wrap">
-  <div class="lang-bar" id="loginLangBar" role="group" aria-label="Language">
-    <button class="lang-btn on" data-lang="ky" type="button">Кыргызча</button>
-    <button class="lang-btn" data-lang="ru" type="button">Русский</button>
-    <button class="lang-btn" data-lang="uz" type="button">Oʻzbekcha</button>
-    <button class="lang-btn" data-lang="kk" type="button">Қазақша</button>
+  <div class="lang-wrap" id="loginLangWrap">
+    <button class="lang-trig" data-lang-trig type="button" aria-expanded="false">
+      <span class="lang-trig-lbl">Тил ...</span>
+    </button>
+    <div class="lang-menu" id="loginLangMenu" role="group" aria-label="Language">
+      <button class="lang-btn on" data-lang="ky" type="button">Кыргызча</button>
+      <button class="lang-btn" data-lang="ru" type="button">Русский</button>
+      <button class="lang-btn" data-lang="uz" type="button">Oʻzbekcha</button>
+      <button class="lang-btn" data-lang="kk" type="button">Қазақша</button>
+    </div>
   </div>
 
   <header class="hdr" id="brandHdr">
@@ -163,28 +172,39 @@
       <div class="form" id="loginForm">
         <div class="fld-grp">
           <label class="fld-lbl" for="fullNameIn"><span id="lblFullName">Аты жана фамилиясы</span> <span class="req-star">*</span></label>
-          <input class="in" id="fullNameIn" type="text" placeholder="Мисалы: Айгүл Токтосунова" autocomplete="name" required />
+          <input class="in" id="fullNameIn" type="text" placeholder="Мисалы: Айгүл Токтосунова" autocomplete="name" />
         </div>
 
         <div class="fld-grp">
           <label class="fld-lbl" for="phoneIn"><span id="lblPhone">Телефон номери</span> <span class="req-star">*</span></label>
-          <input class="in" id="phoneIn" type="tel" placeholder="Мисалы: +996 700 123 456" autocomplete="tel" required />
+          <input class="in" id="phoneIn" type="tel" placeholder="Мисалы: +996 700 123 456" autocomplete="tel" />
         </div>
 
         <div class="fld-grp">
           <label class="fld-lbl" for="emailIn"><span id="lblEmail">Электрондук почта</span> <span class="req-star">*</span></label>
-          <input class="in" id="emailIn" type="email" placeholder="Мисалы: name@example.com" autocomplete="email" required />
+          <input class="in" id="emailIn" type="email" placeholder="Мисалы: name@example.com" autocomplete="email" />
         </div>
 
         <div class="fld-grp">
           <label class="fld-lbl" for="regionIn"><span id="lblRegion">Жашаган область</span> <span class="req-star">*</span></label>
-          <select class="in" id="regionIn" required></select>
+          <select class="in" id="regionIn">
+            <option value="">-- Областты тандаңыз --</option>
+            <option value="Бишкек ш.">Бишкек ш.</option>
+            <option value="Чүй облусу">Чүй облусу</option>
+            <option value="Ош ш.">Ош ш.</option>
+            <option value="Ош облусу">Ош облусу</option>
+            <option value="Ысык-Көл облусу">Ысык-Көл облусу</option>
+            <option value="Жалал-Абад облусу">Жалал-Абад облусу</option>
+            <option value="Нарын облусу">Нарын облусу</option>
+            <option value="Талас облусу">Талас облусу</option>
+            <option value="Баткен облусу">Баткен облусу</option>
+          </select>
         </div>
 
         <div class="fld-grp">
           <label class="fld-lbl" for="passIn"><span id="lblPass">Сыр сөз</span> <span class="req-star">*</span></label>
           <div class="in-box">
-            <input class="in" id="passIn" type="password" placeholder="Кеминде 4 белги" autocomplete="new-password" style="padding-right:64px" required />
+            <input class="in" id="passIn" type="password" placeholder="Кеминде 4 белги" autocomplete="current-password" style="padding-right:74px" />
             <button class="toggle" id="togBtn" type="button">Көрүү</button>
           </div>
         </div>
@@ -213,11 +233,16 @@
       </div>
     </div>
 
-    <div class="lang-bar" id="appLangBar" role="group" aria-label="Language">
-      <button class="lang-btn on" data-lang="ky" type="button">Кыргызча</button>
-      <button class="lang-btn" data-lang="ru" type="button">Русский</button>
-      <button class="lang-btn" data-lang="uz" type="button">Oʻzbekcha</button>
-      <button class="lang-btn" data-lang="kk" type="button">Қазақша</button>
+    <div class="lang-wrap" id="appLangWrap">
+      <button class="lang-trig" data-lang-trig type="button" aria-expanded="false">
+        <span class="lang-trig-lbl">Тил ...</span>
+      </button>
+      <div class="lang-menu" id="appLangMenu" role="group" aria-label="Language">
+        <button class="lang-btn on" data-lang="ky" type="button">Кыргызча</button>
+        <button class="lang-btn" data-lang="ru" type="button">Русский</button>
+        <button class="lang-btn" data-lang="uz" type="button">Oʻzbekcha</button>
+        <button class="lang-btn" data-lang="kk" type="button">Қазақша</button>
+      </div>
     </div>
 
     <div class="tabs" id="mainTabs">
@@ -450,6 +475,7 @@ const POS_OPTIONS_BY_LANG = {
 
 const I18N = {
   ky: {
+    langTrig: "Тил ...",
     sub: "Өсүмдүктөр жөнүндө баарлашуу", orReg: "же толук катталуу", regTitle: "Милдеттүү катталуу аянты",
     regNote: "Кирүү үчүн төмөнкү бардык талааларды толук жазыңыз: аты-жөнү, телефон номери, электрондук почта жана жашаган область.",
     lblFullName: "Аты жана фамилиясы", phFullName: "Мисалы: Айгүл Токтосунова", lblPhone: "Телефон номери", phPhone: "Мисалы: +996 700 123 456",
@@ -461,4 +487,1203 @@ const I18N = {
     tagAdv: "Кеңеш керек", okHave: "Бар", phNewPlant: "Жаңы гүл...", addBtn: "+ Кошуу", advChk: "Кеңеш",
     editBtn: "Оңдоо", delChk: "Өчүрүү", saveBtn: "Белгиленгендерди сактоо", stepDelBtn: "Белгиленген гүлдү бирден өчүрүү",
     clearAllBtn: "Бар гүлдөрдү жок деп өчүрүү", chatBoxTitle: "Пост жүктөө (сүрөттүү же сүрөтсүз текст)",
-    phPostPlant: "Баш тема / Гүлдүн аты (мис: Хлорофитум)", phPostPara: "Абзац / Посттун тексти...",
+    phPostPlant: "Баш тема / Гүлдүн аты (мис: Хлорофитум)", phPostPara: "Абзац / Посттун тексти...", lblPostPos: "Тексттин тегиздөөсү:",
+    lblPostImg: "Сүрөт тандоо (милдеттүү эмес):", phPostImgUrl: "Же сүрөттүн шилтемеси (URL)...",
+    lblPostVid: "Видео шилтемеси жана темасы (шилтеме койгондо тема сөзсүз):", phPostVidUrl: "Видео шилтемеси (URL)...",
+    phPostVidTitle: "Темасы (мис: Хлорофитумду сугаруу)...", pubPostBtn: "Жүктөө", phChatSearch: "Тема, абзац же гүл боюнча издөө...",
+    resetBtn: "Тазалоо", fltAll: "Баары", fltVid: "▶ Видео барлар", chatListLbl: "Посттор тизмеси",
+    qaBoxTitle: "Жаңы суроо берүү", phQaPlant: "Кайсы гүл жөнүндө (мис: Алоказии Сабрина)...", phQaQuestion: "Сурооңузду / темаңызды жазыңыз...",
+    pubQaBtn: "Суроо жөнөтүү", phQaSearch: "Суроо, гүл же жооп боюнча издөө...", qaFltWait: "Жооп күтүүдө", qaListLbl: "Суроо-жооп тизмеси",
+    folMgrBtn: "Катталуучуларды башкаруу", folBoxTitle: "Катталуучулар жана катталгандар", phFollower: "Аты же аккаунту (мис: Айгүл)...",
+    lblProfName: "Аты жана фамилиясы *:", lblProfPhone: "Телефон номери *:", lblProfEmail: "Электрондук почта *:",
+    lblProfRegion: "Жашаган область *:", lblProfAv: "Аватар (телефондон сүрөт же шилтеме):", phProfAvUrl: "Же аватардын шилтемеси (URL)...",
+    saveProfBtn: "Профилди сактоо", clearAvBtn: "Аватарды өчүрүү", backBtn: "Артка кайтуу",
+    lblDetailPhoto: "Бул гүлдүн жеке сүрөтүн коюу / алмаштыруу:", phDetailPhotoUrl: "Же сүрөттүн шилтемесин (URL) чаптаңыз...",
+    savePhotoBtn: "Сүрөттү сактоо", resetPhotoBtn: "Баштапкыга кайтар",
+    errFullName: "Аты жана фамилияңызды толук жазыңыз (мисалы: Айгүл Токтосунова).",
+    errPhone: "Телефон номериңизди туура жана толук жазыңыз (кеминде 9 сан).",
+    errEmail: "Жарактуу электрондук почта дарегин жазыңыз (мисалы: name@example.com).",
+    errRegion: "Жашаган облусуңузду тандаңыз.", errPassLen: "Сыр сөздү кеминде 4 белгиден турган кылып жазыңыз.",
+    errWrongPass: "Бул электрондук почта мурда катталган, бирок сыр сөз туура эмес.",
+    errSave: "Маалыматты сактоодо ката кетти. Кайра аракет кылыңыз.",
+    followersSuffix: "катталуучу", followingSuffix: "катталган", loginsSuffix: "кирүү",
+    profSubFallback: "Профилди көрүү / өзгөртүү", profSaved: "Бардык каттоо маалыматтары сакталды.", avCleared: "Аватар өчүрүлдү.",
+    emptyPosts: "Азырынча жүктөлгөн гүлдөр жок.", noSearchPosts: "Изделген тема же видео табылган жок.",
+    emptyQa: "Азырынча суроолор жок. Биринчи суроону бериңиз!", noSearchQa: "Изделген суроо табылган жок.",
+    delPostBtn: "Постту өчүрүү", saveShort: "Сактоо", cancelShort: "Жокко чыгаруу", copyLinkBtn: "Шилтемени көчүрүү",
+    linkCopiedMsg: "Видео шилтемеси көчүрүлдү.", topicPrefix: "Тема: ", cmtPlaceholder: "Комментарий жазуу...", sendBtn: "Жөнөтүү",
+    flowerPrefix: "Гүл:", statusDone: "Жооп бар", statusWait: "Жооп күтүүдө", bestBadge: "✓ Мыкты жооп",
+    bestBtnTitle: "Мыкты жооп деп белгилөө", delItemBtn: "Өчүрүү", ansPlaceholder: "Жооп жазуу...", ansBtn: "Жооп берүү",
+    defaultPlantTitle: "Гүл", defaultQaPlant: "Жалпы гүл", defaultBioSuffix: " — үйдө өстүрүүгө ылайыктуу кооз өсүмдүк.",
+    defaultTrait1Suffix: " өзүнө мүнөздүү формада жана түстө өсөт", defaultTrait2: "Жарык жана сугаруу режими туура сакталса жакшы өнүгөт",
+    emptyFollowers: "Азырынча катталуучулар тизмеси бош.", followingBackBtn: "Катталганмын", followBtn: "Катталуу",
+    needFollowerName: "Катталуучунун атын жазыңыз.", followerExists: "Бул адам тизмеде бар.", followerAdded: " кошулду.", followerRemoved: " өчүрүлдү.",
+    needVidTopic: "Шилтеме койгондо сөзсүз тема жазыңыз (мис: Хлорофитумду сугаруу).",
+    needPostContent: "Тема же абзац жазыңыз, сүрөт же видео шилтеме кошуңуз.",
+    imgTooBig: "Сүрөт өтө чоң; кичирээк сүрөт же шилтеме колдонуңуз.", uploadedMsg: "Жүктөлдү.", postUpdatedMsg: "Пост жаңыланды.",
+    needQaText: "Сурооңузду / темаңызды жазыңыз.", qaSentMsg: "Суроо жөнөтүлдү.", photoFileSaved: "Телефондогу сүрөт сакталды.",
+    needPhotoUrl: "Сүрөттүн шилтемесин жазыңыз же файл тандаңыз.", photoUrlSaved: "Сүрөт шилтемеси сакталды.",
+    photoResetMsg: "Баштапкы көрүнүш кайтарылды.", addedSuffix: " кошулду.",
+    needMarkDel: "Адегенде өчүрө турган гүлдүн жанындагы «Өчүрүү» галочкасын белгилеңиз.",
+    markedDelPrefix: " өчүрүүгө белгиленди. Тастыктоо үчүн «Белгиленген гүлдү бирден өчүрүү» баскычын басыңыз.",
+    stepDeletedSuffix: " тастыкталып өчүрүлдү.", clearedAllMsg: "Бардык гүлдөр жок деп өчүрүлдү.",
+    emptyPlantNameErr: "Гүлдүн атын бош калтырбаңыз."
+  },
+  ru: {
+    langTrig: "Язык ...",
+    sub: "Общение о комнатных растениях", orReg: "или полная регистрация", regTitle: "Обязательная регистрация",
+    regNote: "Для входа заполните все обязательные поля: имя и фамилию, номер телефона, электронную почту и область проживания.",
+    lblFullName: "Имя и фамилия", phFullName: "Например: Айгуль Токтосунова", lblPhone: "Номер телефона", phPhone: "Например: +996 700 123 456",
+    lblEmail: "Электронная почта", phEmail: "Например: name@example.com", lblRegion: "Область проживания", lblPass: "Пароль", phPass: "Минимум 4 символа",
+    show: "Показать", hide: "Скрыть", openBtn: "Зарегистрироваться и войти", logoutBtn: "Выйти",
+    tSel: "Выбранные", tCat: "Каталог", tChat: "Общение", tQa: "Вопросы-ответы",
+    selBar: "Выбранные растения", catBar: "Список каталога", openList: "Открыть", closeList: "Скрыть",
+    listClosed: "Список скрыт. Нажмите «Открыть», чтобы показать.", emptySel: "Выбранных растений пока нет.",
+    tagAdv: "Нужен совет", okHave: "Есть", phNewPlant: "Новое растение...", addBtn: "+ Добавить", advChk: "Совет",
+    editBtn: "Изменить", delChk: "Удалить", saveBtn: "Сохранить выбранные", stepDelBtn: "Удалить отмеченное растение по одному",
+    clearAllBtn: "Очистить все отмеченные растения", chatBoxTitle: "Новый пост (текст с фото или без)",
+    phPostPlant: "Заголовок / Название растения (напр.: Хлорофитум)", phPostPara: "Абзац / Текст поста...", lblPostPos: "Выравнивание текста:",
+    lblPostImg: "Выбрать фото (необязательно):", phPostImgUrl: "Или ссылка на фото (URL)...",
+    lblPostVid: "Ссылка на видео и тема (при ссылке тема обязательна):", phPostVidUrl: "Ссылка на видео (URL)...",
+    phPostVidTitle: "Тема (напр.: Полив хлорофитума)...", pubPostBtn: "Опубликовать", phChatSearch: "Поиск по теме, тексту или растению...",
+    resetBtn: "Сброс", fltAll: "Все", fltVid: "▶ С видео", chatListLbl: "Список постов",
+    qaBoxTitle: "Задать новый вопрос", phQaPlant: "О каком растении (напр.: Алоказия Сабрина)...", phQaQuestion: "Напишите ваш вопрос или тему...",
+    pubQaBtn: "Отправить вопрос", phQaSearch: "Поиск по вопросу, растению или ответу...", qaFltWait: "Ждут ответа", qaListLbl: "Список вопросов и ответов",
+    folMgrBtn: "Управление подписчиками", folBoxTitle: "Подписчики и подписки", phFollower: "Имя или аккаунт (напр.: Айгуль)...",
+    lblProfName: "Имя и фамилия *:", lblProfPhone: "Номер телефона *:", lblProfEmail: "Электронная почта *:",
+    lblProfRegion: "Область проживания *:", lblProfAv: "Аватар (фото с телефона или ссылка):", phProfAvUrl: "Или ссылка на аватар (URL)...",
+    saveProfBtn: "Сохранить профиль", clearAvBtn: "Удалить аватар", backBtn: "Назад",
+    lblDetailPhoto: "Установить / заменить фото растения:", phDetailPhotoUrl: "Или вставьте ссылку на фото (URL)...",
+    savePhotoBtn: "Сохранить фото", resetPhotoBtn: "Вернуть исходное",
+    errFullName: "Укажите имя и фамилию полностью (например: Айгуль Токтосунова).",
+    errPhone: "Введите корректный номер телефона (минимум 9 цифр).",
+    errEmail: "Введите корректный адрес электронной почты (например: name@example.com).",
+    errRegion: "Выберите область проживания.", errPassLen: "Пароль должен содержать не менее 4 символов.",
+    errWrongPass: "Этот email уже зарегистрирован, но пароль неверный.",
+    errSave: "Ошибка сохранения данных. Попробуйте ещё раз.",
+    followersSuffix: "подписчиков", followingSuffix: "подписок", loginsSuffix: "входов",
+    profSubFallback: "Просмотр / изменение профиля", profSaved: "Все данные регистрации сохранены.", avCleared: "Аватар удалён.",
+    emptyPosts: "Опубликованных постов пока нет.", noSearchPosts: "По вашему запросу посты или видео не найдены.",
+    emptyQa: "Вопросов пока нет. Задайте первый вопрос!", noSearchQa: "Подходящих вопросов не найдено.",
+    delPostBtn: "Удалить пост", saveShort: "Сохранить", cancelShort: "Отмена", copyLinkBtn: "Копировать ссылку",
+    linkCopiedMsg: "Ссылка на видео скопирована.", topicPrefix: "Тема: ", cmtPlaceholder: "Написать комментарий...", sendBtn: "Отправить",
+    flowerPrefix: "Растение:", statusDone: "Есть ответ", statusWait: "Ждёт ответа", bestBadge: "✓ Лучший ответ",
+    bestBtnTitle: "Отметить как лучший ответ", delItemBtn: "Удалить", ansPlaceholder: "Написать ответ...", ansBtn: "Ответить",
+    defaultPlantTitle: "Растение", defaultQaPlant: "Общее", defaultBioSuffix: " — декоративное растение для домашнего выращивания.",
+    defaultTrait1Suffix: " отличается характерной формой и окраской", defaultTrait2: "Хорошо развивается при подходящем свете и поливе",
+    emptyFollowers: "Список подписчиков пока пуст.", followingBackBtn: "Подписан(а)", followBtn: "Подписаться",
+    needFollowerName: "Введите имя подписчика.", followerExists: "Этот человек уже есть в списке.", followerAdded: " добавлен(а).", followerRemoved: " удалён(а).",
+    needVidTopic: "При добавлении ссылки обязательно укажите тему (напр.: Полив хлорофитума).",
+    needPostContent: "Напишите тему или текст, добавьте фото или ссылку на видео.",
+    imgTooBig: "Фото слишком большое; выберите меньшее фото или укажите ссылку.", uploadedMsg: "Опубликовано.", postUpdatedMsg: "Пост обновлён.",
+    needQaText: "Введите вопрос или тему.", qaSentMsg: "Вопрос отправлен.", photoFileSaved: "Фото с устройства сохранено.",
+    needPhotoUrl: "Укажите ссылку на фото или выберите файл.", photoUrlSaved: "Ссылка на фото сохранена.",
+    photoResetMsg: "Исходное изображение восстановлено.", addedSuffix: " добавлено.",
+    needMarkDel: "Сначала отметьте галочку «Удалить» у нужного растения.",
+    markedDelPrefix: " отмечено для удаления. Для подтверждения нажмите «Удалить отмеченное растение по одному».",
+    stepDeletedSuffix: " удалено.", clearedAllMsg: "Все выбранные растения очищены.",
+    emptyPlantNameErr: "Название растения не может быть пустым."
+  },
+  uz: {
+    langTrig: "Til ...",
+    sub: "Oʻsimliklar haqida suhbat", orReg: "yoki toʻliq roʻyxatdan oʻtish", regTitle: "Majburiy roʻyxatdan oʻtish maydoni",
+    regNote: "Kirish uchun barcha majburiy maydonlarni toʻldiring: ism-familiya, telefon raqami, elektron pochta va yashash viloyati.",
+    lblFullName: "Ism va familiya", phFullName: "Masalan: Oygul Toʻxtasinova", lblPhone: "Telefon raqami", phPhone: "Masalan: +996 700 123 456",
+    lblEmail: "Elektron pochta", phEmail: "Masalan: name@example.com", lblRegion: "Yashash viloyati", lblPass: "Parol", phPass: "Kamida 4 belgi",
+    show: "Koʻrish", hide: "Yashirish", openBtn: "Roʻyxatdan oʻtish va kirish", logoutBtn: "Chiqish",
+    tSel: "Tanlanganlar", tCat: "Katalog", tChat: "Suhbat", tQa: "Savol-javob",
+    selBar: "Tanlangan gullar", catBar: "Katalog roʻyxati", openList: "Ochish", closeList: "Yopish",
+    listClosed: "Roʻyxat yopildi. Ochish uchun «Ochish» tugmasini bosing.", emptySel: "Tanlangan gullar yoʻq.",
+    tagAdv: "Maslahat kerak", okHave: "Bor", phNewPlant: "Yangi gul...", addBtn: "+ Qoʻshish", advChk: "Maslahat",
+    editBtn: "Tahrirlash", delChk: "Oʻchirish", saveBtn: "Tanlanganlarni saqlash", stepDelBtn: "Belgilangan gulni bittalab oʻchirish",
+    clearAllBtn: "Barcha gullarni yoʻq deb oʻchirish", chatBoxTitle: "Post joylash (rasmli yoki rasmsiz matn)",
+    phPostPlant: "Sarlavha / Gul nomi (mas: Xlorofitum)", phPostPara: "Abzas / Post matni...", lblPostPos: "Matnni tekislash:",
+    lblPostImg: "Rasm tanlash (ixtiyoriy):", phPostImgUrl: "Yoki rasm havolasi (URL)...",
+    lblPostVid: "Video havolasi va mavzusi (havola boʻlsa mavzu shart):", phPostVidUrl: "Video havolasi (URL)...",
+    phPostVidTitle: "Mavzusi (mas: Xlorofitumni sugʻorish)...", pubPostBtn: "Joylashtirish", phChatSearch: "Mavzu, matn yoki gul boʻyicha qidirish...",
+    resetBtn: "Tozalash", fltAll: "Barchasi", fltVid: "▶ Videoli", chatListLbl: "Postlar roʻyxati",
+    qaBoxTitle: "Yangi savol berish", phQaPlant: "Qaysi gul haqida (mas: Alokaziya Sabrina)...", phQaQuestion: "Savolingiz yoki mavzuingizni yozing...",
+    pubQaBtn: "Savol yuborish", phQaSearch: "Savol, gul yoki javob boʻyicha qidirish...", qaFltWait: "Javob kutilmoqda", qaListLbl: "Savol-javob roʻyxati",
+    folMgrBtn: "Obunachilarni boshqarish", folBoxTitle: "Obunachilar va obunalar", phFollower: "Ism yoki akkaunt (mas: Oygul)...",
+    lblProfName: "Ism va familiya *:", lblProfPhone: "Telefon raqami *:", lblProfEmail: "Elektron pochta *:",
+    lblProfRegion: "Yashash viloyati *:", lblProfAv: "Avatar (telefondan rasm yoki havola):", phProfAvUrl: "Yoki avatar havolasi (URL)...",
+    saveProfBtn: "Profilni saqlash", clearAvBtn: "Avatarni oʻchirish", backBtn: "Orqaga",
+    lblDetailPhoto: "Ushbu gulning rasmini qoʻyish / almashtirish:", phDetailPhotoUrl: "Yoki rasm havolasini (URL) kiriting...",
+    savePhotoBtn: "Rasmni saqlash", resetPhotoBtn: "Asliga qaytarish",
+    errFullName: "Ism va familiyangizni toʻliq yozing (masalan: Oygul Toʻxtasinova).",
+    errPhone: "Telefon raqamingizni toʻgʻri kiriting (kamida 9 raqam).",
+    errEmail: "Yaroqli elektron pochta manzilini kiriting (masalan: name@example.com).",
+    errRegion: "Yashash viloyatini tanlang.", errPassLen: "Parol kamida 4 belgidan iborat boʻlishi kerak.",
+    errWrongPass: "Bu elektron pochta oldin roʻyxatdan oʻtgan, ammo parol notoʻgʻri.",
+    errSave: "Maʼlumotni saqlashda xatolik. Qayta urinib koʻring.",
+    followersSuffix: "obunachi", followingSuffix: "obuna", loginsSuffix: "kirish",
+    profSubFallback: "Profilni koʻrish / oʻzgartirish", profSaved: "Barcha roʻyxat maʼlumotlari saqlandi.", avCleared: "Avatar oʻchirildi.",
+    emptyPosts: "Hozircha yuklangan postlar yoʻq.", noSearchPosts: "Qidiruv boʻyicha post yoki video topilmadi.",
+    emptyQa: "Hozircha savollar yoʻq. Birinchi savolni bering!", noSearchQa: "Mos savollar topilmadi.",
+    delPostBtn: "Postni oʻchirish", saveShort: "Saqlash", cancelShort: "Bekor qilish", copyLinkBtn: "Havolani nusxalash",
+    linkCopiedMsg: "Video havolasi nusxalandi.", topicPrefix: "Mavzu: ", cmtPlaceholder: "Izoh yozish...", sendBtn: "Yuborish",
+    flowerPrefix: "Gul:", statusDone: "Javob bor", statusWait: "Javob kutilmoqda", bestBadge: "✓ Eng yaxshi javob",
+    bestBtnTitle: "Eng yaxshi javob deb belgilash", delItemBtn: "Oʻchirish", ansPlaceholder: "Javob yozish...", ansBtn: "Javob berish",
+    defaultPlantTitle: "Gul", defaultQaPlant: "Umumiy", defaultBioSuffix: " — uyda parvarishlashga mos chiroyli oʻsimlik.",
+    defaultTrait1Suffix: " oʻziga xos shakl va rangga ega", defaultTrait2: "Toʻgʻri yorugʻlik va sugʻorishda yaxshi oʻsadi",
+    emptyFollowers: "Obunachilar roʻyxati hozircha boʻsh.", followingBackBtn: "Obuna boʻlingan", followBtn: "Obuna boʻlish",
+    needFollowerName: "Obunachi ismini kiriting.", followerExists: "Bu shaxs roʻyxatda bor.", followerAdded: " qoʻshildi.", followerRemoved: " oʻchirildi.",
+    needVidTopic: "Havola qoʻyganda albatta mavzu yozing (mas: Xlorofitumni sugʻorish).",
+    needPostContent: "Mavzu yoki matn yozing, rasm yoki video havola qoʻshing.",
+    imgTooBig: "Rasm juda katta; kichikroq rasm yoki havola ishlating.", uploadedMsg: "Joylandi.", postUpdatedMsg: "Post yangilandi.",
+    needQaText: "Savol yoki mavzuni yozing.", qaSentMsg: "Savol yuborildi.", photoFileSaved: "Telefondagi rasm saqlandi.",
+    needPhotoUrl: "Rasm havolasini kiriting yoki fayl tanlang.", photoUrlSaved: "Rasm havolasi saqlandi.",
+    photoResetMsg: "Dastlabki koʻrinish tiklandi.", addedSuffix: " qoʻshildi.",
+    needMarkDel: "Avval oʻchirmoqchi boʻlgan gul yonidagi «Oʻchirish» katagini belgilang.",
+    markedDelPrefix: " oʻchirish uchun belgilandi. Tasdiqlash uchun «Belgilangan gulni bittalab oʻchirish» tugmasini bosing.",
+    stepDeletedSuffix: " oʻchirildi.", clearedAllMsg: "Barcha gullar tozalandi.",
+    emptyPlantNameErr: "Gul nomini boʻsh qoldirmang."
+  },
+  kk: {
+    langTrig: "Тіл ...",
+    sub: "Өсімдіктер туралы әңгіме", orReg: "немесе толық тіркелу", regTitle: "Міндетті тіркелу өрісі",
+    regNote: "Кіру үшін төмендегі барлық өрісті толтырыңыз: аты-жөні, телефон нөмірі, электрондық пошта және тұратын облысы.",
+    lblFullName: "Аты және тегі", phFullName: "Мысалы: Айгүл Тоқтасынова", lblPhone: "Телефон нөмірі", phPhone: "Мысалы: +996 700 123 456",
+    lblEmail: "Электрондық пошта", phEmail: "Мысалы: name@example.com", lblRegion: "Тұратын облыс", lblPass: "Құпия сөз", phPass: "Кемінде 4 таңба",
+    show: "Көру", hide: "Жасыру", openBtn: "Тіркелу және ашу", logoutBtn: "Шығу",
+    tSel: "Белгіленгендер", tCat: "Каталог", tChat: "Әңгіме", tQa: "Сұрақ-жауап",
+    selBar: "Белгіленген гүлдер", catBar: "Каталог тізімі", openList: "Ашу", closeList: "Жабу",
+    listClosed: "Тізім жабылды. Ашу үшін «Ашу» батырмасын басыңыз.", emptySel: "Белгіленген гүлдер жоқ.",
+    tagAdv: "Кеңес керек", okHave: "Бар", phNewPlant: "Жаңа гүл...", addBtn: "+ Қосу", advChk: "Кеңес",
+    editBtn: "Өңдеу", delChk: "Өшіру", saveBtn: "Белгіленгендерді сақтау", stepDelBtn: "Белгіленген гүлді бір-бірден өшіру",
+    clearAllBtn: "Барлық гүлді жоқ деп өшіру", chatBoxTitle: "Пост жүктеу (суретті немесе суретсіз мәтін)",
+    phPostPlant: "Тақырып / Гүл атауы (мыс: Хлорофитум)", phPostPara: "Абзац / Пост мәтіні...", lblPostPos: "Мәтінді туралау:",
+    lblPostImg: "Сурет таңдау (міндетті емес):", phPostImgUrl: "Немесе сурет сілтемесі (URL)...",
+    lblPostVid: "Видео сілтемесі және тақырыбы (сілтеме қойғанда тақырып міндетті):", phPostVidUrl: "Видео сілтемесі (URL)...",
+    phPostVidTitle: "Тақырыбы (мыс: Хлорофитумды суару)...", pubPostBtn: "Жүктеу", phChatSearch: "Тақырып, мәтін немесе гүл бойынша іздеу...",
+    resetBtn: "Тазалау", fltAll: "Барлығы", fltVid: "▶ Видео барлар", chatListLbl: "Посттар тізімі",
+    qaBoxTitle: "Жаңа сұрақ қою", phQaPlant: "Қай гүл туралы (мыс: Алоказия Сабрина)...", phQaQuestion: "Сұрағыңызды немесе тақырыбыңызды жазыңыз...",
+    pubQaBtn: "Сұрақ жіберу", phQaSearch: "Сұрақ, гүл немесе жауап бойынша іздеу...", qaFltWait: "Жауап күтуде", qaListLbl: "Сұрақ-жауап тізімі",
+    folMgrBtn: "Жазылушыларды басқару", folBoxTitle: "Жазылушылар және жазылымдар", phFollower: "Аты немесе аккаунты (мыс: Айгүл)...",
+    lblProfName: "Аты және тегі *:", lblProfPhone: "Телефон нөмірі *:", lblProfEmail: "Электрондық пошта *:",
+    lblProfRegion: "Тұратын облыс *:", lblProfAv: "Аватар (телефоннан сурет немесе сілтеме):", phProfAvUrl: "Немесе аватар сілтемесі (URL)...",
+    saveProfBtn: "Профильді сақтау", clearAvBtn: "Аватарды өшіру", backBtn: "Артқа қайту",
+    lblDetailPhoto: "Бұл гүлдің жеке суретін қою / ауыстыру:", phDetailPhotoUrl: "Немесе сурет сілтемесін (URL) қойыңыз...",
+    savePhotoBtn: "Суретті сақтау", resetPhotoBtn: "Бастапқыға қайтару",
+    errFullName: "Аты мен тегіңізді толық жазыңыз (мысалы: Айгүл Тоқтасынова).",
+    errPhone: "Телефон нөмірін дұрыс енгізіңіз (кемінде 9 сан).",
+    errEmail: "Жарамды электрондық пошта енгізіңіз (мысалы: name@example.com).",
+    errRegion: "Тұратын облысыңызды таңдаңыз.", errPassLen: "Құпия сөз кемінде 4 таңбадан тұруы керек.",
+    errWrongPass: "Бұл электрондық пошта бұрын тіркелген, бірақ құпия сөз қате.",
+    errSave: "Деректерді сақтау кезінде қате шықты. Қайта көріңіз.",
+    followersSuffix: "жазылушы", followingSuffix: "жазылым", loginsSuffix: "кіру",
+    profSubFallback: "Профильді көру / өзгерту", profSaved: "Барлық тіркеу деректері сақталды.", avCleared: "Аватар өшірілді.",
+    emptyPosts: "Әзірге жүктелген посттар жоқ.", noSearchPosts: "Іздеу бойынша пост немесе видео табылмады.",
+    emptyQa: "Әзірге сұрақтар жоқ. Алғашқы сұрақты қойыңыз!", noSearchQa: "Сәйкес сұрақтар табылмады.",
+    delPostBtn: "Постты өшіру", saveShort: "Сақтау", cancelShort: "Бас тарту", copyLinkBtn: "Сілтемені көшіру",
+    linkCopiedMsg: "Видео сілтемесі көшірілді.", topicPrefix: "Тақырып: ", cmtPlaceholder: "Пікір жазу...", sendBtn: "Жіберу",
+    flowerPrefix: "Гүл:", statusDone: "Жауап бар", statusWait: "Жауап күтуде", bestBadge: "✓ Үздік жауап",
+    bestBtnTitle: "Үздік жауап деп белгілеу", delItemBtn: "Өшіру", ansPlaceholder: "Жауап жазу...", ansBtn: "Жауап беру",
+    defaultPlantTitle: "Гүл", defaultQaPlant: "Жалпы", defaultBioSuffix: " — үйде өсіруге ыңғайлы әдемі өсімдік.",
+    defaultTrait1Suffix: " өзіне тән пішінімен және түсімен ерекшеленеді", defaultTrait2: "Жарық пен суару режимі сақталса жақсы өседі",
+    emptyFollowers: "Жазылушылар тізімі әзірге бос.", followingBackBtn: "Жазылғанмын", followBtn: "Жазылу",
+    needFollowerName: "Жазылушының атын жазыңыз.", followerExists: "Бұл адам тізімде бар.", followerAdded: " қосылды.", followerRemoved: " өшірілді.",
+    needVidTopic: "Сілтеме қойғанда міндетті түрде тақырып жазыңыз (мыс: Хлорофитумды суару).",
+    needPostContent: "Тақырып немесе мәтін жазыңыз, сурет немесе видео сілтеме қосыңыз.",
+    imgTooBig: "Сурет тым үлкен; кішірек сурет немесе сілтеме қолданыңыз.", uploadedMsg: "Жүктелді.", postUpdatedMsg: "Пост жаңартылды.",
+    needQaText: "Сұрақ немесе тақырып жазыңыз.", qaSentMsg: "Сұрақ жіберілді.", photoFileSaved: "Телефондағы сурет сақталды.",
+    needPhotoUrl: "Сурет сілтемесін жазыңыз немесе файл тандаңыз.", photoUrlSaved: "Сурет сілтемесі сақталды.",
+    photoResetMsg: "Бастапқы көрініс қайтарылды.", addedSuffix: " қосылды.",
+    needMarkDel: "Алдымен өшіретін гүлдің жанындағы «Өшіру» құсбелгісін белгілеңіз.",
+    markedDelPrefix: " өшіруге белгіленді. Растау үшін «Белгіленген гүлді бір-бірден өшіру» батырмасын басыңыз.",
+    stepDeletedSuffix: " өшірілді.", clearedAllMsg: "Барлық гүл тазартылды.",
+    emptyPlantNameErr: "Гүл атауын бос қалдырмаңыз."
+  }
+};
+
+const PLANT_PROFILES = {
+  "Хлорофитум": { bio: "Хлорофитум (анын ичинде хлорофитум вариегатный да популярдуу) — жашыл жана ак-сары тилкелүү жалбырактуу, үйдөгү эң жандуу өсүмдүктөрдүн бири. «Усики» бутактарында бат эле жаңы көчөттөрдү байлайт.", traits: ["Вариегаттык тилкелүү жалбырактуу түрлөрү бар","Тез көбөйөт жана жаңы көчөттөрдү берет","Абаны жакшы тазалайт","Кургакчылыкка да, ысыкка да чыдамдуу"] },
+  "Эпипремнум золотистый": { bio: "Эпипремнум золотистый — жүрөк формасындагы алтын-жашыл жалбырактары бар ийкемдүү лиана. Терезенин жанында салаңдап же тирөөч менен өйдө чырмалып өсөт.", traits: ["Алтын-жашыл өңдөгү кооз жалбырактары бар","Тез өсөт жана калемчеден оңой көбөйөт","Жарык аз жерлерге да көнөт","Сууну ашыкча бербесеңиз, ыңгайлуу өсөт"] },
+  "Alocasia Jacklyn": { bio: "Alocasia Jacklyn — терең оймолуу, кесилген өзгөчө жалбырактары жана кара-жашыл тамырчалары менен айырмаланган кооз алоказия.", traits: ["Өзгөчө оймолуу жалбырак формасы бар","Түйүнүнөн (клубень) көбөйтүлөт","Жарык, бирок түз тийген күндөн корголгон жерди сүйөт","Топурагы аба өткөргүч жана жеңил болушу керек"] },
+  "Alocasia Venom": { bio: "Alocasia Venom — кочкул, өзгөчө рельефтүү жалбырактары менен коллекциялык өсүмдүктөрдүн катарына кирген көрктүү гүл.", traits: ["Кочкул жана өзгөчө текстуралуу жалбырактар","Интерьерде өзгөчө акцент болуп турат","Абанын нымдуулугуна жана жылуулукка сезимтал","Сууну токтотуп койбой, туура режимде сугаруу маанилүү"] },
+  "Alocasia Regal Shields": { bio: "Alocasia Regal Shields — чоң, калың жалбырактарынын үстү кочкул жашыл, асты кызгылт-күрөң реңкте болуп көрк берип турган алоказия.", traits: ["Чоң жана калың жалбырактары бар","Жалбырагынын арты кочкул кызгылт-күрөң түстө","Түйүн аркылуу көбөйтүлөт","Сууну токтотуп албай, жумшак сугаруу талап кылынат"] },
+  "Камелия": { bio: "Камелия — жалтырак, кочкул жашыл жалбырактары жана розага окшош назик гүлдөрү менен өзгөчөлөнгөн кооз өсүмдүк.", traits: ["Жалтырак жашыл жалбырактары жана кооз гүлдөрү бар","Салкыныраак жана жарык жерди жакшы көрөт","Кычкылдатылган, жеңил топуракты сүйөт","Гүл бүчүрлөрү байлаганда кескин орун алмаштырбаган оң"] },
+  "Азалия": { bio: "Азалия — гүлдөгөн маалда бүткүл бадалы назик гүлдөргө толуп, бөлмөгө өзгөчө көрк берген кооз гүлдүү өсүмдүк.", traits: ["Көп жана кооз гүлдөйт","Салкыныраак, жарык жерди жактырат","Топурагын өтө кургатып жибербөө керек","Гүлдөп бүткөндөн кийин формасын келтирип кыркса болот"] },
+  "Монстера": { bio: "Монстера — чоң, тешиктүү жана оймолуу жалбырактары бар, аба тамырлары (воздушные корни) өсүп чыгуучу белгилүү интерьер гүлү.", traits: ["Чоң оймолуу жалбырактары жана аба тамырлары бар","Интерьерге абдан кооз көрк берет","Убакыттын өтүшү менен бийик жана кенен өсөт","Жарык, бирок түз күндөн корголгон жерде жакшы өсөт"] },
+  "Спатифиллум": { bio: "Спатифиллум — жарашыктуу жашыл жалбырактары жана ак «желкен» гүлдөрү менен үйдө тынч, жагымдуу көрүнүш жараткан гүл.", traits: ["Кооз жашыл жалбырактары жана ак гүлдөрү бар","Абаны жакшы тазалайт","Суу сураганда жалбырактары бир аз ылдыйлайт","Жарыктан бир аз көлөкөгө чейинки жерлерде өсөт"] },
+  "Замиокулькас": { bio: "Замиокулькас — жылтырак, калың жалбырактары жана жер астындагы түйүндөрү бар, үйдө ишенимдүү өскөн өсүмдүк.", traits: ["Жылтырак жана тыгыз жалбырактары бар","Жер астындагы түйүндөрүндө ным сактайт","Сууну аз талап кылат, ашыкча суудан сактоо керек","Интерьерде узак убакыт кооз сакталат"] }
+};
+const PALETTES = [["#235838","#4a9663","#a8d5ba"],["#1f4e5f","#3b8ea5","#ace0ec"],["#3b5249","#6b8f71","#c4d7c7"],["#4a3f35","#8c7a6b","#dfd6cd"],["#2c5e4f","#52a68a","#b5e5d4"],["#3d4f2f","#739652","#cfe3b8"]];
+
+function makeUniqueSvg(name) {
+  let hash = 0;
+  for (let i = 0; i < name.length; i++) hash = name.charCodeAt(i) + ((hash << 5) - hash);
+  const pal = PALETTES[Math.abs(hash) % PALETTES.length];
+  const safe = name.replace(/[<>&"]/g, "");
+  const angle = (Math.abs(hash) % 24) - 12;
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="420" height="220" viewBox="0 0 420 220"><rect width="420" height="220" rx="12" fill="${pal[2]}"/><circle cx="210" cy="102" r="66" fill="#ffffff" opacity="0.45"/><g transform="translate(210,162) rotate(${angle})"><path d="M0 0 C-38 -25 -56 -68 -42 -118 C-12 -110 4 -68 0 0Z" fill="${pal[1]}"/><path d="M0 0 C38 -25 56 -68 42 -118 C12 -110 -4 -68 0 0Z" fill="${pal[0]}"/><path d="M0 0 C-18 -42 -14 -92 0 -132 C14 -92 18 -42 0 0Z" fill="${pal[0]}" opacity="0.82"/></g><rect x="18" y="182" width="384" height="26" rx="8" fill="#ffffff" opacity="0.72"/><text x="210" y="200" text-anchor="middle" font-family="system-ui,Arial,sans-serif" font-size="13" font-weight="bold" fill="#16261c">${safe}</text></svg>`;
+  return "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(svg);
+}
+
+const K_P = "vd_plants_v3", K_U = "vd_users_v3", K_PH = "vd_photos_v3", K_C = "vd_chat_v1", K_A = "vd_auth_v1", K_PR = "vd_profiles_v1", K_L = "vd_login_views_v1", K_Q = "vd_qa_v1", K_F = "vd_follows_v1", K_LNG = "vd_lang_v1";
+let curLang = "ky";
+let langMenuOpen = false;
+let cur = "", prevTab = "sel", curDetailPlant = "", draftImg = "", draftAv = "", editingPostId = null, editingQaId = null, editingCatPlant = "", chatFilterMode = "all", chatSearchQuery = "", qaFilterMode = "all", qaSearchQuery = "";
+let delMarkedSet = new Set();
+let listCollapsed = { sel: false, cat: false, chat: false, qa: false };
+
+function readStore(key, fallback) {
+  try { const v = localStorage.getItem(key); return v ? JSON.parse(v) : fallback; } catch (e) { return fallback; }
+}
+function writeStore(key, val) {
+  try { localStorage.setItem(key, JSON.stringify(val)); return true; } catch (e) { return false; }
+}
+
+function getSavedLang() {
+  try {
+    const raw = localStorage.getItem(K_LNG);
+    if (raw && I18N[raw]) return raw;
+  } catch (e) {}
+  return "ky";
+}
+
+function setSavedLang(lng) {
+  try { localStorage.setItem(K_LNG, lng); } catch (e) {}
+}
+
+function tr(key) {
+  const dict = I18N[curLang] || I18N.ky;
+  return dict[key] !== undefined ? dict[key] : I18N.ky[key];
+}
+
+function populateSelectOptions(selectEl, pairs, selectedVal) {
+  if (!selectEl) return;
+  const prev = selectedVal !== undefined ? selectedVal : selectEl.value;
+  selectEl.innerHTML = "";
+  pairs.forEach(([val, lbl]) => {
+    const opt = document.createElement("option");
+    opt.value = val;
+    opt.textContent = lbl;
+    selectEl.appendChild(opt);
+  });
+  if (prev !== undefined) selectEl.value = prev;
+}
+
+const getP = () => { const p = readStore(K_P, null); return Array.isArray(p) && p.length ? p : [...DEF]; };
+const setP = v => writeStore(K_P, v);
+const getAllU = () => readStore(K_U, {});
+const getU = k => getAllU()[k] || {owned:[],adv:[]};
+const setU = (k,d) => { const a = getAllU(); a[k] = d; writeStore(K_U, a); };
+const getPhotos = () => readStore(K_PH, {});
+const setPhoto = (name, src) => { const p = getPhotos(); p[name] = src; writeStore(K_PH, p); };
+const removePhoto = name => { const p = getPhotos(); delete p[name]; writeStore(K_PH, p); };
+const getPosts = () => readStore(K_C, []);
+const setPosts = v => writeStore(K_C, v);
+const getQa = () => readStore(K_Q, []);
+const setQa = v => writeStore(K_Q, v);
+const getAuthMap = () => readStore(K_A, {});
+const setAuthMap = v => writeStore(K_A, v);
+const getAllProfiles = () => readStore(K_PR, {});
+const setAllProfiles = v => writeStore(K_PR, v);
+const getLoginViews = () => readStore(K_L, {});
+const setLoginViews = v => writeStore(K_L, v);
+const getAllFollows = () => readStore(K_F, {});
+const setAllFollows = v => writeStore(K_F, v);
+
+function getUserFollows(accKey) {
+  if (!accKey) return { followers: [], following: [] };
+  const map = getAllFollows();
+  const data = map[accKey.toLowerCase()];
+  if (!data) return { followers: [], following: [] };
+  return {
+    followers: Array.isArray(data.followers) ? data.followers : [],
+    following: Array.isArray(data.following) ? data.following : []
+  };
+}
+
+function setUserFollows(accKey, data) {
+  if (!accKey) return;
+  const map = getAllFollows();
+  map[accKey.toLowerCase()] = {
+    followers: Array.isArray(data.followers) ? data.followers : [],
+    following: Array.isArray(data.following) ? data.following : []
+  };
+  setAllFollows(map);
+}
+
+function getUserLoginCount(accKey) {
+  if (!accKey) return 0;
+  const map = getLoginViews();
+  const c = map[accKey.toLowerCase()];
+  return typeof c === "number" && c > 0 ? c : 1;
+}
+
+function incrementUserLoginCount(accKey) {
+  if (!accKey) return 1;
+  const map = getLoginViews();
+  const k = accKey.toLowerCase();
+  const next = (typeof map[k] === "number" && map[k] > 0 ? map[k] : 0) + 1;
+  map[k] = next;
+  setLoginViews(map);
+  return next;
+}
+
+function makeEyeBadge(count, suffix) {
+  const span = document.createElement("span");
+  span.className = "eye-cnt";
+  const num = Number.isFinite(count) && count >= 0 ? count : 1;
+  span.textContent = "👁 " + num + (suffix ? " " + suffix : "");
+  return span;
+}
+
+function bumpPostViews(postId) {
+  const all = getPosts();
+  const target = all.find(x => x.id === postId);
+  if (target) {
+    target.views = (typeof target.views === "number" && target.views >= 0 ? target.views : 1) + 1;
+    setPosts(all);
+    renderChat();
+  }
+}
+
+function bumpQaViews(qaId) {
+  const all = getQa();
+  const target = all.find(x => x.id === qaId);
+  if (target) {
+    target.views = (typeof target.views === "number" && target.views >= 0 ? target.views : 1) + 1;
+    setQa(all);
+    renderQa();
+  }
+}
+
+function copyTextFallback(text) {
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text).catch(() => {});
+  }
+  const ta = document.createElement("textarea");
+  ta.value = text;
+  ta.style.position = "fixed";
+  ta.style.opacity = "0";
+  document.body.appendChild(ta);
+  ta.select();
+  try { document.execCommand("copy"); } catch (e) {}
+  ta.remove();
+}
+
+function getProfile(accKey) {
+  const k = (accKey || "").toLowerCase();
+  const map = getAllProfiles();
+  return map[k] || { name: "", phone: "", email: "", region: "", avatar: "" };
+}
+
+function getDisplayName(accKey) {
+  const pr = getProfile(accKey);
+  return (pr.name && pr.name.trim()) ? pr.name.trim() : accKey;
+}
+
+function fillAvatarEl(el, accKey, fallbackName) {
+  el.innerHTML = "";
+  const pr = getProfile(accKey);
+  const labelText = (fallbackName || getDisplayName(accKey) || "?").trim();
+  const initial = labelText ? labelText.charAt(0).toUpperCase() : "?";
+  if (pr.avatar) {
+    const im = document.createElement("img");
+    im.src = pr.avatar;
+    im.alt = labelText;
+    im.onerror = () => {
+      el.innerHTML = "";
+      el.textContent = initial;
+    };
+    el.appendChild(im);
+  } else {
+    el.textContent = initial;
+  }
+}
+
+const brandHdr = document.getElementById("brandHdr");
+const togBtn = document.getElementById("togBtn");
+const fullNameIn = document.getElementById("fullNameIn");
+const phoneIn = document.getElementById("phoneIn");
+const emailIn = document.getElementById("emailIn");
+const regionIn = document.getElementById("regionIn");
+const passIn = document.getElementById("passIn");
+const errTxt = document.getElementById("errTxt");
+const loginSec = document.getElementById("loginSec");
+const appSec = document.getElementById("appSec");
+const accLbl = document.getElementById("accLbl");
+const accSubLbl = document.getElementById("accSubLbl");
+const topAvBox = document.getElementById("topAvBox");
+const topLoginEye = document.getElementById("topLoginEye");
+const profLoginEye = document.getElementById("profLoginEye");
+const profFollowersBadge = document.getElementById("profFollowersBadge");
+const profFollowingBadge = document.getElementById("profFollowingBadge");
+const swBtn = document.getElementById("swBtn");
+const ownerHeaderBtn = document.getElementById("ownerHeaderBtn");
+const openBtn = document.getElementById("openBtn");
+const postPosIn = document.getElementById("postPosIn");
+const profRegionIn = document.getElementById("profRegionIn");
+
+function syncLangMenuUI() {
+  document.querySelectorAll(".lang-menu").forEach(menu => {
+    menu.classList.toggle("open", langMenuOpen);
+  });
+  document.querySelectorAll("[data-lang-trig]").forEach(btn => {
+    btn.setAttribute("aria-expanded", langMenuOpen ? "true" : "false");
+    const lbl = btn.querySelector(".lang-trig-lbl");
+    if (lbl) lbl.textContent = tr("langTrig");
+  });
+  document.querySelectorAll(".lang-btn").forEach(btn => {
+    btn.classList.toggle("on", btn.dataset.lang === curLang);
+  });
+}
+
+document.querySelectorAll("[data-lang-trig]").forEach(btn => {
+  btn.addEventListener("click", e => {
+    e.stopPropagation();
+    langMenuOpen = !langMenuOpen;
+    syncLangMenuUI();
+  });
+});
+
+document.addEventListener("click", e => {
+  if (!langMenuOpen) return;
+  if (!e.target.closest(".lang-wrap")) {
+    langMenuOpen = false;
+    syncLangMenuUI();
+  }
+});
+
+function applyLanguage(lng) {
+  if (!I18N[lng]) lng = "ky";
+  curLang = lng;
+  setSavedLang(lng);
+  document.documentElement.lang = lng;
+  syncLangMenuUI();
+
+  populateSelectOptions(regionIn, REGIONS_BY_LANG[lng] || REGIONS_BY_LANG.ky, regionIn.value);
+  populateSelectOptions(profRegionIn, REGIONS_BY_LANG[lng] || REGIONS_BY_LANG.ky, profRegionIn.value);
+  populateSelectOptions(postPosIn, POS_OPTIONS_BY_LANG[lng] || POS_OPTIONS_BY_LANG.ky, postPosIn.value || "center");
+
+  document.getElementById("hdrSubTxt").textContent = tr("sub");
+  document.getElementById("orRegTxt").textContent = tr("orReg");
+  document.getElementById("regTitleTxt").textContent = tr("regTitle");
+  document.getElementById("regNoteTxt").textContent = tr("regNote");
+  document.getElementById("lblFullName").textContent = tr("lblFullName");
+  fullNameIn.placeholder = tr("phFullName");
+  document.getElementById("lblPhone").textContent = tr("lblPhone");
+  phoneIn.placeholder = tr("phPhone");
+  document.getElementById("lblEmail").textContent = tr("lblEmail");
+  emailIn.placeholder = tr("phEmail");
+  document.getElementById("lblRegion").textContent = tr("lblRegion");
+  document.getElementById("lblPass").textContent = tr("lblPass");
+  passIn.placeholder = tr("phPass");
+  togBtn.textContent = passIn.type === "password" ? tr("show") : tr("hide");
+  openBtn.textContent = tr("openBtn");
+  swBtn.textContent = tr("logoutBtn");
+
+  document.getElementById("tSel").textContent = tr("tSel");
+  document.getElementById("tCat").textContent = tr("tCat");
+  document.getElementById("tChat").textContent = tr("tChat");
+  document.getElementById("tQa").textContent = tr("tQa");
+
+  document.getElementById("selBarLbl").textContent = tr("selBar");
+  document.getElementById("catBarLbl").textContent = tr("catBar");
+  document.getElementById("toggleSelListBtn").textContent = listCollapsed.sel ? tr("openList") : tr("closeList");
+  document.getElementById("toggleCatListBtn").textContent = listCollapsed.cat ? tr("openList") : tr("closeList");
+  document.getElementById("toggleChatListBtn").textContent = listCollapsed.chat ? tr("openList") : tr("closeList");
+  document.getElementById("toggleQaListBtn").textContent = listCollapsed.qa ? tr("openList") : tr("closeList");
+
+  document.getElementById("newIn").placeholder = tr("phNewPlant");
+  document.getElementById("addBtn").textContent = tr("addBtn");
+  document.getElementById("saveBtn").textContent = tr("saveBtn");
+  document.getElementById("stepDelBtn").textContent = tr("stepDelBtn");
+  document.getElementById("clearAllBtn").textContent = tr("clearAllBtn");
+
+  document.getElementById("chatBoxTitle").textContent = tr("chatBoxTitle");
+  document.getElementById("postPlantIn").placeholder = tr("phPostPlant");
+  document.getElementById("postParaIn").placeholder = tr("phPostPara");
+  document.getElementById("lblPostPos").textContent = tr("lblPostPos");
+  document.getElementById("lblPostImg").textContent = tr("lblPostImg");
+  document.getElementById("postImgUrl").placeholder = tr("phPostImgUrl");
+  document.getElementById("lblPostVid").textContent = tr("lblPostVid");
+  document.getElementById("postVidUrl").placeholder = tr("phPostVidUrl");
+  document.getElementById("postVidTitle").placeholder = tr("phPostVidTitle");
+  document.getElementById("pubPostBtn").textContent = tr("pubPostBtn");
+  document.getElementById("chatSearchIn").placeholder = tr("phChatSearch");
+  document.getElementById("resetChatFltBtn").textContent = tr("resetBtn");
+  document.getElementById("fltAllBtn").textContent = tr("fltAll");
+  document.getElementById("fltVidBtn").textContent = tr("fltVid");
+  document.getElementById("chatListLbl").textContent = tr("chatListLbl");
+
+  document.getElementById("qaBoxTitle").textContent = tr("qaBoxTitle");
+  document.getElementById("qaPlantIn").placeholder = tr("phQaPlant");
+  document.getElementById("qaQuestionIn").placeholder = tr("phQaQuestion");
+  document.getElementById("pubQaBtn").textContent = tr("pubQaBtn");
+  document.getElementById("qaSearchIn").placeholder = tr("phQaSearch");
+  document.getElementById("resetQaFltBtn").textContent = tr("resetBtn");
+  document.getElementById("qaFltAllBtn").textContent = tr("fltAll");
+  document.getElementById("qaFltWaitBtn").textContent = tr("qaFltWait");
+  document.getElementById("qaListLbl").textContent = tr("qaListLbl");
+
+  document.getElementById("toggleFollowMgrBtn").textContent = tr("folMgrBtn");
+  document.getElementById("folBoxTitle").textContent = tr("folBoxTitle");
+  document.getElementById("followerNameIn").placeholder = tr("phFollower");
+  document.getElementById("addFollowerBtn").textContent = tr("addBtn");
+  document.getElementById("lblProfName").textContent = tr("lblProfName");
+  document.getElementById("lblProfPhone").textContent = tr("lblProfPhone");
+  document.getElementById("lblProfEmail").textContent = tr("lblProfEmail");
+  document.getElementById("lblProfRegion").textContent = tr("lblProfRegion");
+  document.getElementById("lblProfAv").textContent = tr("lblProfAv");
+  document.getElementById("profAvUrl").placeholder = tr("phProfAvUrl");
+  document.getElementById("saveProfBtn").textContent = tr("saveProfBtn");
+  document.getElementById("clearAvBtn").textContent = tr("clearAvBtn");
+  document.getElementById("backFromProfBtn").textContent = tr("backBtn");
+
+  document.getElementById("lblDetailPhoto").textContent = tr("lblDetailPhoto");
+  document.getElementById("photoUrlIn").placeholder = tr("phDetailPhotoUrl");
+  document.getElementById("savePhotoUrlBtn").textContent = tr("savePhotoBtn");
+  document.getElementById("resetPhotoBtn").textContent = tr("resetPhotoBtn");
+  document.getElementById("backFromDetailBtn").textContent = tr("backBtn");
+
+  if (cur) {
+    refreshTopUser();
+    if (document.getElementById("selView").style.display !== "none") renderSel();
+    if (document.getElementById("catView").style.display !== "none") renderCat();
+    if (document.getElementById("chatView").style.display !== "none") renderChat();
+    if (document.getElementById("qaView").style.display !== "none") renderQa();
+    if (document.getElementById("profileView").style.display !== "none") renderProfileEditor();
+    if (document.getElementById("detailView").style.display !== "none" && curDetailPlant) openPlantDetail(curDetailPlant);
+  }
+}
+
+document.querySelectorAll(".lang-btn").forEach(btn => {
+  btn.addEventListener("click", () => {
+    langMenuOpen = false;
+    applyLanguage(btn.dataset.lang);
+  });
+});
+
+function refreshFollowStats() {
+  if (!cur) return;
+  const fol = getUserFollows(cur);
+  if (profFollowersBadge) profFollowersBadge.textContent = "👁 " + fol.followers.length + " " + tr("followersSuffix");
+  if (profFollowingBadge) profFollowingBadge.textContent = fol.following.length + " " + tr("followingSuffix");
+}
+
+function refreshTopUser() {
+  if (!cur) return;
+  const dName = getDisplayName(cur);
+  const lCnt = getUserLoginCount(cur);
+  accLbl.textContent = dName;
+  accSubLbl.textContent = "";
+  accSubLbl.style.display = "none";
+  fillAvatarEl(topAvBox, cur, dName);
+  topLoginEye.textContent = "👁 " + lCnt;
+  if (profLoginEye) profLoginEye.textContent = "👁 " + lCnt + " " + tr("loginsSuffix");
+  refreshFollowStats();
+}
+
+function lockToLogin() {
+  cur = "";
+  draftAv = "";
+  langMenuOpen = false;
+  fullNameIn.value = "";
+  phoneIn.value = "";
+  emailIn.value = "";
+  regionIn.value = "";
+  passIn.value = "";
+  passIn.type = "password";
+  errTxt.style.display = "none";
+  errTxt.textContent = "";
+  editingPostId = null;
+  editingQaId = null;
+  editingCatPlant = "";
+  delMarkedSet.clear();
+  appSec.style.display = "none";
+  brandHdr.style.display = "block";
+  loginSec.style.display = "block";
+  applyLanguage(getSavedLang());
+}
+
+window.addEventListener("DOMContentLoaded", lockToLogin);
+window.addEventListener("pageshow", lockToLogin);
+
+togBtn.addEventListener("click", () => {
+  const toText = passIn.type === "password";
+  passIn.type = toText ? "text" : "password";
+  togBtn.textContent = toText ? tr("hide") : tr("show");
+});
+
+function isValidEmail(val) { return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val); }
+function hasValidPhone(val) { return val.replace(/\D/g, "").length >= 9; }
+function showRegError(msg, focusEl) {
+  errTxt.textContent = msg;
+  errTxt.style.display = "block";
+  if (focusEl && typeof focusEl.focus === "function") focusEl.focus();
+}
+
+function doLogin() {
+  const fullName = fullNameIn.value.trim();
+  const phone = phoneIn.value.trim();
+  const email = emailIn.value.trim();
+  const region = regionIn.value.trim();
+  const pass = passIn.value.trim();
+
+  if (!fullName || fullName.split(/\s+/).length < 2) return showRegError(tr("errFullName"), fullNameIn);
+  if (!phone || !hasValidPhone(phone)) return showRegError(tr("errPhone"), phoneIn);
+  if (!email || !isValidEmail(email)) return showRegError(tr("errEmail"), emailIn);
+  if (!region) return showRegError(tr("errRegion"), regionIn);
+  if (!pass || pass.length < 4) return showRegError(tr("errPassLen"), passIn);
+
+  const emailKey = email.toLowerCase();
+  const authMap = getAuthMap();
+  const profilesMap = getAllProfiles();
+
+  if (authMap[emailKey] && authMap[emailKey] !== pass) {
+    return showRegError(tr("errWrongPass"), passIn);
+  }
+  if (!authMap[emailKey]) {
+    authMap[emailKey] = pass;
+    setAuthMap(authMap);
+  }
+
+  const existingProfile = profilesMap[emailKey] || {};
+  profilesMap[emailKey] = {
+    ...existingProfile,
+    name: fullName,
+    phone,
+    email,
+    region,
+    avatar: existingProfile.avatar || ""
+  };
+  if (!writeStore(K_PR, profilesMap)) {
+    return showRegError(tr("errSave"));
+  }
+
+  errTxt.style.display = "none";
+  errTxt.textContent = "";
+  langMenuOpen = false;
+  cur = email;
+  incrementUserLoginCount(cur);
+  refreshTopUser();
+  brandHdr.style.display = "none";
+  loginSec.style.display = "none";
+  appSec.style.display = "block";
+  syncLangMenuUI();
+  openTab(getU(cur).owned.length ? "sel" : "cat");
+}
+
+openBtn.addEventListener("click", doLogin);
+[fullNameIn, phoneIn, emailIn, regionIn, passIn].forEach(el => {
+  el.addEventListener("keydown", e => {
+    if (e.key === "Enter") {
+      e.preventDefault();
+      doLogin();
+    }
+  });
+});
+swBtn.addEventListener("click", lockToLogin);
+
+const tSel = document.getElementById("tSel"), tCat = document.getElementById("tCat"), tChat = document.getElementById("tChat"), tQa = document.getElementById("tQa");
+const selView = document.getElementById("selView"), catView = document.getElementById("catView"), chatView = document.getElementById("chatView"), qaView = document.getElementById("qaView"), profileView = document.getElementById("profileView"), detailView = document.getElementById("detailView"), mainTabs = document.getElementById("mainTabs");
+const msgTxt = document.getElementById("msgTxt"), postMsg = document.getElementById("postMsg"), qaMsg = document.getElementById("qaMsg"), profMsg = document.getElementById("profMsg"), folMsg = document.getElementById("folMsg");
+
+function hideAllSubViews() {
+  [selView, catView, chatView, qaView, profileView, detailView].forEach(v => { v.style.display = "none"; });
+}
+
+function openTab(t) {
+  if (!cur) { lockToLogin(); return; }
+  msgTxt.textContent = ""; postMsg.textContent = ""; qaMsg.textContent = ""; profMsg.textContent = ""; folMsg.textContent = "";
+  hideAllSubViews(); mainTabs.style.display = "flex";
+  tSel.classList.toggle("on", t === "sel"); tCat.classList.toggle("on", t === "cat"); tChat.classList.toggle("on", t === "chat"); tQa.classList.toggle("on", t === "qa");
+  if (t === "sel") { prevTab = "sel"; selView.style.display = "block"; renderSel(); }
+  else if (t === "cat") { prevTab = "cat"; catView.style.display = "block"; renderCat(); }
+  else if (t === "qa") { prevTab = "qa"; qaView.style.display = "block"; renderQa(); }
+  else { prevTab = "chat"; chatView.style.display = "block"; renderChat(); }
+}
+tSel.onclick = () => openTab("sel"); tCat.onclick = () => openTab("cat"); tChat.onclick = () => openTab("chat"); tQa.onclick = () => openTab("qa");
+
+function bindListCollapse(btnId, listId, key, renderFn) {
+  const btn = document.getElementById(btnId), listEl = document.getElementById(listId);
+  if (!btn || !listEl) return;
+  btn.onclick = () => {
+    listCollapsed[key] = !listCollapsed[key];
+    btn.textContent = listCollapsed[key] ? tr("openList") : tr("closeList");
+    listEl.innerHTML = listCollapsed[key] ? '<div class="empty">' + tr("listClosed") + '</div>' : "";
+    if (!listCollapsed[key]) renderFn();
+  };
+}
+
+const profAvBox = document.getElementById("profAvBox"), profPreviewName = document.getElementById("profPreviewName"), profAccInfo = document.getElementById("profAccInfo"), profNameIn = document.getElementById("profNameIn"), profPhoneIn = document.getElementById("profPhoneIn"), profEmailIn = document.getElementById("profEmailIn"), profAvFile = document.getElementById("profAvFile"), profAvUrl = document.getElementById("profAvUrl"), saveProfBtn = document.getElementById("saveProfBtn"), clearAvBtn = document.getElementById("clearAvBtn"), backFromProfBtn = document.getElementById("backFromProfBtn"), toggleFollowMgrBtn = document.getElementById("toggleFollowMgrBtn"), followManagerBox = document.getElementById("followManagerBox"), followerNameIn = document.getElementById("followerNameIn"), addFollowerBtn = document.getElementById("addFollowerBtn"), followersList = document.getElementById("followersList");
+
+function renderFollowersList() {
+  if (!cur || !followersList) return;
+  const fol = getUserFollows(cur);
+  followersList.innerHTML = "";
+  if (!fol.followers.length) { followersList.innerHTML = '<div class="empty">' + tr("emptyFollowers") + '</div>'; refreshFollowStats(); return; }
+  fol.followers.forEach((person, idx) => {
+    const row = document.createElement("div"); row.className = "fol-row";
+    const nameSpan = document.createElement("span"); nameSpan.style.fontWeight = "600"; nameSpan.textContent = person;
+    const rightGrp = document.createElement("div"); rightGrp.style.display = "flex"; rightGrp.style.gap = "5px";
+    const isFollowingBack = fol.following.some(x => x.toLowerCase() === person.toLowerCase());
+    const subBtn = document.createElement("button"); subBtn.type = "button"; subBtn.className = "mini-act" + (isFollowingBack ? " on" : "");
+    subBtn.textContent = isFollowingBack ? tr("followingBackBtn") : tr("followBtn");
+    subBtn.onclick = () => {
+      const latest = getUserFollows(cur), existsIdx = latest.following.findIndex(x => x.toLowerCase() === person.toLowerCase());
+      if (existsIdx >= 0) latest.following.splice(existsIdx, 1); else latest.following.push(person);
+      setUserFollows(cur, latest); renderFollowersList();
+    };
+    const rmBtn = document.createElement("button"); rmBtn.type = "button"; rmBtn.className = "mini-act del"; rmBtn.textContent = tr("delItemBtn");
+    rmBtn.onclick = () => {
+      const latest = getUserFollows(cur); latest.followers.splice(idx, 1); setUserFollows(cur, latest);
+      folMsg.textContent = "«" + person + "»" + tr("followerRemoved"); renderFollowersList();
+    };
+    rightGrp.append(subBtn, rmBtn); row.append(nameSpan, rightGrp); followersList.appendChild(row);
+  });
+  refreshFollowStats();
+}
+
+toggleFollowMgrBtn.onclick = () => {
+  const isOpen = followManagerBox.style.display !== "none";
+  followManagerBox.style.display = isOpen ? "none" : "flex";
+  if (!isOpen) renderFollowersList();
+};
+
+function addFollowerEntry() {
+  if (!cur) return;
+  const val = followerNameIn.value.trim();
+  if (!val) { folMsg.textContent = tr("needFollowerName"); followerNameIn.focus(); return; }
+  const latest = getUserFollows(cur);
+  if (latest.followers.some(x => x.toLowerCase() === val.toLowerCase())) { folMsg.textContent = tr("followerExists"); return; }
+  latest.followers.push(val); setUserFollows(cur, latest); followerNameIn.value = "";
+  folMsg.textContent = "«" + val + "»" + tr("followerAdded"); renderFollowersList();
+}
+addFollowerBtn.onclick = addFollowerEntry;
+followerNameIn.onkeydown = e => { if (e.key === "Enter") { e.preventDefault(); addFollowerEntry(); } };
+
+function renderProfileEditor() {
+  const pr = getProfile(cur); draftAv = pr.avatar || ""; profNameIn.value = pr.name || ""; profPhoneIn.value = pr.phone || ""; profEmailIn.value = pr.email || cur;
+  populateSelectOptions(profRegionIn, REGIONS_BY_LANG[curLang] || REGIONS_BY_LANG.ky, pr.region || "");
+  profAvFile.value = ""; profAvUrl.value = pr.avatar && !pr.avatar.startsWith("data:image/") ? pr.avatar : "";
+  profPreviewName.textContent = getDisplayName(cur);
+  profAccInfo.textContent = "";
+  profAccInfo.style.display = "none";
+  fillAvatarEl(profAvBox, cur, getDisplayName(cur)); refreshTopUser();
+  if (followManagerBox.style.display !== "none") renderFollowersList();
+}
+
+ownerHeaderBtn.onclick = () => {
+  if (!cur) { lockToLogin(); return; }
+  profMsg.textContent = ""; hideAllSubViews(); mainTabs.style.display = "none"; profileView.style.display = "block"; renderProfileEditor();
+};
+
+profAvFile.onchange = () => { const f = profAvFile.files && profAvFile.files[0]; if (f) readFileAsDataUrl(f, res => { draftAv = res; profAvUrl.value = ""; profMsg.textContent = tr("photoFileSaved"); }); };
+
+saveProfBtn.onclick = () => {
+  if (!cur) return;
+  const typedName = profNameIn.value.trim(), typedPhone = profPhoneIn.value.trim(), typedEmail = profEmailIn.value.trim(), typedRegion = profRegionIn.value.trim(), typedUrl = profAvUrl.value.trim();
+  if (!typedName || typedName.split(/\s+/).length < 2) { profMsg.textContent = tr("errFullName"); profNameIn.focus(); return; }
+  if (!typedPhone || !hasValidPhone(typedPhone)) { profMsg.textContent = tr("errPhone"); profPhoneIn.focus(); return; }
+  if (!typedEmail || !isValidEmail(typedEmail)) { profMsg.textContent = tr("errEmail"); profEmailIn.focus(); return; }
+  if (!typedRegion) { profMsg.textContent = tr("errRegion"); profRegionIn.focus(); return; }
+
+  const finalAvatar = typedUrl || draftAv || "", map = getAllProfiles(), oldKey = cur.toLowerCase(), newKey = typedEmail.toLowerCase();
+  if (oldKey !== newKey) {
+    const authMap = getAuthMap();
+    if (authMap[oldKey]) { authMap[newKey] = authMap[oldKey]; delete authMap[oldKey]; setAuthMap(authMap); }
+    delete map[oldKey]; cur = typedEmail;
+  }
+  map[newKey] = { name: typedName, phone: typedPhone, email: typedEmail, region: typedRegion, avatar: finalAvatar };
+  if (!writeStore(K_PR, map)) { profMsg.textContent = tr("imgTooBig"); return; }
+  draftAv = finalAvatar; refreshTopUser(); renderProfileEditor(); profMsg.textContent = tr("profSaved");
+};
+
+clearAvBtn.onclick = () => {
+  if (!cur) return;
+  const map = getAllProfiles(), curPr = map[cur.toLowerCase()] || { name: "", phone: "", email: cur, region: "", avatar: "" };
+  curPr.avatar = ""; map[cur.toLowerCase()] = curPr; setAllProfiles(map); draftAv = ""; refreshTopUser(); renderProfileEditor(); profMsg.textContent = tr("avCleared");
+};
+backFromProfBtn.onclick = () => openTab(prevTab);
+
+function readFileAsDataUrl(file, cb) { const r = new FileReader(); r.onload = () => cb(r.result); r.readAsDataURL(file); }
+
+const postPlantIn = document.getElementById("postPlantIn"), postParaIn = document.getElementById("postParaIn"), postImgFile = document.getElementById("postImgFile"), postImgUrl = document.getElementById("postImgUrl"), postVidUrl = document.getElementById("postVidUrl"), postVidTitle = document.getElementById("postVidTitle"), pubPostBtn = document.getElementById("pubPostBtn"), postsList = document.getElementById("postsList"), chatSearchIn = document.getElementById("chatSearchIn"), resetChatFltBtn = document.getElementById("resetChatFltBtn"), fltAllBtn = document.getElementById("fltAllBtn"), fltVidBtn = document.getElementById("fltVidBtn");
+
+chatSearchIn.oninput = () => { chatSearchQuery = chatSearchIn.value.trim().toLowerCase(); renderChat(); };
+resetChatFltBtn.onclick = () => { chatSearchIn.value = ""; chatSearchQuery = ""; chatFilterMode = "all"; fltAllBtn.classList.add("on"); fltVidBtn.classList.remove("on"); renderChat(); };
+fltAllBtn.onclick = () => { chatFilterMode = "all"; fltAllBtn.classList.add("on"); fltVidBtn.classList.remove("on"); renderChat(); };
+fltVidBtn.onclick = () => { chatFilterMode = "video"; fltVidBtn.classList.add("on"); fltAllBtn.classList.remove("on"); renderChat(); };
+postImgFile.onchange = () => { const f = postImgFile.files && postImgFile.files[0]; if (f) readFileAsDataUrl(f, res => { draftImg = res; postMsg.textContent = tr("photoFileSaved"); }); };
+
+function isDirectVideoUrl(url) { return /\.(mp4|webm|ogg)(\?|#|$)/i.test(url); }
+
+function buildSimplePostBody(postObj) {
+  const posMode = postObj.pos || "center", alignClass = posMode === "left" ? "align-left" : posMode === "right" ? "align-right" : "align-center";
+  const box = document.createElement("div"); box.className = "simple-post-body " + alignClass;
+  const tEl = document.createElement("div"); tEl.className = "post-plant"; tEl.textContent = postObj.plant; box.appendChild(tEl);
+  if (postObj.para) { const pEl = document.createElement("p"); pEl.className = "post-caption-txt"; pEl.textContent = postObj.para; box.appendChild(pEl); }
+  return box;
+}
+
+pubPostBtn.onclick = function () {
+  const plantName = postPlantIn.value.trim(), paraText = postParaIn.value.trim(), textPos = postPosIn.value || "center", imgSrc = draftImg || postImgUrl.value.trim(), vidUrl = postVidUrl.value.trim(), vidTitle = postVidTitle.value.trim();
+  if (vidUrl.length > 0 && vidTitle.length === 0) { postMsg.textContent = tr("needVidTopic"); postVidTitle.focus(); return false; }
+  if (!plantName && !paraText && !imgSrc && !vidUrl && !vidTitle) { postMsg.textContent = tr("needPostContent"); return false; }
+
+  const initialComments = vidTitle ? [{ who: cur, whoName: getDisplayName(cur), text: vidTitle, views: 1 }] : [];
+  const posts = getPosts();
+  posts.unshift({ id: Date.now().toString(), author: cur, authorName: getDisplayName(cur), plant: plantName || vidTitle || tr("defaultPlantTitle"), para: paraText, pos: textPos, img: imgSrc, vidUrl, vidTitle, views: 1, comments: initialComments });
+  while (!writeStore(K_C, posts)) { if (posts.length <= 1) { postMsg.textContent = tr("imgTooBig"); return false; } posts.pop(); }
+  postPlantIn.value = ""; postParaIn.value = ""; postPosIn.value = "center"; postImgFile.value = ""; postImgUrl.value = ""; postVidUrl.value = ""; postVidTitle.value = ""; draftImg = "";
+  postMsg.textContent = tr("uploadedMsg"); renderChat();
+};
+
+function renderChat() {
+  const tBtn = document.getElementById("toggleChatListBtn");
+  if (tBtn) tBtn.textContent = listCollapsed.chat ? tr("openList") : tr("closeList");
+  if (listCollapsed.chat) { postsList.innerHTML = '<div class="empty">' + tr("listClosed") + '</div>'; return; }
+
+  const allPosts = getPosts();
+  const posts = allPosts.filter(p => {
+    const vSrc = p.vidUrl || p.vid || "";
+    if (chatFilterMode === "video" && !vSrc) return false;
+    if (chatSearchQuery) {
+      const hay = [p.plant || "", p.para || "", p.vidTitle || "", p.authorName || "", p.author || "", ...(Array.isArray(p.comments) ? p.comments.map(c => c.text || "") : [])].join(" ").toLowerCase();
+      if (!hay.includes(chatSearchQuery)) return false;
+    }
+    return true;
+  });
+
+  postsList.innerHTML = "";
+  if (!posts.length) { postsList.innerHTML = '<div class="empty">' + (allPosts.length ? tr("noSearchPosts") : tr("emptyPosts")) + '</div>'; return; }
+
+  posts.forEach(p => {
+    const card = document.createElement("div"); card.className = "post-card";
+    const head = document.createElement("div"); head.className = "post-head";
+    const whoRow = document.createElement("div"); whoRow.className = "who-row";
+    const avEl = document.createElement("span"); avEl.className = "av-xs";
+    const resolvedAuthorName = (p.author && p.author.toLowerCase() === cur.toLowerCase()) ? getDisplayName(cur) : (p.authorName || p.author);
+    fillAvatarEl(avEl, p.author, resolvedAuthorName);
+    const authorSpan = document.createElement("span"); authorSpan.textContent = resolvedAuthorName;
+    whoRow.append(avEl, authorSpan);
+
+    const actBtns = document.createElement("div"); actBtns.className = "post-act-btns";
+    const postEye = makeEyeBadge(p.views);
+    const editPostBtn = document.createElement("button"); editPostBtn.type = "button"; editPostBtn.className = "mini-act"; editPostBtn.textContent = tr("editBtn");
+    editPostBtn.onclick = () => { editingPostId = editingPostId === p.id ? null : p.id; renderChat(); };
+    const delPostBtn = document.createElement("button"); delPostBtn.type = "button"; delPostBtn.className = "mini-act del"; delPostBtn.textContent = tr("delPostBtn");
+    delPostBtn.onclick = () => { if (editingPostId === p.id) editingPostId = null; setPosts(getPosts().filter(x => x.id !== p.id)); renderChat(); };
+    actBtns.append(postEye, editPostBtn, delPostBtn);
+    head.append(whoRow, actBtns); card.append(head, buildSimplePostBody(p));
+
+    if (editingPostId === p.id) {
+      const editBox = document.createElement("div"); editBox.className = "post-edit-box";
+      const plantEditIn = document.createElement("input"); plantEditIn.className = "in"; plantEditIn.type = "text"; plantEditIn.value = p.plant || ""; plantEditIn.style.padding = "8px 10px"; plantEditIn.style.fontSize = "12.5px";
+      const paraEditIn = document.createElement("textarea"); paraEditIn.className = "ta"; paraEditIn.value = p.para || ""; paraEditIn.style.minHeight = "56px";
+      const posEditIn = document.createElement("select"); posEditIn.className = "in"; posEditIn.style.padding = "8px 10px"; posEditIn.style.fontSize = "12.5px";
+      populateSelectOptions(posEditIn, POS_OPTIONS_BY_LANG[curLang] || POS_OPTIONS_BY_LANG.ky, p.pos || "center");
+      const vidTitleEditIn = document.createElement("input"); vidTitleEditIn.className = "in"; vidTitleEditIn.type = "text"; vidTitleEditIn.value = p.vidTitle || ""; vidTitleEditIn.style.padding = "8px 10px"; vidTitleEditIn.style.fontSize = "12.5px";
+      const vidUrlEditIn = document.createElement("input"); vidUrlEditIn.className = "in"; vidUrlEditIn.type = "text"; vidUrlEditIn.value = p.vidUrl || p.vid || ""; vidUrlEditIn.style.padding = "8px 10px"; vidUrlEditIn.style.fontSize = "12.5px";
+      const editMsg = document.createElement("div"); editMsg.className = "msg";
+      const saveRow = document.createElement("div"); saveRow.style.display = "flex"; saveRow.style.gap = "6px";
+      const savePostBtn = document.createElement("button"); savePostBtn.type = "button"; savePostBtn.className = "sm"; savePostBtn.textContent = tr("saveShort");
+      const cancelPostBtn = document.createElement("button"); cancelPostBtn.type = "button"; cancelPostBtn.className = "mini-act"; cancelPostBtn.textContent = tr("cancelShort");
+      cancelPostBtn.onclick = () => { editingPostId = null; renderChat(); };
+      savePostBtn.onclick = () => {
+        const nextPlant = plantEditIn.value.trim(), nextPara = paraEditIn.value.trim(), nextPos = posEditIn.value || "center", nextVidTitle = vidTitleEditIn.value.trim(), nextVidUrl = vidUrlEditIn.value.trim();
+        if (nextVidUrl.length > 0 && nextVidTitle.length === 0) { editMsg.textContent = tr("needVidTopic"); vidTitleEditIn.focus(); return; }
+        if (!nextPlant && !nextPara && !nextVidTitle && !nextVidUrl && !p.img) { editMsg.textContent = tr("needPostContent"); return; }
+        const all = getPosts(), target = all.find(x => x.id === p.id);
+        if (target) { target.plant = nextPlant || nextVidTitle || tr("defaultPlantTitle"); target.para = nextPara; target.pos = nextPos; target.vidTitle = nextVidTitle; target.vidUrl = nextVidUrl; delete target.vid; setPosts(all); }
+        editingPostId = null; postMsg.textContent = tr("postUpdatedMsg"); renderChat();
+      };
+      saveRow.append(savePostBtn, cancelPostBtn); editBox.append(plantEditIn, paraEditIn, posEditIn, vidTitleEditIn, vidUrlEditIn, editMsg, saveRow); card.appendChild(editBox);
+    }
+
+    if (p.img) {
+      const im = document.createElement("img"); im.className = "post-media"; im.src = p.img; im.alt = p.plant; im.onclick = () => bumpPostViews(p.id); im.onerror = () => { im.style.display = "none"; }; card.appendChild(im);
+    }
+
+    const videoSource = p.vidUrl || p.vid || "", labelText = p.vidTitle || p.plant || "Видео";
+    if (videoSource) {
+      const vBar = document.createElement("div"); vBar.className = "vid-bar";
+      const vCap = document.createElement("span"); vCap.className = "vid-cap"; vCap.textContent = tr("topicPrefix") + labelText;
+      const copyBtn = document.createElement("button"); copyBtn.type = "button"; copyBtn.className = "mini-act"; copyBtn.textContent = tr("copyLinkBtn");
+      copyBtn.onclick = () => { copyTextFallback(videoSource); postMsg.textContent = tr("linkCopiedMsg"); bumpPostViews(p.id); };
+      vBar.append(vCap, copyBtn); card.appendChild(vBar);
+      if (videoSource.startsWith("data:video/") || isDirectVideoUrl(videoSource)) {
+        const vd = document.createElement("video"); vd.className = "post-vid"; vd.src = videoSource; vd.controls = true; vd.playsInline = true; vd.onplay = () => bumpPostViews(p.id); card.appendChild(vd);
+      } else {
+        const a = document.createElement("a"); a.className = "vid-link"; a.href = videoSource; a.target = "_blank"; a.rel = "noopener noreferrer"; a.textContent = "▶ " + labelText; a.onclick = () => bumpPostViews(p.id); card.appendChild(a);
+      }
+    }
+
+    const cBox = document.createElement("div"); cBox.className = "cmt-list";
+    (p.comments || []).forEach((c, idx) => {
+      const ci = document.createElement("div"); ci.className = "cmt-item";
+      const topLine = document.createElement("div"); topLine.className = "cmt-top";
+      const cWhoRow = document.createElement("div"); cWhoRow.className = "who-row";
+      const cAv = document.createElement("span"); cAv.className = "av-xs";
+      const resolvedCmtName = (c.who && c.who.toLowerCase() === cur.toLowerCase()) ? getDisplayName(cur) : (c.whoName || c.who);
+      fillAvatarEl(cAv, c.who, resolvedCmtName);
+      const who = document.createElement("span"); who.className = "cmt-who"; who.textContent = resolvedCmtName;
+      cWhoRow.append(cAv, who);
+
+      const btns = document.createElement("div"); btns.className = "cmt-btns";
+      const cmtEye = makeEyeBadge(c.views);
+      const editBtn = document.createElement("button"); editBtn.type = "button"; editBtn.className = "mini-act"; editBtn.textContent = tr("editBtn");
+      const delCmtBtn = document.createElement("button"); delCmtBtn.type = "button"; delCmtBtn.className = "mini-act del"; delCmtBtn.textContent = tr("delItemBtn");
+      delCmtBtn.onclick = () => { const all = getPosts(), target = all.find(x => x.id === p.id); if (target && Array.isArray(target.comments)) { target.comments.splice(idx, 1); setPosts(all); renderChat(); } };
+
+      const bodyWrap = document.createElement("div"); const txtNode = document.createElement("span"); txtNode.textContent = c.text; bodyWrap.appendChild(txtNode);
+      editBtn.onclick = () => {
+        if (ci.querySelector(".cmt-edit-row")) return;
+        const editRow = document.createElement("div"); editRow.style.display = "flex"; editRow.style.gap = "6px"; editRow.style.marginTop = "4px"; editRow.className = "cmt-edit-row";
+        const editIn = document.createElement("input"); editIn.className = "in"; editIn.type = "text"; editIn.value = c.text; editIn.style.padding = "7px 9px"; editIn.style.fontSize = "12.5px";
+        const saveEditBtn = document.createElement("button"); saveEditBtn.type = "button"; saveEditBtn.className = "sm"; saveEditBtn.textContent = tr("saveShort");
+        const applyEdit = () => { const updated = editIn.value.trim(); if (!updated) return; const all = getPosts(), target = all.find(x => x.id === p.id); if (target && Array.isArray(target.comments) && target.comments[idx]) { target.comments[idx].text = updated; target.comments[idx].views = (target.comments[idx].views || 1) + 1; setPosts(all); renderChat(); } };
+        saveEditBtn.onclick = applyEdit; editIn.onkeydown = e => { if (e.key === "Enter") { e.preventDefault(); applyEdit(); } };
+        editRow.append(editIn, saveEditBtn); ci.appendChild(editRow); editIn.focus();
+      };
+      btns.append(cmtEye, editBtn, delCmtBtn); topLine.append(cWhoRow, btns); ci.append(topLine, bodyWrap); cBox.appendChild(ci);
+    });
+
+    const cForm = document.createElement("div"); cForm.className = "cmt-form";
+    const cIn = document.createElement("input"); cIn.className = "in"; cIn.type = "text"; cIn.placeholder = tr("cmtPlaceholder"); cIn.style.padding = "9px 10px"; cIn.style.fontSize = "13px";
+    const cBtn = document.createElement("button"); cBtn.className = "sm"; cBtn.type = "button"; cBtn.textContent = tr("sendBtn");
+    const sendCmt = () => { const txt = cIn.value.trim(); if (!txt) return; const all = getPosts(), target = all.find(x => x.id === p.id); if (target) { target.comments = target.comments || []; target.comments.push({ who: cur, whoName: getDisplayName(cur), text: txt, views: 1 }); target.views = (target.views || 1) + 1; setPosts(all); renderChat(); } };
+    cBtn.onclick = sendCmt; cIn.onkeydown = e => { if (e.key === "Enter") { e.preventDefault(); sendCmt(); } };
+    cForm.append(cIn, cBtn); card.append(cBox, cForm); postsList.appendChild(card);
+  });
+}
+
+const qaPlantIn = document.getElementById("qaPlantIn"), qaQuestionIn = document.getElementById("qaQuestionIn"), pubQaBtn = document.getElementById("pubQaBtn"), qaSearchIn = document.getElementById("qaSearchIn"), resetQaFltBtn = document.getElementById("resetQaFltBtn"), qaFltAllBtn = document.getElementById("qaFltAllBtn"), qaFltWaitBtn = document.getElementById("qaFltWaitBtn"), qaList = document.getElementById("qaList");
+
+qaSearchIn.oninput = () => { qaSearchQuery = qaSearchIn.value.trim().toLowerCase(); renderQa(); };
+resetQaFltBtn.onclick = () => { qaSearchIn.value = ""; qaSearchQuery = ""; qaFilterMode = "all"; qaFltAllBtn.classList.add("on"); qaFltWaitBtn.classList.remove("on"); renderQa(); };
+qaFltAllBtn.onclick = () => { qaFilterMode = "all"; qaFltAllBtn.classList.add("on"); qaFltWaitBtn.classList.remove("on"); renderQa(); };
+qaFltWaitBtn.onclick = () => { qaFilterMode = "wait"; qaFltWaitBtn.classList.add("on"); qaFltAllBtn.classList.remove("on"); renderQa(); };
+
+pubQaBtn.onclick = () => {
+  const plantVal = qaPlantIn.value.trim(), qVal = qaQuestionIn.value.trim();
+  if (!qVal) { qaMsg.textContent = tr("needQaText"); qaQuestionIn.focus(); return; }
+  const items = getQa(); items.unshift({ id: Date.now().toString(), author: cur, authorName: getDisplayName(cur), plant: plantVal || tr("defaultQaPlant"), question: qVal, views: 1, answers: [] });
+  setQa(items); qaPlantIn.value = ""; qaQuestionIn.value = ""; qaMsg.textContent = tr("qaSentMsg"); renderQa();
+};
+
+function renderQa() {
+  const tBtn = document.getElementById("toggleQaListBtn");
+  if (tBtn) tBtn.textContent = listCollapsed.qa ? tr("openList") : tr("closeList");
+  if (listCollapsed.qa) { qaList.innerHTML = '<div class="empty">' + tr("listClosed") + '</div>'; return; }
+
+  const allItems = getQa();
+  const filtered = allItems.filter(item => {
+    const hasAns = Array.isArray(item.answers) && item.answers.length > 0;
+    if (qaFilterMode === "wait" && hasAns) return false;
+    if (qaSearchQuery) {
+      const hay = [item.plant || "", item.question || "", item.authorName || "", item.author || "", ...(Array.isArray(item.answers) ? item.answers.map(a => a.text || "") : [])].join(" ").toLowerCase();
+      if (!hay.includes(qaSearchQuery)) return false;
+    }
+    return true;
+  });
+
+  qaList.innerHTML = "";
+  if (!filtered.length) { qaList.innerHTML = '<div class="empty">' + (allItems.length ? tr("noSearchQa") : tr("emptyQa")) + '</div>'; return; }
+
+  filtered.forEach(item => {
+    const card = document.createElement("div"); card.className = "post-card";
+    const head = document.createElement("div"); head.className = "post-head";
+    const whoRow = document.createElement("div"); whoRow.className = "who-row";
+    const avEl = document.createElement("span"); avEl.className = "av-xs";
+    const resolvedName = (item.author && item.author.toLowerCase() === cur.toLowerCase()) ? getDisplayName(cur) : (item.authorName || item.author);
+    fillAvatarEl(avEl, item.author, resolvedName);
+    const authorSpan = document.createElement("span"); authorSpan.textContent = resolvedName;
+    whoRow.append(avEl, authorSpan);
+
+    const actBtns = document.createElement("div"); actBtns.className = "post-act-btns";
+    const hasAns = Array.isArray(item.answers) && item.answers.length > 0;
+    const statusBadge = document.createElement("span"); statusBadge.className = hasAns ? "qa-status-done" : "qa-status-wait"; statusBadge.textContent = hasAns ? tr("statusDone") : tr("statusWait");
+    const qEye = makeEyeBadge(item.views);
+    const editQBtn = document.createElement("button"); editQBtn.type = "button"; editQBtn.className = "mini-act"; editQBtn.textContent = tr("editBtn");
+    editQBtn.onclick = () => { editingQaId = editingQaId === item.id ? null : item.id; renderQa(); };
+    const delQBtn = document.createElement("button"); delQBtn.type = "button"; delQBtn.className = "mini-act del"; delQBtn.textContent = tr("delItemBtn");
+    delQBtn.onclick = () => { if (editingQaId === item.id) editingQaId = null; setQa(getQa().filter(x => x.id !== item.id)); renderQa(); };
+    actBtns.append(statusBadge, qEye, editQBtn, delQBtn); head.append(whoRow, actBtns);
+
+    const plantTag = document.createElement("div"); plantTag.className = "qa-flower-row";
+    const prefixSpan = document.createElement("span"); prefixSpan.className = "qa-flower-prefix"; prefixSpan.textContent = tr("flowerPrefix");
+    const nameSpan = document.createElement("span"); nameSpan.className = "qa-flower-name"; nameSpan.textContent = item.plant;
+    plantTag.append(prefixSpan, nameSpan);
+
+    const qText = document.createElement("div"); qText.className = "qa-topic-txt"; qText.textContent = item.question; qText.onclick = () => bumpQaViews(item.id);
+    card.append(head, plantTag, qText);
+
+    if (editingQaId === item.id) {
+      const editBox = document.createElement("div"); editBox.className = "post-edit-box";
+      const pIn = document.createElement("input"); pIn.className = "in"; pIn.type = "text"; pIn.value = item.plant || ""; pIn.style.padding = "8px 10px"; pIn.style.fontSize = "12.5px";
+      const qIn = document.createElement("textarea"); qIn.className = "ta"; qIn.value = item.question || ""; qIn.style.minHeight = "56px";
+      const rowB = document.createElement("div"); rowB.style.display = "flex"; rowB.style.gap = "6px";
+      const saveQBtn = document.createElement("button"); saveQBtn.type = "button"; saveQBtn.className = "sm"; saveQBtn.textContent = tr("saveShort");
+      saveQBtn.onclick = () => { const nq = qIn.value.trim(); if (!nq) return; const all = getQa(), t = all.find(x => x.id === item.id); if (t) { t.plant = pIn.value.trim() || tr("defaultQaPlant"); t.question = nq; setQa(all); } editingQaId = null; renderQa(); };
+      const cancelQBtn = document.createElement("button"); cancelQBtn.type = "button"; cancelQBtn.className = "mini-act"; cancelQBtn.textContent = tr("cancelShort");
+      cancelQBtn.onclick = () => { editingQaId = null; renderQa(); };
+      rowB.append(saveQBtn, cancelQBtn); editBox.append(pIn, qIn, rowB); card.appendChild(editBox);
+    }
+
+    const ansList = document.createElement("div"); ansList.className = "cmt-list";
+    (item.answers || []).forEach((a, idx) => {
+      const ai = document.createElement("div"); ai.className = "cmt-item" + (a.best ? " best-ans" : "");
+      const topL = document.createElement("div"); topL.className = "cmt-top";
+      const aWhoRow = document.createElement("div"); aWhoRow.className = "who-row";
+      const aAv = document.createElement("span"); aAv.className = "av-xs";
+      const resAName = (a.who && a.who.toLowerCase() === cur.toLowerCase()) ? getDisplayName(cur) : (a.whoName || a.who);
+      fillAvatarEl(aAv, a.who, resAName);
+      const aWho = document.createElement("span"); aWho.className = "cmt-who"; aWho.textContent = resAName;
+      aWhoRow.append(aAv, aWho);
+      if (a.best) { const bSpan = document.createElement("span"); bSpan.className = "best-badge"; bSpan.textContent = tr("bestBadge"); aWhoRow.appendChild(bSpan); }
+
+      const aBtns = document.createElement("div"); aBtns.className = "cmt-btns";
+      const bestBtn = document.createElement("button"); bestBtn.type = "button"; bestBtn.className = "mini-act" + (a.best ? " on" : ""); bestBtn.textContent = a.best ? tr("bestBadge") : "✓"; bestBtn.title = tr("bestBtnTitle");
+      bestBtn.onclick = () => { const all = getQa(), t = all.find(x => x.id === item.id); if (t && Array.isArray(t.answers)) { t.answers.forEach((ans, i) => { ans.best = (i === idx && !a.best); }); setQa(all); renderQa(); } };
+      const delABtn = document.createElement("button"); delABtn.type = "button"; delABtn.className = "mini-act del"; delABtn.textContent = tr("delItemBtn");
+      delABtn.onclick = () => { const all = getQa(), t = all.find(x => x.id === item.id); if (t && Array.isArray(t.answers)) { t.answers.splice(idx, 1); setQa(all); renderQa(); } };
+      aBtns.append(bestBtn, delABtn); topL.append(aWhoRow, aBtns);
+
+      const aBody = document.createElement("div"); aBody.textContent = a.text; ai.append(topL, aBody); ansList.appendChild(ai);
+    });
+
+    const aForm = document.createElement("div"); aForm.className = "cmt-form";
+    const aIn = document.createElement("input"); aIn.className = "in"; aIn.type = "text"; aIn.placeholder = tr("ansPlaceholder"); aIn.style.padding = "9px 10px"; aIn.style.fontSize = "13px";
+    const aBtn = document.createElement("button"); aBtn.className = "sm"; aBtn.type = "button"; aBtn.textContent = tr("ansBtn");
+    const sendAns = () => { const txt = aIn.value.trim(); if (!txt) return; const all = getQa(), t = all.find(x => x.id === item.id); if (t) { t.answers = t.answers || []; t.answers.push({ who: cur, whoName: getDisplayName(cur), text: txt, best: false }); t.views = (t.views || 1) + 1; setQa(all); renderQa(); } };
+    aBtn.onclick = sendAns; aIn.onkeydown = e => { if (e.key === "Enter") { e.preventDefault(); sendAns(); } };
+    aForm.append(aIn, aBtn); card.append(ansList, aForm); qaList.appendChild(card);
+  });
+}
+
+const pPhotoBox = document.getElementById("pPhotoBox"), pName = document.getElementById("pName"), pBio = document.getElementById("pBio"), pTraits = document.getElementById("pTraits"), photoFileIn = document.getElementById("photoFileIn"), photoUrlIn = document.getElementById("photoUrlIn"), savePhotoUrlBtn = document.getElementById("savePhotoUrlBtn"), resetPhotoBtn = document.getElementById("resetPhotoBtn"), photoMsg = document.getElementById("photoMsg"), backFromDetailBtn = document.getElementById("backFromDetailBtn");
+
+function renderPhoto(name) {
+  const saved = getPhotos()[name]; pPhotoBox.innerHTML = "";
+  const img = document.createElement("img"); img.alt = name; img.src = saved || makeUniqueSvg(name);
+  img.onerror = () => { img.src = makeUniqueSvg(name); }; pPhotoBox.appendChild(img);
+}
+
+function openPlantDetail(name) {
+  curDetailPlant = name; hideAllSubViews(); mainTabs.style.display = "none"; detailView.style.display = "block"; photoMsg.textContent = ""; photoFileIn.value = "";
+  photoUrlIn.value = getPhotos()[name] && !getPhotos()[name].startsWith("data:image/") ? getPhotos()[name] : "";
+  const prof = PLANT_PROFILES[name] || { bio: name + tr("defaultBioSuffix"), traits: [name + tr("defaultTrait1Suffix"), tr("defaultTrait2")] };
+  pName.textContent = name; pBio.textContent = prof.bio; renderPhoto(name); pTraits.innerHTML = "";
+  prof.traits.forEach(trItem => { const li = document.createElement("li"); li.textContent = trItem; pTraits.appendChild(li); });
+}
+
+photoFileIn.onchange = () => { const file = photoFileIn.files && photoFileIn.files[0]; if (file && curDetailPlant) readFileAsDataUrl(file, res => { setPhoto(curDetailPlant, res); renderPhoto(curDetailPlant); photoMsg.textContent = tr("photoFileSaved"); }); };
+savePhotoUrlBtn.onclick = () => { if (!curDetailPlant) return; const url = photoUrlIn.value.trim(); if (!url) { photoMsg.textContent = tr("needPhotoUrl"); return; } setPhoto(curDetailPlant, url); renderPhoto(curDetailPlant); photoMsg.textContent = tr("photoUrlSaved"); };
+resetPhotoBtn.onclick = () => { if (!curDetailPlant) return; removePhoto(curDetailPlant); photoUrlIn.value = ""; photoFileIn.value = ""; renderPhoto(curDetailPlant); photoMsg.textContent = tr("photoResetMsg"); };
+backFromDetailBtn.onclick = () => openTab(prevTab);
+
+const selList = document.getElementById("selList"), catList = document.getElementById("catList"), newIn = document.getElementById("newIn"), addBtn = document.getElementById("addBtn"), saveBtn = document.getElementById("saveBtn"), stepDelBtn = document.getElementById("stepDelBtn"), clearAllBtn = document.getElementById("clearAllBtn");
+
+function renderSel() {
+  const tBtn = document.getElementById("toggleSelListBtn");
+  if (tBtn) tBtn.textContent = listCollapsed.sel ? tr("openList") : tr("closeList");
+  if (listCollapsed.sel) { selList.innerHTML = '<div class="empty">' + tr("listClosed") + '</div>'; return; }
+  const u = getU(cur); selList.innerHTML = "";
+  if (!u.owned.length) { selList.innerHTML = '<div class="empty">' + tr("emptySel") + '</div>'; return; }
+  u.owned.forEach(name => {
+    const d = document.createElement("div"); d.className = "row";
+    const b = document.createElement("button"); b.type = "button"; b.className = "p-btn"; b.textContent = name; b.onclick = () => openPlantDetail(name);
+    const badge = document.createElement("span");
+    if (u.adv.includes(name)) { badge.className = "tag"; badge.textContent = tr("tagAdv"); } else { badge.className = "ok"; badge.textContent = tr("okHave"); }
+    d.append(b, badge); selList.appendChild(d);
+  });
+}
+
+function renamePlantEverywhere(oldName, newName) {
+  const trimmed = newName.trim(); if (!trimmed || trimmed === oldName) return false;
+  const plants = getP(), idx = plants.indexOf(oldName);
+  if (idx >= 0) { const dupIdx = plants.findIndex((x, i) => i !== idx && x.toLowerCase() === trimmed.toLowerCase()); if (dupIdx >= 0) plants.splice(idx, 1); else plants[idx] = trimmed; setP(plants); }
+  const allU = getAllU();
+  Object.keys(allU).forEach(accK => {
+    const rec = allU[accK] || { owned: [], adv: [] };
+    rec.owned = [...new Set((rec.owned || []).map(x => x === oldName ? trimmed : x))];
+    rec.adv = [...new Set((rec.adv || []).map(x => x === oldName ? trimmed : x))].filter(x => rec.owned.includes(x));
+    allU[accK] = rec;
+  });
+  writeStore(K_U, allU);
+  const photos = getPhotos();
+  if (photos[oldName]) { if (!photos[trimmed]) photos[trimmed] = photos[oldName]; delete photos[oldName]; writeStore(K_PH, photos); }
+  if (delMarkedSet.has(oldName)) { delMarkedSet.delete(oldName); delMarkedSet.add(trimmed); }
+  return true;
+}
+
+function renderCat() {
+  const tBtn = document.getElementById("toggleCatListBtn");
+  if (tBtn) tBtn.textContent = listCollapsed.cat ? tr("openList") : tr("closeList");
+  if (listCollapsed.cat) { catList.innerHTML = '<div class="empty">' + tr("listClosed") + '</div>'; return; }
+  const plants = getP(), u = getU(cur), oSet = new Set(u.owned), aSet = new Set(u.adv);
+  catList.innerHTML = "";
+  plants.forEach((name, i) => {
+    const isMarkedDel = delMarkedSet.has(name), row = document.createElement("div"); row.className = "row" + (isMarkedDel ? " mark-del" : "");
+    const leftGrp = document.createElement("div"); leftGrp.className = "left-grp";
+    const cb = document.createElement("input"); cb.type = "checkbox"; cb.className = "chk-in"; cb.dataset.o = name; cb.checked = oSet.has(name);
+
+    if (editingCatPlant === name) {
+      const editIn = document.createElement("input"); editIn.className = "in"; editIn.type = "text"; editIn.value = name; editIn.style.padding = "6px 8px"; editIn.style.fontSize = "13px";
+      const saveRenBtn = document.createElement("button"); saveRenBtn.type = "button"; saveRenBtn.className = "sm"; saveRenBtn.style.padding = "5px 8px"; saveRenBtn.textContent = tr("saveShort");
+      const cancelRenBtn = document.createElement("button"); cancelRenBtn.type = "button"; cancelRenBtn.className = "mini-act"; cancelRenBtn.textContent = "✕"; cancelRenBtn.onclick = () => { editingCatPlant = ""; renderCat(); };
+      const applyRen = () => { const nextVal = editIn.value.trim(); if (!nextVal) { msgTxt.textContent = tr("emptyPlantNameErr"); return; } if (nextVal !== name) { renamePlantEverywhere(name, nextVal); msgTxt.textContent = "«" + name + "» -> «" + nextVal + "»"; } editingCatPlant = ""; renderCat(); };
+      saveRenBtn.onclick = applyRen; editIn.onkeydown = e => { if (e.key === "Enter") { e.preventDefault(); applyRen(); } };
+      leftGrp.append(cb, editIn, saveRenBtn, cancelRenBtn); row.appendChild(leftGrp); catList.appendChild(row); return;
+    }
+
+    const b = document.createElement("button"); b.type = "button"; b.className = "p-btn"; b.textContent = name; b.onclick = () => openPlantDetail(name); leftGrp.append(cb, b);
+    const rightGrp = document.createElement("div"); rightGrp.className = "row-right";
+    const advL = document.createElement("label"); advL.className = "adv"; advL.htmlFor = "a" + i;
+    const acb = document.createElement("input"); acb.type = "checkbox"; acb.id = "a" + i; acb.dataset.a = name; acb.checked = aSet.has(name); acb.onchange = () => { if (acb.checked) cb.checked = true; };
+    const atx = document.createElement("span"); atx.textContent = tr("advChk"); advL.append(acb, atx);
+
+    const renBtn = document.createElement("button"); renBtn.type = "button"; renBtn.className = "mini-act"; renBtn.textContent = tr("editBtn"); renBtn.onclick = () => { editingCatPlant = name; renderCat(); };
+    const delMarkLbl = document.createElement("label"); delMarkLbl.className = "del-chk-wrap";
+    const delChk = document.createElement("input"); delChk.type = "checkbox"; delChk.className = "del-chk-in"; delChk.checked = isMarkedDel;
+    delChk.onchange = () => {
+      if (delChk.checked) { delMarkedSet.add(name); msgTxt.textContent = "«" + name + "»" + tr("markedDelPrefix"); }
+      else { delMarkedSet.delete(name); msgTxt.textContent = ""; }
+      renderCat();
+    };
+    const delTxt = document.createElement("span"); delTxt.textContent = tr("delChk"); delMarkLbl.append(delChk, delTxt);
+    rightGrp.append(advL, renBtn, delMarkLbl); row.append(leftGrp, rightGrp); catList.appendChild(row);
+  });
+}
+
+addBtn.onclick = () => {
+  const n = newIn.value.trim(); if (!n) return;
+  const p = getP(), found = p.find(x => x.toLowerCase() === n.toLowerCase()) || n;
+  if (!p.includes(found)) { p.push(found); setP(p); }
+  const u = getU(cur); if (!u.owned.includes(found)) { u.owned.push(found); setU(cur, u); }
+  newIn.value = ""; renderCat(); msgTxt.textContent = "«" + found + "»" + tr("addedSuffix");
+};
+
+saveBtn.onclick = () => {
+  if (listCollapsed.cat) { openTab("sel"); return; }
+  const owned = [...catList.querySelectorAll('input[data-o]:checked')].map(x => x.dataset.o);
+  const adv = [...catList.querySelectorAll('input[data-a]:checked')].map(x => x.dataset.a).filter(x => owned.includes(x));
+  setU(cur, { owned, adv }); openTab("sel");
+};
+
+stepDelBtn.onclick = () => {
+  const markedList = [...delMarkedSet];
+  if (!markedList.length) { msgTxt.textContent = tr("needMarkDel"); return; }
+  const targetName = markedList[0]; delMarkedSet.delete(targetName);
+  const nu = getU(cur); nu.owned = (nu.owned || []).filter(x => x !== targetName); nu.adv = (nu.adv || []).filter(x => x !== targetName); setU(cur, nu);
+  setP(getP().filter(x => x !== targetName));
+  msgTxt.textContent = "«" + targetName + "»" + tr("stepDeletedSuffix"); renderCat();
+};
+
+clearAllBtn.onclick = () => { delMarkedSet.clear(); setU(cur, { owned: [], adv: [] }); renderCat(); msgTxt.textContent = tr("clearedAllMsg"); };
+
+bindListCollapse("toggleSelListBtn", "selList", "sel", renderSel);
+bindListCollapse("toggleCatListBtn", "catList", "cat", renderCat);
+bindListCollapse("toggleChatListBtn", "postsList", "chat", renderChat);
+bindListCollapse("toggleQaListBtn", "qaList", "qa", renderQa);
+
+lockToLogin();
+</script>
+</body>
+</html>
