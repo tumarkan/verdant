@@ -12,8 +12,12 @@
     html,body{min-height:100vh;background:var(--bg);color:var(--td);font-family:system-ui,-apple-system,sans-serif;overflow-wrap:break-word}
     .wrap{max-width:440px;margin:0 auto;padding:20px 16px 36px;overflow-wrap:break-word}
     .lang-wrap{position:relative;display:flex;flex-direction:column;align-items:center;margin-bottom:12px}
-    .lang-trig{display:inline-flex;align-items:center;gap:6px;padding:7px 14px;border-radius:10px;border:1px solid var(--ln);background:var(--ib);color:var(--td);font-size:12.5px;font-weight:700;cursor:pointer}
+    .lang-trig{display:inline-flex;align-items:center;gap:8px;padding:7px 12px;border-radius:11px;border:1px solid var(--ln);background:var(--ib);color:var(--td);font-size:12.5px;font-weight:700;cursor:pointer}
     .lang-trig:hover{border-color:var(--g)}
+    .burger-2{display:inline-flex;flex-direction:column;justify-content:center;gap:4px;width:15px;height:14px;flex-shrink:0}
+    .burger-2 span{display:block;width:15px;height:2px;border-radius:2px;background:var(--g)}
+    .lang-trig-lbl{white-space:nowrap}
+    .dots-3{font-size:15px;line-height:1;font-weight:800;color:var(--g);padding-left:2px}
     .lang-menu{display:none;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:8px;padding:8px;border-radius:12px;border:1px solid var(--ln);background:var(--ib);box-shadow:0 4px 14px rgba(22,38,28,.08)}
     .lang-menu.open{display:flex}
     .lang-btn{padding:6px 10px;border-radius:9px;border:1px solid var(--ln);background:#fff;color:var(--td);font-size:11.5px;font-weight:700;cursor:pointer;white-space:nowrap}
@@ -137,7 +141,9 @@
 <div class="wrap">
   <div class="lang-wrap" id="loginLangWrap">
     <button class="lang-trig" data-lang-trig type="button" aria-expanded="false">
-      <span class="lang-trig-lbl">Тил ...</span>
+      <span class="burger-2" aria-hidden="true"><span></span><span></span></span>
+      <span class="lang-trig-lbl">Тил</span>
+      <span class="dots-3" aria-hidden="true">⋮</span>
     </button>
     <div class="lang-menu" id="loginLangMenu" role="group" aria-label="Language">
       <button class="lang-btn on" data-lang="ky" type="button">Кыргызча</button>
@@ -235,7 +241,9 @@
 
     <div class="lang-wrap" id="appLangWrap">
       <button class="lang-trig" data-lang-trig type="button" aria-expanded="false">
-        <span class="lang-trig-lbl">Тил ...</span>
+        <span class="burger-2" aria-hidden="true"><span></span><span></span></span>
+        <span class="lang-trig-lbl">Тил</span>
+        <span class="dots-3" aria-hidden="true">⋮</span>
       </button>
       <div class="lang-menu" id="appLangMenu" role="group" aria-label="Language">
         <button class="lang-btn on" data-lang="ky" type="button">Кыргызча</button>
@@ -475,7 +483,7 @@ const POS_OPTIONS_BY_LANG = {
 
 const I18N = {
   ky: {
-    langTrig: "Тил ...",
+    langTrig: "Тил",
     sub: "Өсүмдүктөр жөнүндө баарлашуу", orReg: "же толук катталуу", regTitle: "Милдеттүү катталуу аянты",
     regNote: "Кирүү үчүн төмөнкү бардык талааларды толук жазыңыз: аты-жөнү, телефон номери, электрондук почта жана жашаган область.",
     lblFullName: "Аты жана фамилиясы", phFullName: "Мисалы: Айгүл Токтосунова", lblPhone: "Телефон номери", phPhone: "Мисалы: +996 700 123 456",
@@ -530,7 +538,7 @@ const I18N = {
     emptyPlantNameErr: "Гүлдүн атын бош калтырбаңыз."
   },
   ru: {
-    langTrig: "Язык ...",
+    langTrig: "Язык",
     sub: "Общение о комнатных растениях", orReg: "или полная регистрация", regTitle: "Обязательная регистрация",
     regNote: "Для входа заполните все обязательные поля: имя и фамилию, номер телефона, электронную почту и область проживания.",
     lblFullName: "Имя и фамилия", phFullName: "Например: Айгуль Токтосунова", lblPhone: "Номер телефона", phPhone: "Например: +996 700 123 456",
@@ -585,7 +593,7 @@ const I18N = {
     emptyPlantNameErr: "Название растения не может быть пустым."
   },
   uz: {
-    langTrig: "Til ...",
+    langTrig: "Til",
     sub: "Oʻsimliklar haqida suhbat", orReg: "yoki toʻliq roʻyxatdan oʻtish", regTitle: "Majburiy roʻyxatdan oʻtish maydoni",
     regNote: "Kirish uchun barcha majburiy maydonlarni toʻldiring: ism-familiya, telefon raqami, elektron pochta va yashash viloyati.",
     lblFullName: "Ism va familiya", phFullName: "Masalan: Oygul Toʻxtasinova", lblPhone: "Telefon raqami", phPhone: "Masalan: +996 700 123 456",
@@ -640,7 +648,7 @@ const I18N = {
     emptyPlantNameErr: "Gul nomini boʻsh qoldirmang."
   },
   kk: {
-    langTrig: "Тіл ...",
+    langTrig: "Тіл",
     sub: "Өсімдіктер туралы әңгіме", orReg: "немесе толық тіркелу", regTitle: "Міндетті тіркелу өрісі",
     regNote: "Кіру үшін төмендегі барлық өрісті толтырыңыз: аты-жөні, телефон нөмірі, электрондық пошта және тұратын облысы.",
     lblFullName: "Аты және тегі", phFullName: "Мысалы: Айгүл Тоқтасынова", lblPhone: "Телефон нөмірі", phPhone: "Мысалы: +996 700 123 456",
@@ -664,7 +672,7 @@ const I18N = {
     lblProfRegion: "Тұратын облыс *:", lblProfAv: "Аватар (телефоннан сурет немесе сілтеме):", phProfAvUrl: "Немесе аватар сілтемесі (URL)...",
     saveProfBtn: "Профильді сақтау", clearAvBtn: "Аватарды өшіру", backBtn: "Артқа қайту",
     lblDetailPhoto: "Бұл гүлдің жеке суретін қою / ауыстыру:", phDetailPhotoUrl: "Немесе сурет сілтемесін (URL) қойыңыз...",
-    savePhotoBtn: "Суретті сақтау", resetPhotoBtn: "Бастапқыға қайтару",
+    savePhotoBtn: "Суретті сақтау", resetPhotoBtn: "Бастапкыға кайтар",
     errFullName: "Аты мен тегіңізді толық жазыңыз (мысалы: Айгүл Тоқтасынова).",
     errPhone: "Телефон нөмірін дұрыс енгізіңіз (кемінде 9 сан).",
     errEmail: "Жарамды электрондық пошта енгізіңіз (мысалы: name@example.com).",
@@ -680,15 +688,15 @@ const I18N = {
     flowerPrefix: "Гүл:", statusDone: "Жауап бар", statusWait: "Жауап күтуде", bestBadge: "✓ Үздік жауап",
     bestBtnTitle: "Үздік жауап деп белгілеу", delItemBtn: "Өшіру", ansPlaceholder: "Жауап жазу...", ansBtn: "Жауап беру",
     defaultPlantTitle: "Гүл", defaultQaPlant: "Жалпы", defaultBioSuffix: " — үйде өсіруге ыңғайлы әдемі өсімдік.",
-    defaultTrait1Suffix: " өзіне тән пішінімен және түсімен ерекшеленеді", defaultTrait2: "Жарық пен суару режимі сақталса жақсы өседі",
+    defaultTrait1Suffix: " өзіне тән пішінімен және түсімен ерекшеленеді", defaultTrait2: "Жарық пен суару режимі сақталса жаксы өседі",
     emptyFollowers: "Жазылушылар тізімі әзірге бос.", followingBackBtn: "Жазылғанмын", followBtn: "Жазылу",
     needFollowerName: "Жазылушының атын жазыңыз.", followerExists: "Бұл адам тізімде бар.", followerAdded: " қосылды.", followerRemoved: " өшірілді.",
     needVidTopic: "Сілтеме қойғанда міндетті түрде тақырып жазыңыз (мыс: Хлорофитумды суару).",
     needPostContent: "Тақырып немесе мәтін жазыңыз, сурет немесе видео сілтеме қосыңыз.",
     imgTooBig: "Сурет тым үлкен; кішірек сурет немесе сілтеме қолданыңыз.", uploadedMsg: "Жүктелді.", postUpdatedMsg: "Пост жаңартылды.",
-    needQaText: "Сұрақ немесе тақырып жазыңыз.", qaSentMsg: "Сұрақ жіберілді.", photoFileSaved: "Телефондағы сурет сақталды.",
-    needPhotoUrl: "Сурет сілтемесін жазыңыз немесе файл тандаңыз.", photoUrlSaved: "Сурет сілтемесі сақталды.",
-    photoResetMsg: "Бастапқы көрініс қайтарылды.", addedSuffix: " қосылды.",
+    needQaText: "Сұрақ немесе тақырып жазыңыз.", qaSentMsg: "Сұрақ жіберілді.", photoFileSaved: "Телефондағы сурет сакталды.",
+    needPhotoUrl: "Сурет сілтемесін жазыңыз немесе файл тандаңыз.", photoUrlSaved: "Сурет сілтемесі сакталды.",
+    photoResetMsg: "Бастапкы көрініс кайтарылды.", addedSuffix: " косылды.",
     needMarkDel: "Алдымен өшіретін гүлдің жанындағы «Өшіру» құсбелгісін белгілеңіз.",
     markedDelPrefix: " өшіруге белгіленді. Растау үшін «Белгіленген гүлді бір-бірден өшіру» батырмасын басыңыз.",
     stepDeletedSuffix: " өшірілді.", clearedAllMsg: "Барлық гүл тазартылды.",
@@ -1686,4 +1694,4 @@ bindListCollapse("toggleQaListBtn", "qaList", "qa", renderQa);
 lockToLogin();
 </script>
 </body>
-</html>
+                                                                       </html>
