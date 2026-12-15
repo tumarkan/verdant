@@ -19,9 +19,9 @@
     .burger-btn:hover{border-color:var(--g)}
     .burger-2{display:inline-flex;flex-direction:column;justify-content:center;gap:4px;width:15px;height:14px}
     .burger-2 span{display:block;width:15px;height:2px;border-radius:2px;background:var(--g)}
-    .lang-menu{display:none;flex-wrap:wrap;gap:6px;justify-content:flex-end;margin-top:8px;padding:8px;border-radius:12px;border:1px solid var(--ln);background:var(--ib);box-shadow:0 4px 14px rgba(22,38,28,.08)}
+    .lang-menu{display:none;flex-direction:column;gap:5px;align-items:flex-end;margin-top:6px}
     .lang-menu.open{display:flex}
-    .lang-btn{padding:6px 10px;border-radius:9px;border:1px solid var(--ln);background:#fff;color:var(--td);font-size:11.5px;font-weight:700;cursor:pointer;white-space:nowrap}
+    .lang-btn{width:118px;padding:7px 12px;border-radius:10px;border:1px solid var(--ln);background:#fff;color:var(--td);font-size:12px;font-weight:800;letter-spacing:0.6px;cursor:pointer;text-align:center}
     .lang-btn.on{background:var(--g);color:#fff;border-color:var(--g)}
     .hdr{text-align:center;margin-bottom:16px}
     .title{font-family:'Alex Brush',cursive;font-size:48px;color:var(--g);line-height:1}
@@ -150,10 +150,9 @@
       </button>
     </div>
     <div class="lang-menu" id="loginLangMenu" role="group" aria-label="Language">
-      <button class="lang-btn on" data-lang="ky" type="button">Кыргызча</button>
-      <button class="lang-btn" data-lang="ru" type="button">Русский</button>
-      <button class="lang-btn" data-lang="uz" type="button">Oʻzbekcha</button>
-      <button class="lang-btn" data-lang="kk" type="button">Қазақша</button>
+      <button class="lang-btn on" data-lang="ky" type="button">KG</button>
+      <button class="lang-btn" data-lang="ru" type="button">RU</button>
+      <button class="lang-btn" data-lang="uz" type="button">UZ</button>
     </div>
   </div>
 
@@ -253,10 +252,9 @@
         </button>
       </div>
       <div class="lang-menu" id="appLangMenu" role="group" aria-label="Language">
-        <button class="lang-btn on" data-lang="ky" type="button">Кыргызча</button>
-        <button class="lang-btn" data-lang="ru" type="button">Русский</button>
-        <button class="lang-btn" data-lang="uz" type="button">Oʻzbekcha</button>
-        <button class="lang-btn" data-lang="kk" type="button">Қазақша</button>
+        <button class="lang-btn on" data-lang="ky" type="button">KG</button>
+        <button class="lang-btn" data-lang="ru" type="button">RU</button>
+        <button class="lang-btn" data-lang="uz" type="button">UZ</button>
       </div>
     </div>
 
@@ -466,26 +464,13 @@ const REGIONS_BY_LANG = {
     ["Нарын облусу", "Norin viloyati"],
     ["Талас облусу", "Talas viloyati"],
     ["Баткен облусу", "Botken viloyati"]
-  ],
-  kk: [
-    ["", "-- Облысты таңдаңыз --"],
-    ["Бишкек ш.", "Бішкек қ."],
-    ["Чүй облусу", "Шу облысы"],
-    ["Ош ш.", "Ош қ."],
-    ["Ош облусу", "Ош облысы"],
-    ["Ысык-Көл облусу", "Ыстықкөл облысы"],
-    ["Жалал-Абад облусу", "Жалалабад облысы"],
-    ["Нарын облусу", "Нарын облысы"],
-    ["Талас облусу", "Талас облысы"],
-    ["Баткен облусу", "Баткен облысы"]
   ]
 };
 
 const POS_OPTIONS_BY_LANG = {
   ky: [["center","Ортосуна"],["left","Сол жагына"],["right","Оң жагына"]],
   ru: [["center","По центру"],["left","По левому краю"],["right","По правому краю"]],
-  uz: [["center","Markazga"],["left","Chapga"],["right","Oʻngga"]],
-  kk: [["center","Ортасына"],["left","Сол жаққа"],["right","Оң жаққа"]]
+  uz: [["center","Markazga"],["left","Chapga"],["right","Oʻngga"]]
 };
 
 const I18N = {
@@ -653,61 +638,6 @@ const I18N = {
     markedDelPrefix: " oʻchirish uchun belgilandi. Tasdiqlash uchun «Belgilangan gulni bittalab oʻchirish» tugmasini bosing.",
     stepDeletedSuffix: " oʻchirildi.", clearedAllMsg: "Barcha gullar tozalandi.",
     emptyPlantNameErr: "Gul nomini boʻsh qoldirmang."
-  },
-  kk: {
-    langTrig: "Тіл",
-    sub: "Өсімдіктер туралы әңгіме", orReg: "немесе толық тіркелу", regTitle: "Міндетті тіркелу өрісі",
-    regNote: "Кіру үшін төмендегі барлық өрісті толтырыңыз: аты-жөні, телефон нөмірі, электрондық пошта және тұратын облысы.",
-    lblFullName: "Аты және тегі", phFullName: "Мысалы: Айгүл Тоқтасынова", lblPhone: "Телефон нөмірі", phPhone: "Мысалы: +996 700 123 456",
-    lblEmail: "Электрондық пошта", phEmail: "Мысалы: name@example.com", lblRegion: "Тұратын облыс", lblPass: "Құпия сөз", phPass: "Кемінде 4 таңба",
-    show: "Көру", hide: "Жасыру", openBtn: "Тіркелу және ашу", logoutBtn: "Шығу",
-    tSel: "Белгіленгендер", tCat: "Каталог", tChat: "Әңгіме", tQa: "Сұрақ-жауап",
-    selBar: "Белгіленген гүлдер", catBar: "Каталог тізімі", openList: "Ашу", closeList: "Жабу",
-    listClosed: "Тізім жабылды. Ашу үшін «Ашу» батырмасын басыңыз.", emptySel: "Белгіленген гүлдер жоқ.",
-    tagAdv: "Кеңес керек", okHave: "Бар", phNewPlant: "Жаңа гүл...", addBtn: "+ Қосу", advChk: "Кеңес",
-    editBtn: "Өңдеу", delChk: "Өшіру", saveBtn: "Белгіленгендерді сақтау", stepDelBtn: "Белгіленген гүлді бір-бірден өшіру",
-    clearAllBtn: "Барлық гүлді жоқ деп өшіру", chatBoxTitle: "Пост жүктеу (суретті немесе суретсіз мәтін)",
-    phPostPlant: "Тақырып / Гүл атауы (мыс: Хлорофитум)", phPostPara: "Абзац / Пост мәтіні...", lblPostPos: "Мәтінді туралау:",
-    lblPostImg: "Сурет таңдау (міндетті емес):", phPostImgUrl: "Немесе сурет сілтемесі (URL)...",
-    lblPostVid: "Видео сілтемесі және тақырыбы (сілтеме қойғанда тақырып міндетті):", phPostVidUrl: "Видео сілтемесі (URL)...",
-    phPostVidTitle: "Тақырыбы (мыс: Хлорофитумды суару)...", pubPostBtn: "Жүктеу", phChatSearch: "Тақырып, мәтін немесе гүл бойынша іздеу...",
-    resetBtn: "Тазалау", fltAll: "Барлығы", fltVid: "▶ Видео барлар", chatListLbl: "Посттар тізімі",
-    qaBoxTitle: "Жаңа сұрақ қою", phQaPlant: "Қай гүл туралы (мыс: Алоказия Сабрина)...", phQaQuestion: "Сұрағыңызды немесе тақырыбыңызды жазыңыз...",
-    pubQaBtn: "Сұрақ жіберу", phQaSearch: "Сұрақ, гүл немесе жауап бойынша іздеу...", qaFltWait: "Жауап күтуде", qaListLbl: "Сұрақ-жауап тізімі",
-    folMgrBtn: "Жазылушыларды басқару", folBoxTitle: "Жазылушылар және жазылымдар", phFollower: "Аты немесе аккаунты (мыс: Айгүл)...",
-    lblProfName: "Аты және тегі *:", lblProfPhone: "Телефон нөмірі *:", lblProfEmail: "Электрондық пошта *:",
-    lblProfRegion: "Тұратын облыс *:", lblProfAv: "Аватар (телефоннан сурет немесе сілтеме):", phProfAvUrl: "Немесе аватар сілтемесі (URL)...",
-    saveProfBtn: "Профильді сақтау", clearAvBtn: "Аватарды өшіру", backBtn: "Артқа қайту",
-    lblDetailPhoto: "Бұл гүлдің жеке суретін қою / ауыстыру:", phDetailPhotoUrl: "Немесе сурет сілтемесін (URL) қойыңыз...",
-    savePhotoBtn: "Суретті сақтау", resetPhotoBtn: "Бастапкыға кайтар",
-    errFullName: "Аты мен тегіңізді толық жазыңыз (мысалы: Айгүл Тоқтасынова).",
-    errPhone: "Телефон нөмірін дұрыс енгізіңіз (кемінде 9 сан).",
-    errEmail: "Жарамды электрондық пошта енгізіңіз (мысалы: name@example.com).",
-    errRegion: "Тұратын облысыңызды таңдаңыз.", errPassLen: "Құпия сөз кемінде 4 таңбадан тұруы керек.",
-    errWrongPass: "Бұл электрондық пошта бұрын тіркелген, бірақ құпия сөз қате.",
-    errSave: "Деректерді сақтау кезінде қате шықты. Қайта көріңіз.",
-    followersSuffix: "жазылушы", followingSuffix: "жазылым", loginsSuffix: "кіру",
-    profSubFallback: "Профильді көру / өзгерту", profSaved: "Барлық тіркеу деректері сақталды.", avCleared: "Аватар өшірілді.",
-    emptyPosts: "Әзірге жүктелген посттар жоқ.", noSearchPosts: "Іздеу бойынша пост немесе видео табылмады.",
-    emptyQa: "Әзірге сұрақтар жоқ. Алғашқы сұрақты қойыңыз!", noSearchQa: "Сәйкес сұрақтар табылмады.",
-    delPostBtn: "Постты өшіру", saveShort: "Сақтау", cancelShort: "Бас тарту", copyLinkBtn: "Сілтемені көшіру",
-    linkCopiedMsg: "Видео сілтемесі көшірілді.", topicPrefix: "Тақырып: ", cmtPlaceholder: "Пікір жазу...", sendBtn: "Жіберу",
-    flowerPrefix: "Гүл:", statusDone: "Жауап бар", statusWait: "Жауап күтуде", bestBadge: "✓ Үздік жауап",
-    bestBtnTitle: "Үздік жауап деп белгілеу", delItemBtn: "Өшіру", ansPlaceholder: "Жауап жазу...", ansBtn: "Жауап беру",
-    defaultPlantTitle: "Гүл", defaultQaPlant: "Жалпы", defaultBioSuffix: " — үйде өсіруге ыңғайлы әдемі өсімдік.",
-    defaultTrait1Suffix: " өзіне тән пішінімен және түсімен ерекшеленеді", defaultTrait2: "Жарық пен суару режимі сақталса жаксы өседі",
-    emptyFollowers: "Жазылушылар тізімі әзірге бос.", followingBackBtn: "Жазылғанмын", followBtn: "Жазылу",
-    needFollowerName: "Жазылушының атын жазыңыз.", followerExists: "Бұл адам тізімде бар.", followerAdded: " қосылды.", followerRemoved: " өшірілді.",
-    needVidTopic: "Сілтеме қойғанда міндетті түрде тақырып жазыңыз (мыс: Хлорофитумды суару).",
-    needPostContent: "Тақырып немесе мәтін жазыңыз, сурет немесе видео сілтеме қосыңыз.",
-    imgTooBig: "Сурет тым үлкен; кішірек сурет немесе сілтеме қолданыңыз.", uploadedMsg: "Жүктелді.", postUpdatedMsg: "Пост жаңартылды.",
-    needQaText: "Сұрақ немесе тақырып жазыңыз.", qaSentMsg: "Сұрақ жіберілді.", photoFileSaved: "Телефондағы сурет сакталды.",
-    needPhotoUrl: "Сурет сілтемесін жазыңыз немесе файл тандаңыз.", photoUrlSaved: "Сурет сілтемесі сакталды.",
-    photoResetMsg: "Бастапкы көрініс кайтарылды.", addedSuffix: " косылды.",
-    needMarkDel: "Алдымен өшіретін гүлдің жанындағы «Өшіру» құсбелгісін белгілеңіз.",
-    markedDelPrefix: " өшіруге белгіленді. Растау үшін «Белгіленген гүлді бір-бірден өшіру» батырмасын басыңыз.",
-    stepDeletedSuffix: " өшірілді.", clearedAllMsg: "Барлық гүл тазартылды.",
-    emptyPlantNameErr: "Гүл атауын бос қалдырмаңыз."
   }
 };
 
@@ -1701,4 +1631,4 @@ bindListCollapse("toggleQaListBtn", "qaList", "qa", renderQa);
 lockToLogin();
 </script>
 </body>
-</html>
+  </html>
