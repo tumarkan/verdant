@@ -510,8 +510,7 @@ const I18N = {
     photoResetMsg: "Баштапкы көрүнүш кайтарылды.", addedSuffix: " кошулду.",
     needMarkDel: "Адегенде өчүрө турган гүлдүн жанындагы «Өчүрүү» галочкасын белгилеңиз.",
     markedDelPrefix: " өчүрүүгө белгиленди. Тастыктоо үчүн «Белгиленген гүлдү бирден өчүрүү» баскычын басыңыз.",
-    stepDeletedSuffix: " тастыкталып өчүрүлдү.", clearedAllMsg: "Бардык гүлдөр жок деп өчүрүлдү.",
-    emptyPlantNameErr: "Гүлдүн атын бош калтырбаңыз."
+    stepDeletedSuffix: " тастыкталып өчүрүлдү.", clearedAllMsg: "Бардык гүлдөр жок деп өчүрүлдү."
   },
   ru: {
     langTrig: "Язык",
@@ -565,8 +564,7 @@ const I18N = {
     photoResetMsg: "Исходное изображение восстановлено.", addedSuffix: " добавлено.",
     needMarkDel: "Сначала отметьте галочку «Удалить» у нужного растения.",
     markedDelPrefix: " отмечено для удаления. Для подтверждения нажмите «Удалить отмеченное растение по одному».",
-    stepDeletedSuffix: " удалено.", clearedAllMsg: "Все выбранные растения очищены.",
-    emptyPlantNameErr: "Название растения не может быть пустым."
+    stepDeletedSuffix: " удалено.", clearedAllMsg: "Все выбранные растения очищены."
   },
   uz: {
     langTrig: "Til",
@@ -620,8 +618,7 @@ const I18N = {
     photoResetMsg: "Dastlabki koʻrinish tiklandi.", addedSuffix: " qoʻshildi.",
     needMarkDel: "Avval oʻchirmoqchi boʻlgan gul yonidagi «Oʻchirish» katagini belgilang.",
     markedDelPrefix: " oʻchirish uchun belgilandi. Tasdiqlash uchun «Belgilangan gulni bittalab oʻchirish» tugmasini bosing.",
-    stepDeletedSuffix: " oʻchirildi.", clearedAllMsg: "Barcha gullar tozalandi.",
-    emptyPlantNameErr: "Gul nomini boʻsh qoldirmang."
+    stepDeletedSuffix: " oʻchirildi.", clearedAllMsg: "Barcha gullar tozalandi."
   }
 };
 
@@ -652,7 +649,7 @@ function makeUniqueSvg(name) {
 const K_P = "vd_plants_v3", K_U = "vd_users_v3", K_PH = "vd_photos_v3", K_C = "vd_chat_v1", K_A = "vd_auth_v1", K_PR = "vd_profiles_v1", K_L = "vd_login_views_v1", K_Q = "vd_qa_v1", K_F = "vd_follows_v1", K_LNG = "vd_lang_v1";
 let curLang = "ky";
 let langMenuOpen = false;
-let cur = "", prevTab = "sel", curDetailPlant = "", draftImg = "", draftAv = "", editingPostId = null, editingQaId = null, editingCatPlant = "", chatFilterMode = "all", chatSearchQuery = "", qaFilterMode = "all", qaSearchQuery = "";
+let cur = "", prevTab = "sel", curDetailPlant = "", draftImg = "", draftAv = "", editingPostId = null, editingQaId = null, chatFilterMode = "all", chatSearchQuery = "", qaFilterMode = "all", qaSearchQuery = "";
 let delMarkedSet = new Set();
 let listCollapsed = { sel: false, cat: false, chat: false, qa: false };
 
@@ -1021,7 +1018,6 @@ function lockToLogin() {
   errTxt.textContent = "";
   editingPostId = null;
   editingQaId = null;
-  editingCatPlant = "";
   delMarkedSet.clear();
   appSec.style.display = "none";
   brandHdr.style.display = "block";
@@ -1524,24 +1520,6 @@ function renderSel() {
   });
 }
 
-function renamePlantEverywhere(oldName, newName) {
-  const trimmed = newName.trim(); if (!trimmed || trimmed === oldName) return false;
-  const plants = getP(), idx = plants.indexOf(oldName);
-  if (idx >= 0) { const dupIdx = plants.findIndex((x, i) => i !== idx && x.toLowerCase() === trimmed.toLowerCase()); if (dupIdx >= 0) plants.splice(idx, 1); else plants[idx] = trimmed; setP(plants); }
-  const allU = getAllU();
-  Object.keys(allU).forEach(accK => {
-    const rec = allU[accK] || { owned: [], adv: [] };
-    rec.owned = [...new Set((rec.owned || []).map(x => x === oldName ? trimmed : x))];
-    rec.adv = [...new Set((rec.adv || []).map(x => x === oldName ? trimmed : x))].filter(x => rec.owned.includes(x));
-    allU[accK] = rec;
-  });
-  writeStore(K_U, allU);
-  const photos = getPhotos();
-  if (photos[oldName]) { if (!photos[trimmed]) photos[trimmed] = photos[oldName]; delete photos[oldName]; writeStore(K_PH, photos); }
-  if (delMarkedSet.has(oldName)) { delMarkedSet.delete(oldName); delMarkedSet.add(trimmed); }
-  return true;
-}
-
 function renderCat() {
   const tBtn = document.getElementById("toggleCatListBtn");
   if (tBtn) tBtn.textContent = listCollapsed.cat ? tr("openList") : tr("closeList");
@@ -1552,23 +1530,13 @@ function renderCat() {
     const isMarkedDel = delMarkedSet.has(name), row = document.createElement("div"); row.className = "row" + (isMarkedDel ? " mark-del" : "");
     const leftGrp = document.createElement("div"); leftGrp.className = "left-grp";
     const cb = document.createElement("input"); cb.type = "checkbox"; cb.className = "chk-in"; cb.dataset.o = name; cb.checked = oSet.has(name);
-
-    if (editingCatPlant === name) {
-      const editIn = document.createElement("input"); editIn.className = "in"; editIn.type = "text"; editIn.value = name; editIn.style.padding = "6px 8px"; editIn.style.fontSize = "13px";
-      const saveRenBtn = document.createElement("button"); saveRenBtn.type = "button"; saveRenBtn.className = "sm"; saveRenBtn.style.padding = "5px 8px"; saveRenBtn.textContent = tr("saveShort");
-      const cancelRenBtn = document.createElement("button"); cancelRenBtn.type = "button"; cancelRenBtn.className = "mini-act"; cancelRenBtn.textContent = "✕"; cancelRenBtn.onclick = () => { editingCatPlant = ""; renderCat(); };
-      const applyRen = () => { const nextVal = editIn.value.trim(); if (!nextVal) { msgTxt.textContent = tr("emptyPlantNameErr"); return; } if (nextVal !== name) { renamePlantEverywhere(name, nextVal); msgTxt.textContent = "«" + name + "» -> «" + nextVal + "»"; } editingCatPlant = ""; renderCat(); };
-      saveRenBtn.onclick = applyRen; editIn.onkeydown = e => { if (e.key === "Enter") { e.preventDefault(); applyRen(); } };
-      leftGrp.append(cb, editIn, saveRenBtn, cancelRenBtn); row.appendChild(leftGrp); catList.appendChild(row); return;
-    }
-
     const b = document.createElement("button"); b.type = "button"; b.className = "p-btn"; b.textContent = name; b.onclick = () => openPlantDetail(name); leftGrp.append(cb, b);
+
     const rightGrp = document.createElement("div"); rightGrp.className = "row-right";
     const advL = document.createElement("label"); advL.className = "adv"; advL.htmlFor = "a" + i;
     const acb = document.createElement("input"); acb.type = "checkbox"; acb.id = "a" + i; acb.dataset.a = name; acb.checked = aSet.has(name); acb.onchange = () => { if (acb.checked) cb.checked = true; };
     const atx = document.createElement("span"); atx.textContent = tr("advChk"); advL.append(acb, atx);
 
-    const renBtn = document.createElement("button"); renBtn.type = "button"; renBtn.className = "mini-act"; renBtn.textContent = tr("editBtn"); renBtn.onclick = () => { editingCatPlant = name; renderCat(); };
     const delMarkLbl = document.createElement("label"); delMarkLbl.className = "del-chk-wrap";
     const delChk = document.createElement("input"); delChk.type = "checkbox"; delChk.className = "del-chk-in"; delChk.checked = isMarkedDel;
     delChk.onchange = () => {
@@ -1577,7 +1545,7 @@ function renderCat() {
       renderCat();
     };
     const delTxt = document.createElement("span"); delTxt.textContent = tr("delChk"); delMarkLbl.append(delChk, delTxt);
-    rightGrp.append(advL, renBtn, delMarkLbl); row.append(leftGrp, rightGrp); catList.appendChild(row);
+    rightGrp.append(advL, delMarkLbl); row.append(leftGrp, rightGrp); catList.appendChild(row);
   });
 }
 
