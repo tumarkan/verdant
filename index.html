@@ -21,20 +21,26 @@
     .ig{background:var(--ib);color:var(--g);border:1px solid var(--ll)}
     .or{display:flex;align-items:center;gap:10px;margin:15px 0;font-size:12px;color:var(--tm)}
     .or::before,.or::after{content:"";flex:1;height:1px;background:var(--ln)}
+    .reg-card{border:1px solid var(--ln);border-radius:14px;padding:14px;background:var(--ib);margin-bottom:10px}
+    .reg-title{font-size:15px;font-weight:700;color:var(--g);margin-bottom:4px}
+    .reg-note{font-size:12px;color:var(--tm);margin-bottom:10px;line-height:1.4}
+    .fld-grp{display:flex;flex-direction:column;gap:4px}
+    .fld-lbl{font-size:12px;font-weight:700;color:var(--td)}
+    .req-star{color:#a61b1b}
     .form,.list,.stack{display:flex;flex-direction:column;gap:10px}
     .in-box{position:relative}
-    .in{width:100%;padding:12px;border-radius:11px;border:1px solid var(--ln);background:var(--ib);color:var(--td);font-size:14px;outline:none}
+    .in{width:100%;padding:11px 12px;border-radius:11px;border:1px solid var(--ln);background:#fff;color:var(--td);font-size:13.5px;outline:none}
+    .in:focus{border-color:var(--g)}
     .ta{width:100%;padding:10px 12px;border-radius:11px;border:1px solid var(--ln);background:var(--ib);color:var(--td);font-size:13px;outline:none;resize:vertical;min-height:66px;font-family:inherit;line-height:1.45}
     .toggle{position:absolute;right:10px;top:50%;transform:translateY(-50%);background:none;border:none;color:var(--tm);font-size:12px;font-weight:600;cursor:pointer}
     .btn{width:100%;padding:12px;border:none;border-radius:11px;background:var(--g);color:#fff;font-size:14px;font-weight:600;cursor:pointer}
     .btn:hover{background:var(--gh)}
     .btn-out{width:100%;padding:11px;border-radius:11px;border:1px solid var(--g);background:transparent;color:var(--g);font-size:13px;font-weight:600;cursor:pointer}
     .btn-del{width:100%;padding:11px;border-radius:11px;border:1px solid #a61b1b;background:transparent;color:#a61b1b;font-size:13px;font-weight:600;cursor:pointer}
-    .mini-del{padding:4px 7px;border-radius:8px;border:1px solid #a61b1b;background:transparent;color:#a61b1b;font-size:11px;font-weight:600;cursor:pointer;white-space:nowrap}
     .mini-act{padding:3px 7px;border-radius:7px;border:1px solid var(--ln);background:var(--ib);color:var(--td);font-size:11px;font-weight:600;cursor:pointer;white-space:nowrap}
     .mini-act.on{background:var(--g);color:#fff;border-color:var(--g)}
     .mini-act.del{border-color:#e0b4b4;color:#a61b1b}
-    .err{display:none;color:#a61b1b;font-size:13px}
+    .err{display:none;color:#a61b1b;background:#fdf2f2;border:1px solid #e5b3b3;border-radius:9px;padding:8px 10px;font-size:12.5px;font-weight:600;line-height:1.4}
     .top{display:flex;justify-content:space-between;align-items:center;gap:8px;padding-bottom:12px;border-bottom:1px solid var(--ln);margin-bottom:14px}
     .owner-trigger{display:flex;align-items:center;gap:10px;min-width:0;flex:1;background:none;border:none;padding:4px 6px 4px 0;border-radius:12px;text-align:left;cursor:pointer;color:var(--td)}
     .owner-trigger:hover .acc{color:var(--gh)}
@@ -123,7 +129,7 @@
 </head>
 <body>
 <div class="wrap">
-  <!-- [СЕКЦИЯ 2: БАШ БЕТИ ЖАНА КИРҮҮ (HTML)] -->
+  <!-- [СЕКЦИЯ 2: БАШ БЕТИ ЖАНА МИЛДЕТТҮҮ КАТТАЛУУ (HTML)] -->
   <header class="hdr" id="brandHdr">
     <svg width="70" height="70" viewBox="0 0 100 100" fill="none">
       <path d="M49 84C30 73 16 53 18 24C37 26 49 43 49 84Z" fill="#4A9663"/>
@@ -140,22 +146,62 @@
       <a class="fb" href="https://www.facebook.com/" target="_blank" rel="noopener">Facebook</a>
       <a class="ig" href="https://www.instagram.com/" target="_blank" rel="noopener">Instagram</a>
     </div>
-    <div class="or">же</div>
-    <div class="form" id="loginForm">
-      <input class="in" id="accIn" type="text" placeholder="Почта же телефон" autocomplete="off" />
-      <div class="in-box">
-        <input class="in" id="passIn" type="password" placeholder="Сыр сөз" autocomplete="new-password" style="padding-right:64px" />
-        <button class="toggle" id="togBtn" type="button">Көрүү</button>
+    <div class="or">же толук катталуу</div>
+
+    <div class="reg-card">
+      <div class="reg-title">Милдеттүү катталуу аянты</div>
+      <div class="reg-note">Кирүү үчүн төмөнкү бардык талааларды толук жазыңыз: аты-жөнү, телефон номери, электрондук почта жана жашаган область.</div>
+
+      <div class="form" id="loginForm">
+        <div class="fld-grp">
+          <label class="fld-lbl" for="fullNameIn">Аты жана фамилиясы <span class="req-star">*</span></label>
+          <input class="in" id="fullNameIn" type="text" placeholder="Мисалы: Айгүл Токтосунова" autocomplete="name" required />
+        </div>
+
+        <div class="fld-grp">
+          <label class="fld-lbl" for="phoneIn">Телефон номери <span class="req-star">*</span></label>
+          <input class="in" id="phoneIn" type="tel" placeholder="Мисалы: +996 700 123 456" autocomplete="tel" required />
+        </div>
+
+        <div class="fld-grp">
+          <label class="fld-lbl" for="emailIn">Электрондук почта <span class="req-star">*</span></label>
+          <input class="in" id="emailIn" type="email" placeholder="Мисалы: name@example.com" autocomplete="email" required />
+        </div>
+
+        <div class="fld-grp">
+          <label class="fld-lbl" for="regionIn">Жашаган область <span class="req-star">*</span></label>
+          <select class="in" id="regionIn" required>
+            <option value="">-- Областты тандаңыз --</option>
+            <option value="Бишкек ш.">Бишкек ш.</option>
+            <option value="Чүй облусу">Чүй облусу</option>
+            <option value="Ош ш.">Ош ш.</option>
+            <option value="Ош облусу">Ош облусу</option>
+            <option value="Ысык-Көл облусу">Ысык-Көл облусу</option>
+            <option value="Жалал-Абад облусу">Жалал-Абад облусу</option>
+            <option value="Нарын облусу">Нарын облусу</option>
+            <option value="Талас облусу">Талас облусу</option>
+            <option value="Баткен облусу">Баткен облусу</option>
+          </select>
+        </div>
+
+        <div class="fld-grp">
+          <label class="fld-lbl" for="passIn">Сыр сөз <span class="req-star">*</span></label>
+          <div class="in-box">
+            <input class="in" id="passIn" type="password" placeholder="Кеминде 4 белги" autocomplete="new-password" style="padding-right:64px" required />
+            <button class="toggle" id="togBtn" type="button">Көрүү</button>
+          </div>
+        </div>
+
+        <p class="err" id="errTxt"></p>
+        <button class="btn" id="openBtn" type="button">Катталуу жана ачуу</button>
       </div>
-      <p class="err" id="errTxt">Почта/телефон жана сыр сөздү жазыңыз.</p>
-      <button class="btn" id="openBtn" type="button">Ачуу</button>
     </div>
   </section>
 
   <!-- [СЕКЦИЯ 3: НЕГИЗГИ ТИРКЕМЕ БӨЛҮМДӨРҮ (HTML)] -->
   <section id="appSec" style="display:none">
     <div class="top">
-      <button class="owner-trigger" id="ownerHeaderBtn" type="button" title="Профиль жана аты-жөнүн өзгөртүү">
+      <button class="owner-trigger" id="ownerHeaderBtn" type="button" title="Профиль жана маалыматтарды көрүү/өзгөртүү">
         <span class="av-sm" id="topAvBox"></span>
         <div class="acc-wrap">
           <div class="owner-title-row">
@@ -295,8 +341,29 @@
         </div>
 
         <div class="photo-tools">
-          <label class="photo-lbl">Аты-жөнүңүз (мис: Нишанова Т .):</label>
-          <input class="in" id="profNameIn" type="text" placeholder="Аты-жөнүңүздү жазыңыз..." style="padding:9px 10px;font-size:13px" />
+          <label class="photo-lbl">Аты жана фамилиясы *:</label>
+          <input class="in" id="profNameIn" type="text" placeholder="Аты жана фамилиясы..." style="padding:9px 10px;font-size:13px" />
+
+          <label class="photo-lbl">Телефон номери *:</label>
+          <input class="in" id="profPhoneIn" type="tel" placeholder="+996 700 123 456" style="padding:9px 10px;font-size:13px" />
+
+          <label class="photo-lbl">Электрондук почта *:</label>
+          <input class="in" id="profEmailIn" type="email" placeholder="name@example.com" style="padding:9px 10px;font-size:13px" />
+
+          <label class="photo-lbl">Жашаган область *:</label>
+          <select class="in" id="profRegionIn" style="padding:9px 10px;font-size:13px">
+            <option value="">-- Областты тандаңыз --</option>
+            <option value="Бишкек ш.">Бишкек ш.</option>
+            <option value="Чүй облусу">Чүй облусу</option>
+            <option value="Ош ш.">Ош ш.</option>
+            <option value="Ош облусу">Ош облусу</option>
+            <option value="Ысык-Көл облусу">Ысык-Көл облусу</option>
+            <option value="Жалал-Абад облусу">Жалал-Абад облусу</option>
+            <option value="Нарын облусу">Нарын облусу</option>
+            <option value="Талас облусу">Талас облусу</option>
+            <option value="Баткен облусу">Баткен облусу</option>
+          </select>
+
           <label class="photo-lbl">Аватар (телефондон сүрөт же шилтеме):</label>
           <input type="file" id="profAvFile" accept="image/*" style="font-size:12px" />
           <input class="in" id="profAvUrl" type="text" placeholder="Же аватардын шилтемеси (URL)..." style="padding:9px 10px;font-size:12.5px" />
@@ -480,7 +547,7 @@ function copyTextFallback(text) {
 function getProfile(accKey) {
   const k = (accKey || "").toLowerCase();
   const map = getAllProfiles();
-  return map[k] || { name: "", avatar: "" };
+  return map[k] || { name: "", phone: "", email: "", region: "", avatar: "" };
 }
 
 function getDisplayName(accKey) {
@@ -509,8 +576,11 @@ function fillAvatarEl(el, accKey, fallbackName) {
 
 const brandHdr = document.getElementById("brandHdr");
 const togBtn = document.getElementById("togBtn");
+const fullNameIn = document.getElementById("fullNameIn");
+const phoneIn = document.getElementById("phoneIn");
+const emailIn = document.getElementById("emailIn");
+const regionIn = document.getElementById("regionIn");
 const passIn = document.getElementById("passIn");
-const accIn = document.getElementById("accIn");
 const errTxt = document.getElementById("errTxt");
 const loginSec = document.getElementById("loginSec");
 const appSec = document.getElementById("appSec");
@@ -538,7 +608,8 @@ function refreshTopUser() {
   const dName = getDisplayName(cur);
   const lCnt = getUserLoginCount(cur);
   accLbl.textContent = dName;
-  accSubLbl.textContent = pr.name && pr.name.trim() ? cur : "Аты-жөнү жана аватарды өзгөртүү";
+  const metaParts = [pr.region, pr.phone, pr.email || cur].filter(Boolean);
+  accSubLbl.textContent = metaParts.length ? metaParts.join(" • ") : "Профилди көрүү / өзгөртүү";
   fillAvatarEl(topAvBox, cur, dName);
   topLoginEye.textContent = "👁 " + lCnt;
   if (profLoginEye) profLoginEye.textContent = "👁 " + lCnt + " кирүү";
@@ -548,7 +619,10 @@ function refreshTopUser() {
 function lockToLogin() {
   cur = "";
   draftAv = "";
-  accIn.value = "";
+  fullNameIn.value = "";
+  phoneIn.value = "";
+  emailIn.value = "";
+  regionIn.value = "";
   passIn.value = "";
   passIn.type = "password";
   togBtn.textContent = "Көрүү";
@@ -571,27 +645,79 @@ togBtn.onclick = () => {
   togBtn.textContent = h ? "Жашыруу" : "Көрүү";
 };
 
+function isValidEmail(val) {
+  return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val);
+}
+
+function hasValidPhone(val) {
+  const digits = val.replace(/\D/g, "");
+  return digits.length >= 9;
+}
+
+function showRegError(msg, focusEl) {
+  errTxt.textContent = msg;
+  errTxt.style.display = "block";
+  if (focusEl && typeof focusEl.focus === "function") focusEl.focus();
+}
+
 function doLogin() {
-  const v = accIn.value.trim();
-  const p = passIn.value.trim();
-  if (!v || !p) {
-    errTxt.textContent = "Почта/телефон жана сыр сөздү жазыңыз.";
-    errTxt.style.display = "block";
+  const fullName = fullNameIn.value.trim();
+  const phone = phoneIn.value.trim();
+  const email = emailIn.value.trim();
+  const region = regionIn.value.trim();
+  const pass = passIn.value.trim();
+
+  if (!fullName || fullName.split(/\s+/).length < 2) {
+    showRegError("Аты жана фамилияңызды толук жазыңыз (мисалы: Айгүл Токтосунова).", fullNameIn);
     return;
   }
+  if (!phone || !hasValidPhone(phone)) {
+    showRegError("Телефон номериңизди туура жана толук жазыңыз (кеминде 9 сан).", phoneIn);
+    return;
+  }
+  if (!email || !isValidEmail(email)) {
+    showRegError("Жарактуу электрондук почта дарегин жазыңыз (мисалы: name@example.com).", emailIn);
+    return;
+  }
+  if (!region) {
+    showRegError("Жашаган облусуңузду тандаңыз.", regionIn);
+    return;
+  }
+  if (!pass || pass.length < 4) {
+    showRegError("Сыр сөздү кеминде 4 белгиден турган кылып жазыңыз.", passIn);
+    return;
+  }
+
+  const emailKey = email.toLowerCase();
   const authMap = getAuthMap();
-  const key = v.toLowerCase();
-  if (authMap[key] && authMap[key] !== p) {
-    errTxt.textContent = "Бул аккаунт үчүн сыр сөз туура эмес.";
-    errTxt.style.display = "block";
+  const profilesMap = getAllProfiles();
+
+  if (authMap[emailKey] && authMap[emailKey] !== pass) {
+    showRegError("Бул электрондук почта мурда катталган, бирок сыр сөз туура эмес.", passIn);
     return;
   }
-  if (!authMap[key]) {
-    authMap[key] = p;
+
+  if (!authMap[emailKey]) {
+    authMap[emailKey] = pass;
     setAuthMap(authMap);
   }
+
+  const existingProfile = profilesMap[emailKey] || {};
+  profilesMap[emailKey] = {
+    ...existingProfile,
+    name: fullName,
+    phone: phone,
+    email: email,
+    region: region,
+    avatar: existingProfile.avatar || ""
+  };
+  if (!writeStore(K_PR, profilesMap)) {
+    showRegError("Маалыматты сактоодо ката кетти. Кайра аракет кылыңыз.");
+    return;
+  }
+
   errTxt.style.display = "none";
-  cur = v;
+  cur = email;
   incrementUserLoginCount(cur);
   refreshTopUser();
   brandHdr.style.display = "none";
@@ -601,8 +727,9 @@ function doLogin() {
 }
 
 openBtn.onclick = doLogin;
-accIn.onkeydown = e => { if (e.key === "Enter") { e.preventDefault(); doLogin(); } };
-passIn.onkeydown = e => { if (e.key === "Enter") { e.preventDefault(); doLogin(); } };
+[fullNameIn, phoneIn, emailIn, regionIn, passIn].forEach(el => {
+  el.onkeydown = e => { if (e.key === "Enter") { e.preventDefault(); doLogin(); } };
+});
 
 swBtn.onclick = lockToLogin;
 
@@ -653,7 +780,7 @@ function bindListCollapse(btnId, listId, key, renderFn) {
   };
 }
 
-const profAvBox = document.getElementById("profAvBox"), profPreviewName = document.getElementById("profPreviewName"), profAccInfo = document.getElementById("profAccInfo"), profNameIn = document.getElementById("profNameIn"), profAvFile = document.getElementById("profAvFile"), profAvUrl = document.getElementById("profAvUrl"), saveProfBtn = document.getElementById("saveProfBtn"), clearAvBtn = document.getElementById("clearAvBtn"), backFromProfBtn = document.getElementById("backFromProfBtn"), toggleFollowMgrBtn = document.getElementById("toggleFollowMgrBtn"), followManagerBox = document.getElementById("followManagerBox"), followerNameIn = document.getElementById("followerNameIn"), addFollowerBtn = document.getElementById("addFollowerBtn"), followersList = document.getElementById("followersList");
+const profAvBox = document.getElementById("profAvBox"), profPreviewName = document.getElementById("profPreviewName"), profAccInfo = document.getElementById("profAccInfo"), profNameIn = document.getElementById("profNameIn"), profPhoneIn = document.getElementById("profPhoneIn"), profEmailIn = document.getElementById("profEmailIn"), profRegionIn = document.getElementById("profRegionIn"), profAvFile = document.getElementById("profAvFile"), profAvUrl = document.getElementById("profAvUrl"), saveProfBtn = document.getElementById("saveProfBtn"), clearAvBtn = document.getElementById("clearAvBtn"), backFromProfBtn = document.getElementById("backFromProfBtn"), toggleFollowMgrBtn = document.getElementById("toggleFollowMgrBtn"), followManagerBox = document.getElementById("followManagerBox"), followerNameIn = document.getElementById("followerNameIn"), addFollowerBtn = document.getElementById("addFollowerBtn"), followersList = document.getElementById("followersList");
 
 function renderFollowersList() {
   if (!cur || !followersList) return;
@@ -740,10 +867,14 @@ function renderProfileEditor() {
   const pr = getProfile(cur);
   draftAv = pr.avatar || "";
   profNameIn.value = pr.name || "";
+  profPhoneIn.value = pr.phone || "";
+  profEmailIn.value = pr.email || cur;
+  profRegionIn.value = pr.region || "";
   profAvFile.value = "";
   profAvUrl.value = pr.avatar && !pr.avatar.startsWith("data:image/") ? pr.avatar : "";
   profPreviewName.textContent = getDisplayName(cur);
-  profAccInfo.textContent = cur;
+  const infoParts = [pr.region, pr.phone, pr.email || cur].filter(Boolean);
+  profAccInfo.textContent = infoParts.join(" • ");
   fillAvatarEl(profAvBox, cur, getDisplayName(cur));
   refreshTopUser();
   if (followManagerBox.style.display !== "none") renderFollowersList();
@@ -772,10 +903,56 @@ profAvFile.onchange = () => {
 saveProfBtn.onclick = () => {
   if (!cur) return;
   const typedName = profNameIn.value.trim();
+  const typedPhone = profPhoneIn.value.trim();
+  const typedEmail = profEmailIn.value.trim();
+  const typedRegion = profRegionIn.value.trim();
   const typedUrl = profAvUrl.value.trim();
+
+  if (!typedName || typedName.split(/\s+/).length < 2) {
+    profMsg.textContent = "Аты жана фамилияңызды толук жазыңыз.";
+    profNameIn.focus();
+    return;
+  }
+  if (!typedPhone || !hasValidPhone(typedPhone)) {
+    profMsg.textContent = "Телефон номериңизди туура жазыңыз.";
+    profPhoneIn.focus();
+    return;
+  }
+  if (!typedEmail || !isValidEmail(typedEmail)) {
+    profMsg.textContent = "Жарактуу электрондук почта жазыңыз.";
+    profEmailIn.focus();
+    return;
+  }
+  if (!typedRegion) {
+    profMsg.textContent = "Жашаган облусуңузду тандаңыз.";
+    profRegionIn.focus();
+    return;
+  }
+
   const finalAvatar = typedUrl || draftAv || "";
   const map = getAllProfiles();
-  map[cur.toLowerCase()] = { name: typedName, avatar: finalAvatar };
+  const oldKey = cur.toLowerCase();
+  const newKey = typedEmail.toLowerCase();
+
+  if (oldKey !== newKey) {
+    const authMap = getAuthMap();
+    if (authMap[oldKey]) {
+      authMap[newKey] = authMap[oldKey];
+      delete authMap[oldKey];
+      setAuthMap(authMap);
+    }
+    delete map[oldKey];
+    cur = typedEmail;
+  }
+
+  map[newKey] = {
+    name: typedName,
+    phone: typedPhone,
+    email: typedEmail,
+    region: typedRegion,
+    avatar: finalAvatar
+  };
+
   if (!writeStore(K_PR, map)) {
     profMsg.textContent = "Сүрөт өтө чоң; башка сүрөт же шилтеме тандаңыз.";
     return;
@@ -783,13 +960,13 @@ saveProfBtn.onclick = () => {
   draftAv = finalAvatar;
   refreshTopUser();
   renderProfileEditor();
-  profMsg.textContent = "Аты-жөнүңүз жана аватарыңыз сакталды.";
+  profMsg.textContent = "Бардык каттоо маалыматтары сакталды.";
 };
 
 clearAvBtn.onclick = () => {
   if (!cur) return;
   const map = getAllProfiles();
-  const curPr = map[cur.toLowerCase()] || { name: "", avatar: "" };
+  const curPr = map[cur.toLowerCase()] || { name: "", phone: "", email: cur, region: "", avatar: "" };
   curPr.avatar = "";
   map[cur.toLowerCase()] = curPr;
   setAllProfiles(map);
