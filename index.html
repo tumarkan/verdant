@@ -7,7 +7,7 @@
   <title>Verdant</title>
   <link href="https://fonts.googleapis.com/css2?family=Alex+Brush&display=swap" rel="stylesheet" />
   <style>
-    :root{--bg:#dceade;--g:#235838;--gh:#194229;--ll:#4a9663;--td:#16261c;--tm:#4b6153;--ln:#b9cfbe;--ib:#eef5ef;--br:#7a4926;--br-bg:#f7ede4;--br-ln:#d9b496}
+    :root{--bg:#dceade;--g:#235838;--gh:#194229;--ll:#4a9663;--td:#16261c;--tm:#4b6153;--ln:#b9cfbe;--ib:#eef5ef;--br:#5c3419;--br-bg:#f3e5d8;--br-ln:#cfa684}
     *{box-sizing:border-box;margin:0;padding:0}
     html,body{min-height:100vh;background:var(--bg);color:var(--td);font-family:system-ui,-apple-system,sans-serif;overflow-wrap:break-word}
     .wrap{max-width:440px;margin:0 auto;padding:20px 16px 36px}
@@ -59,7 +59,7 @@
     .mini-act.del{border-color:#e0b4b4;color:#a61b1b}
     .stencil-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding-top:4px}
     .stencil-btn{display:inline-flex;align-items:center;justify-content:center;gap:5px;padding:5px 10px;border-radius:999px;border:1px solid var(--ln);background:var(--bg);color:var(--td);cursor:pointer;transition:all .15s ease}
-    .stencil-btn svg{width:20px;height:20px;flex-shrink:0}
+    .stencil-btn svg{width:22px;height:22px;flex-shrink:0}
     .stencil-btn.useful.on{background:#e2f3e8;border-color:var(--g)}
     .stencil-btn.fluff.on{background:var(--br-bg);border-color:var(--br)}
     .stencil-cnt{font-size:11px;font-weight:800;opacity:.9}
@@ -692,8 +692,8 @@ function makeUniqueSvg(name) {
 }
 
 /*
- * 1) "bloom": Пайдалуу трафарет — тегерегинен 5 жалбырак (кою жашыл #1b4d2e), ортосу кызыл (#d62828)
- * 2) "wilt":  Куру сөз трафарет — 3 күрөң жалбырак (#7a4926), ортосу кара (#141414)
+ * 1) "bloom": Пайдалуу трафарет — тегерегинен 5 жалбырак (кою жашыл), ортосу кызыл
+ * 2) "wilt":  Куру сөз трафарет — соолуп ылдый ийилген гүл жана түшүп жаткан жалбырактар, өңү бир топ күрөң
  */
 function createFlowerStencilSvg(kind, active) {
   const ns = "http://www.w3.org/2000/svg";
@@ -706,7 +706,6 @@ function createFlowerStencilSvg(kind, active) {
     const leafFill = active ? "#143d24" : "#1f5935";
     const redCenter = active ? "#b81d1d" : "#d62828";
 
-    /* 5 жалбырак тегерегинен (72° сайын) */
     for (let i = 0; i < 5; i++) {
       const deg = -90 + i * 72;
       const g = document.createElementNS(ns, "g");
@@ -723,7 +722,6 @@ function createFlowerStencilSvg(kind, active) {
       svg.appendChild(g);
     }
 
-    /* Ортосу кызыл */
     const center = document.createElementNS(ns, "circle");
     center.setAttribute("cx", "12");
     center.setAttribute("cy", "12");
@@ -733,36 +731,53 @@ function createFlowerStencilSvg(kind, active) {
     center.setAttribute("stroke-width", "1");
     svg.appendChild(center);
   } else {
-    const brownStroke = "#5e3619";
-    const brownFill = active ? "#7a4926" : "#8c542c";
-    const blackCenter = active ? "#000000" : "#181818";
+    const darkBrown = active ? "#381c0a" : "#4a250e";
+    const midBrown = active ? "#592d11" : "#6e3816";
+    const lightBrown = active ? "#733b16" : "#8a481d";
 
-    /* 3 күрөң жалбырак (120° сайын) */
-    for (let i = 0; i < 3; i++) {
-      const deg = -90 + i * 120;
-      const g = document.createElementNS(ns, "g");
-      g.setAttribute("transform", `translate(12, 12) rotate(${deg})`);
+    /* Ийилген сабак (оңдон өйдө чыгып, солго ылдый ийилет) */
+    const stem = document.createElementNS(ns, "path");
+    stem.setAttribute("d", "M16.5 21 C17.8 14.5 16.5 5.2 12.2 4.5 C9.2 4.0 8.2 6.8 7.9 8.8");
+    stem.setAttribute("fill", "none");
+    stem.setAttribute("stroke", midBrown);
+    stem.setAttribute("stroke-width", "2.0");
+    stem.setAttribute("stroke-linecap", "round");
+    svg.appendChild(stem);
 
-      const leaf = document.createElementNS(ns, "path");
-      leaf.setAttribute("d", "M0 -2.2 C-3.8 -4.4 -4.2 -9.2 0 -10.8 C4.2 -9.2 3.8 -4.4 0 -2.2 Z");
-      leaf.setAttribute("fill", brownFill);
-      leaf.setAttribute("stroke", brownStroke);
-      leaf.setAttribute("stroke-width", "1.1");
-      leaf.setAttribute("stroke-linejoin", "round");
+    /* Сабактагы майда чачыранды жалбырактар */
+    const bractL = document.createElementNS(ns, "path");
+    bractL.setAttribute("d", "M7.8 8.6 L5.6 7.4 L6.9 9.7 Z");
+    bractL.setAttribute("fill", darkBrown);
+    svg.appendChild(bractL);
 
-      g.appendChild(leaf);
-      svg.appendChild(g);
-    }
+    const bractR = document.createElementNS(ns, "path");
+    bractR.setAttribute("d", "M8.3 8.8 L10.6 7.8 L9.2 9.9 Z");
+    bractR.setAttribute("fill", midBrown);
+    svg.appendChild(bractR);
 
-    /* Ортосу кара */
-    const center = document.createElementNS(ns, "circle");
-    center.setAttribute("cx", "12");
-    center.setAttribute("cy", "12");
-    center.setAttribute("r", "2.7");
-    center.setAttribute("fill", blackCenter);
-    center.setAttribute("stroke", brownStroke);
-    center.setAttribute("stroke-width", "1");
-    svg.appendChild(center);
+    /* Соолуп ылдый салбыраган гүл башы */
+    const droopHead = document.createElementNS(ns, "path");
+    droopHead.setAttribute("d", "M6.1 9.6 C5.4 12.6 5.6 15.2 6.8 16.8 C7.3 15.0 7.4 12.5 7.5 9.8 C7.8 12.8 8.0 15.5 8.5 17.3 C9.0 15.3 9.0 12.6 8.9 9.8 C9.3 12.4 9.7 14.6 10.4 16.1 C10.7 14.1 10.5 11.7 9.8 9.5 Z");
+    droopHead.setAttribute("fill", lightBrown);
+    droopHead.setAttribute("stroke", darkBrown);
+    droopHead.setAttribute("stroke-width", "0.9");
+    droopHead.setAttribute("stroke-linejoin", "round");
+    svg.appendChild(droopHead);
+
+    /* Түшүп жаткан эки соолуган жалбырак (сол жана оң жакта) */
+    const fallLeft = document.createElementNS(ns, "path");
+    fallLeft.setAttribute("d", "M3.4 14.2 C2.8 16.8 3.9 19.2 6.3 20.4 C5.2 18.5 4.7 16.4 4.8 14.5 Z");
+    fallLeft.setAttribute("fill", midBrown);
+    fallLeft.setAttribute("stroke", darkBrown);
+    fallLeft.setAttribute("stroke-width", "0.8");
+    svg.appendChild(fallLeft);
+
+    const fallRight = document.createElementNS(ns, "path");
+    fallRight.setAttribute("d", "M12.2 15.2 C12.4 17.5 11.2 19.4 9.0 20.2 C10.1 18.7 10.7 17.0 10.9 15.4 Z");
+    fallRight.setAttribute("fill", lightBrown);
+    fallRight.setAttribute("stroke", darkBrown);
+    fallRight.setAttribute("stroke-width", "0.8");
+    svg.appendChild(fallRight);
   }
 
   return svg;
@@ -1538,4 +1553,4 @@ bindListCollapse("toggleQaListBtn", "qaList", "qa", renderQa);
 initSessionOrLogin();
 </script>
 </body>
-  </html>
+</html>
