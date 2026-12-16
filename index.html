@@ -59,7 +59,7 @@
     .mini-act.del{border-color:#e0b4b4;color:#a61b1b}
     .stencil-row{display:flex;align-items:center;gap:6px;flex-wrap:wrap;padding-top:4px}
     .stencil-btn{display:inline-flex;align-items:center;gap:5px;padding:4px 9px;border-radius:999px;border:1px solid var(--ln);background:var(--bg);color:var(--td);font-size:11.5px;font-weight:700;cursor:pointer;transition:all .15s ease}
-    .stencil-btn svg{width:15px;height:15px;flex-shrink:0}
+    .stencil-btn svg{width:16px;height:16px;flex-shrink:0}
     .stencil-btn.useful.on{background:#e2f3e8;border-color:var(--g);color:var(--g)}
     .stencil-btn.fluff.on{background:var(--br-bg);border-color:var(--br);color:var(--br)}
     .stencil-cnt{font-size:11px;font-weight:800;opacity:.9}
@@ -694,7 +694,10 @@ function makeUniqueSvg(name) {
   return "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(svg);
 }
 
-/* Гүлдөп жаткан гүл (жашыл трафарет) жана куурап/ийилип жаткан гүл (күрөң трафарет) SVG */
+/*
+ * 1) "bloom" (Пайдалуу): Гүлдөп жаткан гүл — активдүү болгондо ичи толук жашыл (#235838)
+ * 2) "wilt"  (Куру сөз):  Жалбырактары ылдый караган өсүмдүк — активдүү болгондо күрөң (#7a4926)
+ */
 function createFlowerStencilSvg(kind, active) {
   const ns = "http://www.w3.org/2000/svg";
   const svg = document.createElementNS(ns, "svg");
@@ -703,22 +706,22 @@ function createFlowerStencilSvg(kind, active) {
 
   if (kind === "bloom") {
     const fillCol = active ? "#235838" : "none";
-    const strokeCol = active ? "#235838" : "#4b6153";
+    const strokeCol = active ? "#235838" : "#2f5d42";
     const centerCol = active ? "#eef5ef" : "#235838";
 
     const petals = [
-      "M12 3.5 C14.3 3.5 15.5 5.8 12 9.2 C8.5 5.8 9.7 3.5 12 3.5 Z",
-      "M19.8 9.2 C20.5 11.4 18.8 13.4 14.3 11.8 C16.3 7.8 19.1 7.0 19.8 9.2 Z",
-      "M16.8 18.5 C15.0 19.9 12.6 18.9 12 14.2 C16.2 14.2 18.6 17.1 16.8 18.5 Z",
-      "M7.2 18.5 C5.4 17.1 7.8 14.2 12 14.2 C11.4 18.9 9.0 19.9 7.2 18.5 Z",
-      "M4.2 9.2 C4.9 7.0 7.7 7.8 9.7 11.8 C5.2 13.4 3.5 11.4 4.2 9.2 Z"
+      "M12 3 C14.5 3 15.8 5.8 12 9.4 C8.2 5.8 9.5 3 12 3 Z",
+      "M20.2 9.2 C21 11.6 19 13.7 14.3 12 C16.4 7.7 19.4 6.8 20.2 9.2 Z",
+      "M17.1 19 C15.2 20.5 12.6 19.3 12 14.3 C16.5 14.3 19 17.4 17.1 19 Z",
+      "M6.9 19 C5 17.4 7.5 14.3 12 14.3 C11.4 19.3 8.8 20.5 6.9 19 Z",
+      "M3.8 9.2 C4.6 6.8 7.6 7.7 9.7 12 C5 13.7 3 11.6 3.8 9.2 Z"
     ];
     petals.forEach(d => {
       const p = document.createElementNS(ns, "path");
       p.setAttribute("d", d);
       p.setAttribute("fill", fillCol);
       p.setAttribute("stroke", strokeCol);
-      p.setAttribute("stroke-width", "1.6");
+      p.setAttribute("stroke-width", "1.5");
       p.setAttribute("stroke-linejoin", "round");
       svg.appendChild(p);
     });
@@ -726,37 +729,39 @@ function createFlowerStencilSvg(kind, active) {
     const c = document.createElementNS(ns, "circle");
     c.setAttribute("cx", "12");
     c.setAttribute("cy", "12");
-    c.setAttribute("r", "2.4");
+    c.setAttribute("r", "2.5");
     c.setAttribute("fill", centerCol);
     svg.appendChild(c);
   } else {
-    /* Куурап / ийилип жаткан гүлдүн трафарети — күрөң түстө */
     const fillCol = active ? "#7a4926" : "none";
-    const strokeCol = active ? "#7a4926" : "#6b5444";
+    const strokeCol = active ? "#7a4926" : "#7a4926";
 
+    /* Сабак / негизги өзөк */
     const stem = document.createElementNS(ns, "path");
-    stem.setAttribute("d", "M10 20.5 C10 15.5 11.2 11.5 14.5 9.5");
+    stem.setAttribute("d", "M12 5.5 L12 19.5");
     stem.setAttribute("fill", "none");
     stem.setAttribute("stroke", strokeCol);
-    stem.setAttribute("stroke-width", "1.8");
+    stem.setAttribute("stroke-width", "1.7");
     stem.setAttribute("stroke-linecap", "round");
     svg.appendChild(stem);
 
-    const wiltedHead = document.createElementNS(ns, "path");
-    wiltedHead.setAttribute("d", "M14.5 9.5 C13.2 7.2 15.2 4.8 17.6 5.6 C19.4 6.2 19.8 8.8 18.2 10.6 C17.1 11.8 15.4 11.4 14.5 9.5 Z");
-    wiltedHead.setAttribute("fill", fillCol);
-    wiltedHead.setAttribute("stroke", strokeCol);
-    wiltedHead.setAttribute("stroke-width", "1.6");
-    wiltedHead.setAttribute("stroke-linejoin", "round");
-    svg.appendChild(wiltedHead);
+    /* Ылдый карай соолуп / ийилип түшкөн сол жалбырак */
+    const leftLeafDroop = document.createElementNS(ns, "path");
+    leftLeafDroop.setAttribute("d", "M12 8.5 C8.5 8.5 5.2 11.2 4.5 16.5 C7.5 15.5 10.2 12.8 12 8.5 Z");
+    leftLeafDroop.setAttribute("fill", fillCol);
+    leftLeafDroop.setAttribute("stroke", strokeCol);
+    leftLeafDroop.setAttribute("stroke-width", "1.6");
+    leftLeafDroop.setAttribute("stroke-linejoin", "round");
+    svg.appendChild(leftLeafDroop);
 
-    const droop1 = document.createElementNS(ns, "path");
-    droop1.setAttribute("d", "M15.8 10.6 C16.2 12.6 17.6 13.8 18.8 13.5");
-    droop1.setAttribute("fill", "none");
-    droop1.setAttribute("stroke", strokeCol);
-    droop1.setAttribute("stroke-width", "1.5");
-    droop1.setAttribute("stroke-linecap", "round");
-    svg.appendChild(droop1);
+    /* Ылдый карай соолуп / ийилип түшкөн оң жалбырак */
+    const rightLeafDroop = document.createElementNS(ns, "path");
+    rightLeafDroop.setAttribute("d", "M12 10.5 C15.5 10.5 18.8 13.2 19.5 18.5 C16.5 17.5 13.8 14.8 12 10.5 Z");
+    rightLeafDroop.setAttribute("fill", fillCol);
+    rightLeafDroop.setAttribute("stroke", strokeCol);
+    rightLeafDroop.setAttribute("stroke-width", "1.6");
+    rightLeafDroop.setAttribute("stroke-linejoin", "round");
+    svg.appendChild(rightLeafDroop);
   }
 
   return svg;
