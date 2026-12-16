@@ -5,67 +5,68 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="google" content="notranslate" />
   <title>Verdant</title>
-  <link href="https://fonts.googleapis.com/css2?family=Alex+Brush&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Alex+Brush&display=swap" rel="stylesheet" />
   <style>
     :root{--bg:#dceade;--g:#235838;--gh:#194229;--ll:#4a9663;--td:#16261c;--tm:#4b6153;--ln:#b9cfbe;--ib:#eef5ef}
     *{box-sizing:border-box;margin:0;padding:0}
     html,body{min-height:100vh;background:var(--bg);color:var(--td);font-family:system-ui,-apple-system,sans-serif;overflow-wrap:break-word}
-    .wrap{max-width:440px;margin:0 auto;padding:20px 16px 36px;overflow-wrap:break-word}
+    .wrap{max-width:440px;margin:0 auto;padding:20px 16px 36px}
     .lang-wrap{position:relative;display:flex;flex-direction:column;align-items:flex-end;margin-bottom:10px}
     .lang-bar{display:inline-flex;align-items:center;gap:6px}
-    .lang-btn-only{display:inline-flex;align-items:center;padding:6px 11px;border-radius:11px;border:1px solid var(--ln);background:var(--ib);color:var(--td);font-size:12px;font-weight:700;cursor:pointer;white-space:nowrap}
-    .lang-btn-only:hover{border-color:var(--g)}
-    .burger-btn{display:inline-flex;align-items:center;justify-content:center;width:32px;height:30px;border-radius:11px;border:1px solid var(--ln);background:var(--ib);cursor:pointer;flex-shrink:0}
-    .burger-btn:hover{border-color:var(--g)}
-    .burger-2{display:inline-flex;flex-direction:column;justify-content:center;gap:4px;width:15px;height:14px}
-    .burger-2 span{display:block;width:15px;height:2px;border-radius:2px;background:var(--g)}
+    .lang-btn-only{padding:6px 11px;border-radius:11px;border:1px solid var(--ln);background:var(--ib);color:var(--td);font-size:12px;font-weight:700;cursor:pointer}
+    .burger-btn{display:inline-flex;align-items:center;justify-content:center;width:32px;height:30px;border-radius:11px;border:1px solid var(--ln);background:var(--ib);cursor:pointer}
+    .burger-2{display:inline-flex;flex-direction:column;justify-content:center;gap:4px;width:15px}
+    .burger-2 span{display:block;height:2px;border-radius:2px;background:var(--g)}
     .lang-menu{display:none;flex-direction:column;gap:4px;align-items:flex-end;margin-top:5px}
     .lang-menu.open{display:flex}
-    .lang-btn{width:58px;padding:4px 6px;border-radius:8px;border:1px solid var(--ln);background:#fff;color:var(--td);font-size:11px;font-weight:800;letter-spacing:0.3px;cursor:pointer;text-align:center}
+    .lang-btn{width:58px;padding:4px 6px;border-radius:8px;border:1px solid var(--ln);background:#fff;color:var(--td);font-size:11px;font-weight:800;cursor:pointer}
     .lang-btn.on{background:var(--g);color:#fff;border-color:var(--g)}
     .hdr{text-align:center;margin-bottom:16px}
     .title{font-family:'Alex Brush',cursive;font-size:48px;color:var(--g);line-height:1}
-    .sub{font-size:13px;color:var(--tm);margin-top:4px}
+    .sub,.reg-note,.ok,.empty{font-size:13px;color:var(--tm)}
+    .sub{margin-top:4px}
     .soc{display:flex;flex-direction:column;gap:8px}
     .soc a{display:flex;align-items:center;justify-content:center;padding:11px;border-radius:11px;text-decoration:none;font-size:14px;font-weight:600}
     .fb{background:var(--g);color:#fff}
     .ig{background:var(--ib);color:var(--g);border:1px solid var(--ll)}
     .or{display:flex;align-items:center;gap:10px;margin:14px 0;font-size:12px;color:var(--tm)}
     .or::before,.or::after{content:"";flex:1;height:1px;background:var(--ln)}
-    .reg-card{border:1px solid var(--ln);border-radius:14px;padding:14px;background:var(--ib);margin-bottom:10px}
-    .reg-title{font-size:15px;font-weight:700;color:var(--g);margin-bottom:4px}
-    .reg-note{font-size:12px;color:var(--tm);margin-bottom:10px;line-height:1.4}
+    .reg-card,.p-card{border:1px solid var(--ln);border-radius:14px;padding:14px;background:var(--ib)}
+    .reg-card{margin-bottom:10px}
+    .reg-title,.p-name{font-weight:700;color:var(--g)}
+    .reg-title{font-size:15px;margin-bottom:4px}
+    .reg-note{margin-bottom:10px;line-height:1.4}
     .saved-quick-box{display:none;flex-direction:column;gap:8px;padding:10px 12px;border-radius:11px;border:1px solid var(--ll);background:#e6f3ea;margin-bottom:10px}
     .saved-quick-title{font-size:12.5px;font-weight:700;color:var(--g)}
-    .fld-grp{display:flex;flex-direction:column;gap:4px}
-    .fld-lbl{font-size:12px;font-weight:700;color:var(--td)}
+    .fld-grp,.form,.list,.stack{display:flex;flex-direction:column;gap:10px}
+    .fld-grp{gap:4px}
+    .fld-lbl,.photo-lbl{font-size:12px;font-weight:700;color:var(--td)}
+    .photo-lbl{color:var(--g)}
     .req-star{color:#a61b1b}
-    .form,.list,.stack{display:flex;flex-direction:column;gap:10px}
     .in-box{position:relative}
-    .in{width:100%;padding:11px 12px;border-radius:11px;border:1px solid var(--ln);background:#fff;color:var(--td);font-size:13.5px;outline:none}
-    .in:focus{border-color:var(--g)}
-    .ta{width:100%;padding:10px 12px;border-radius:11px;border:1px solid var(--ln);background:var(--ib);color:var(--td);font-size:13px;outline:none;resize:vertical;min-height:66px;font-family:inherit;line-height:1.45}
+    .in,.ta{width:100%;border-radius:11px;border:1px solid var(--ln);color:var(--td);outline:none;font-family:inherit}
+    .in{padding:11px 12px;background:#fff;font-size:13.5px}
+    .in:focus,.ta:focus{border-color:var(--g)}
+    .ta{padding:10px 12px;background:var(--ib);font-size:13px;resize:vertical;min-height:66px;line-height:1.45}
     .toggle{position:absolute;right:10px;top:50%;transform:translateY(-50%);background:var(--ib);border:1px solid var(--ln);border-radius:7px;padding:4px 8px;color:var(--td);font-size:12px;font-weight:600;cursor:pointer}
-    .btn{width:100%;padding:12px;border:none;border-radius:11px;background:var(--g);color:#fff;font-size:14px;font-weight:600;cursor:pointer}
+    .btn,.btn-out,.btn-del{width:100%;padding:11px 12px;border-radius:11px;font-size:13.5px;font-weight:600;cursor:pointer}
+    .btn{border:none;background:var(--g);color:#fff}
     .btn:hover{background:var(--gh)}
-    .btn-out{width:100%;padding:11px;border-radius:11px;border:1px solid var(--g);background:transparent;color:var(--g);font-size:13px;font-weight:600;cursor:pointer}
-    .btn-del{width:100%;padding:11px;border-radius:11px;border:1px solid #a61b1b;background:transparent;color:#a61b1b;font-size:13px;font-weight:600;cursor:pointer}
+    .btn-out{border:1px solid var(--g);background:transparent;color:var(--g)}
+    .btn-del{border:1px solid #a61b1b;background:transparent;color:#a61b1b}
     .mini-act{padding:3px 7px;border-radius:7px;border:1px solid var(--ln);background:var(--ib);color:var(--td);font-size:11px;font-weight:600;cursor:pointer;white-space:nowrap}
     .mini-act.on{background:var(--g);color:#fff;border-color:var(--g)}
     .mini-act.del{border-color:#e0b4b4;color:#a61b1b}
     .err{display:none;color:#a61b1b;background:#fdf2f2;border:1px solid #e5b3b3;border-radius:9px;padding:8px 10px;font-size:12.5px;font-weight:600;line-height:1.4}
     .top{display:flex;justify-content:space-between;align-items:center;gap:6px;padding-bottom:10px;border-bottom:1px solid var(--ln);margin-bottom:12px}
     .owner-trigger{display:flex;align-items:center;gap:8px;min-width:0;flex:1;background:none;border:none;padding:4px 4px 4px 0;border-radius:12px;text-align:left;cursor:pointer;color:var(--td)}
-    .owner-trigger:hover .acc{color:var(--gh)}
-    .av-sm{width:36px;height:36px;border-radius:50%;object-fit:cover;background:var(--g);color:#fff;font-size:14px;font-weight:700;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;border:1.5px solid var(--ll);overflow:hidden}
-    .av-xs{width:22px;height:22px;border-radius:50%;object-fit:cover;background:var(--g);color:#fff;font-size:10.5px;font-weight:700;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;border:1px solid var(--ll);overflow:hidden}
-    .av-lg{width:84px;height:84px;border-radius:50%;object-fit:cover;background:var(--g);color:#fff;font-size:28px;font-weight:700;display:inline-flex;align-items:center;justify-content:center;border:2px solid var(--ll);overflow:hidden}
+    .av-sm,.av-xs,.av-lg{border-radius:50%;object-fit:cover;background:var(--g);color:#fff;font-weight:700;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;border:1.5px solid var(--ll);overflow:hidden}
+    .av-sm{width:36px;height:36px;font-size:14px}
+    .av-xs{width:22px;height:22px;font-size:10.5px;border-width:1px}
+    .av-lg{width:84px;height:84px;font-size:28px;border-width:2px}
     .av-lg img,.av-sm img,.av-xs img{width:100%;height:100%;object-fit:cover;display:block}
-    .acc-wrap{display:flex;flex-direction:column;min-width:0}
-    .owner-title-row{display:flex;align-items:center;gap:4px;min-width:0}
-    .acc{font-size:15.5px;font-weight:700;color:var(--td);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-    .chev{font-size:18px;font-weight:600;color:var(--g);line-height:1;flex-shrink:0}
-    .acc-sub{display:none}
+    .acc{font-size:15.5px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .chev{font-size:18px;font-weight:600;color:var(--g);line-height:1}
     .top-btns{display:flex;gap:5px;flex-shrink:0;align-items:center}
     .sm{padding:6px 9px;border-radius:9px;border:1px solid var(--g);background:transparent;color:var(--g);font-size:11.5px;font-weight:600;cursor:pointer;white-space:nowrap}
     .tabs{display:flex;gap:5px;margin-bottom:14px}
@@ -84,65 +85,58 @@
     .adv{display:flex;align-items:center;gap:3px;font-size:11.5px;color:var(--tm);cursor:pointer;white-space:nowrap}
     .adv input{accent-color:#b87a00}
     .tag{font-size:12px;font-weight:700;padding:3px 8px;border-radius:99px;background:#fff3cd;color:#6b4e00;border:1px solid #e6c667}
-    .ok{font-size:12px;color:var(--tm)}
-    .empty{padding:14px;border:1px dashed var(--ln);border-radius:10px;text-align:center;font-size:13px;color:var(--tm)}
+    .empty{padding:14px;border:1px dashed var(--ln);border-radius:10px;text-align:center}
     .msg{font-size:12px;font-weight:600;color:var(--g);min-height:16px}
     .add{display:flex;gap:8px;margin-bottom:10px}
-    .p-card{border:1px solid var(--ln);border-radius:14px;padding:14px;background:var(--ib);overflow-wrap:break-word}
     .prof-top{display:flex;flex-direction:column;align-items:center;gap:8px;margin-bottom:14px;text-align:center}
     .prof-badges{display:flex;gap:6px;flex-wrap:wrap;justify-content:center}
     .fol-box{display:flex;flex-direction:column;gap:8px;padding:10px;border-radius:10px;border:1px solid var(--ln);background:var(--bg);margin-bottom:12px}
     .fol-row{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:7px 9px;border-radius:8px;background:var(--ib);border:1px solid var(--ln);font-size:13px}
     .p-photo-box{width:100%;height:195px;border-radius:11px;overflow:hidden;background:#cfe3d3;display:flex;align-items:center;justify-content:center;margin-bottom:12px}
     .p-photo-box img{width:100%;height:100%;object-fit:cover;display:block}
-    .p-name{font-size:20px;font-weight:700;color:var(--g);margin-bottom:6px}
-    .p-bio{font-size:13.5px;line-height:1.5;color:var(--td);margin-bottom:12px}
+    .p-name{font-size:20px;margin-bottom:6px}
+    .p-bio{font-size:13.5px;line-height:1.5;margin-bottom:12px}
     .p-traits{list-style:none;display:flex;flex-direction:column;gap:6px;padding-top:10px;border-top:1px solid var(--ln);margin-bottom:12px}
-    .p-traits li{font-size:13px;color:var(--td)}
+    .p-traits li{font-size:13px}
     .p-traits li::before{content:"• ";color:var(--g);font-weight:700}
     .photo-tools{display:flex;flex-direction:column;gap:8px;padding:10px;border-radius:10px;border:1px dashed var(--ln);background:var(--bg);margin-bottom:12px}
-    .photo-lbl{font-size:12px;font-weight:700;color:var(--g)}
-    .post-box{display:flex;flex-direction:column;gap:8px;padding:12px;border-radius:12px;border:1px solid var(--ln);background:var(--ib);margin-bottom:10px}
-    .flt-box{display:flex;flex-direction:column;gap:8px;padding:10px 12px;border-radius:12px;border:1px solid var(--ln);background:var(--ib);margin-bottom:12px}
+    .post-box,.flt-box{display:flex;flex-direction:column;gap:8px;padding:12px;border-radius:12px;border:1px solid var(--ln);background:var(--ib);margin-bottom:10px}
     .flt-row{display:flex;gap:6px;align-items:center}
     .flt-pill{flex:1;padding:7px 8px;border-radius:9px;border:1px solid var(--ln);background:var(--bg);color:var(--td);font-size:12px;font-weight:600;cursor:pointer}
     .flt-pill.on{background:var(--g);color:#fff;border-color:var(--g)}
     .vid-bar{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 10px;border-radius:10px;background:var(--bg);border:1px solid var(--ll)}
-    .vid-cap{font-size:12.5px;font-weight:700;color:var(--g);min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+    .vid-cap{font-size:12.5px;font-weight:700;color:var(--g);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
     .post-card{display:flex;flex-direction:column;gap:8px;padding:12px;border-radius:12px;border:1px solid var(--ln);background:var(--ib)}
     .post-head{display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;font-size:12px;color:var(--tm);font-weight:600}
-    .who-row{display:inline-flex;align-items:center;gap:6px;min-width:0}
-    .post-act-btns{display:flex;align-items:center;gap:4px;flex-wrap:wrap}
-    .eye-cnt{display:inline-flex;align-items:center;gap:3px;padding:2px 6px;border-radius:999px;background:var(--bg);border:1px solid var(--ln);color:var(--g);font-size:11px;font-weight:700;white-space:nowrap}
+    .who-row,.post-act-btns,.cmt-btns{display:inline-flex;align-items:center;gap:5px;flex-wrap:wrap}
+    .stat-badge{display:inline-flex;align-items:center;gap:3px;padding:2px 7px;border-radius:999px;background:var(--bg);border:1px solid var(--ln);color:var(--g);font-size:11px;font-weight:700;white-space:nowrap}
     .post-plant{font-size:16px;font-weight:700;color:var(--g)}
-    .qa-flower-row{display:inline-flex;align-items:baseline;gap:6px;align-self:flex-start;margin-bottom:6px;flex-wrap:wrap}
-    .qa-flower-prefix{font-family:system-ui,-apple-system,sans-serif;font-size:14px;font-weight:700;color:#16261c}
-    .qa-flower-name{font-family:system-ui,-apple-system,sans-serif;font-size:15px;font-weight:800;text-transform:uppercase;letter-spacing:0.4px;color:#0b5ed7}
+    .qa-flower-row{display:inline-flex;align-items:baseline;gap:6px;margin-bottom:6px;flex-wrap:wrap}
+    .qa-flower-prefix{font-size:14px;font-weight:700}
+    .qa-flower-name{font-size:15px;font-weight:800;text-transform:uppercase;letter-spacing:0.4px;color:#0b5ed7}
     .qa-topic-txt{font-family:Georgia,'Times New Roman',serif;font-size:16px;font-weight:600;line-height:1.5;color:#194229;padding:2px 0;margin-top:6px;cursor:pointer}
-    .post-caption-txt{font-size:14px;line-height:1.5;color:var(--td);white-space:pre-line}
+    .post-caption-txt{font-size:14px;line-height:1.5;white-space:pre-line}
     .simple-post-body{display:flex;flex-direction:column;gap:6px;padding:2px 0}
-    .simple-post-body.align-center{text-align:center}
-    .simple-post-body.align-left{text-align:left}
-    .simple-post-body.align-right{text-align:right}
+    .align-center{text-align:center}.align-left{text-align:left}.align-right{text-align:right}
     .post-media{width:100%;border-radius:10px;max-height:240px;object-fit:cover;background:#cfe3d3;cursor:pointer}
     .post-vid{width:100%;border-radius:10px;max-height:240px;background:#16261c}
-    .vid-link{display:inline-flex;align-items:center;justify-content:center;padding:10px 12px;border-radius:10px;background:var(--bg);border:1px solid var(--ll);color:var(--g);font-size:13.5px;font-weight:700;text-decoration:none}
+    .vid-link{display:flex;align-items:center;justify-content:center;padding:10px 12px;border-radius:10px;background:var(--bg);border:1px solid var(--ll);color:var(--g);font-size:13.5px;font-weight:700;text-decoration:none}
     .cmt-list{display:flex;flex-direction:column;gap:6px;padding-top:8px;border-top:1px solid var(--ln)}
-    .cmt-item{display:flex;flex-direction:column;gap:5px;font-size:13px;padding:7px 9px;border-radius:8px;background:var(--bg);color:var(--td)}
+    .cmt-item{display:flex;flex-direction:column;gap:5px;font-size:13px;padding:7px 9px;border-radius:8px;background:var(--bg)}
     .cmt-item.best-ans{border:1px solid var(--ll);background:#e6f3ea}
     .cmt-top{display:flex;justify-content:space-between;align-items:center;gap:6px}
-    .cmt-btns{display:flex;align-items:center;gap:4px;flex-shrink:0}
     .cmt-who{font-weight:700;color:var(--g);font-size:12px}
     .cmt-form{display:flex;gap:6px}
-    .qa-status-wait{font-size:11px;font-weight:700;padding:2px 8px;border-radius:999px;background:#fff3cd;color:#6b4e00;border:1px solid #e6c667;white-space:nowrap}
-    .qa-status-done{font-size:11px;font-weight:700;padding:2px 8px;border-radius:999px;background:#d8efe0;color:#1b4d2e;border:1px solid #8ac49d;white-space:nowrap}
+    .qa-status-wait,.qa-status-done{font-size:11px;font-weight:700;padding:2px 8px;border-radius:999px;white-space:nowrap}
+    .qa-status-wait{background:#fff3cd;color:#6b4e00;border:1px solid #e6c667}
+    .qa-status-done{background:#d8efe0;color:#1b4d2e;border:1px solid #8ac49d}
     .best-badge{font-size:11px;font-weight:700;color:var(--g)}
   </style>
 </head>
 <body>
 <div class="wrap">
   <section id="loginSec">
-    <div class="lang-wrap" id="loginLangWrap">
+    <div class="lang-wrap">
       <div class="lang-bar">
         <button class="lang-btn-only" data-lang-trig type="button" aria-expanded="false">
           <span class="lang-trig-lbl">Тил</span>
@@ -160,10 +154,10 @@
 
     <header class="hdr" id="brandHdr">
       <svg width="70" height="70" viewBox="0 0 100 100" fill="none">
-        <path d="M49 84C30 73 16 53 18 24C37 26 49 43 49 84Z" fill="#4A9663"/>
-        <path d="M48 82C38 64 29 46 21 29" stroke="#DCEADE" stroke-width="2.2" stroke-linecap="round"/>
-        <path d="M51 84C70 73 84 53 82 24C63 26 51 43 51 84Z" fill="#235838"/>
-        <path d="M52 82C62 64 71 46 79 29" stroke="#DCEADE" stroke-width="2.2" stroke-linecap="round"/>
+        <path d="M49 84C30 73 16 53 18 24C37 26 49 43 49 84Z" fill="#4A9663" />
+        <path d="M48 82C38 64 29 46 21 29" stroke="#DCEADE" stroke-width="2.2" stroke-linecap="round" />
+        <path d="M51 84C70 73 84 53 82 24C63 26 51 43 51 84Z" fill="#235838" />
+        <path d="M52 82C62 64 71 46 79 29" stroke="#DCEADE" stroke-width="2.2" stroke-linecap="round" />
       </svg>
       <h1 class="title">Verdant</h1>
       <p class="sub" id="hdrSubTxt">Өсүмдүктөр жөнүндө баарлашуу</p>
@@ -189,22 +183,18 @@
           <label class="fld-lbl" for="fullNameIn"><span id="lblFullName">Аты жана фамилиясы</span> <span class="req-star">*</span></label>
           <input class="in" id="fullNameIn" type="text" placeholder="Мисалы: Айгүл Токтосунова" autocomplete="name" />
         </div>
-
         <div class="fld-grp">
           <label class="fld-lbl" for="phoneIn"><span id="lblPhone">Телефон номери</span> <span class="req-star">*</span></label>
           <input class="in" id="phoneIn" type="tel" placeholder="Мисалы: +996 700 123 456" autocomplete="tel" />
         </div>
-
         <div class="fld-grp">
           <label class="fld-lbl" for="emailIn"><span id="lblEmail">Электрондук почта</span> <span class="req-star">*</span></label>
           <input class="in" id="emailIn" type="email" placeholder="Мисалы: name@example.com" autocomplete="email" />
         </div>
-
         <div class="fld-grp">
           <label class="fld-lbl" for="regionIn"><span id="lblRegion">Жашаган область</span> <span class="req-star">*</span></label>
           <select class="in" id="regionIn"></select>
         </div>
-
         <div class="fld-grp">
           <label class="fld-lbl" for="passIn"><span id="lblPass">Сыр сөз</span> <span class="req-star">*</span></label>
           <div class="in-box">
@@ -212,7 +202,6 @@
             <button class="toggle" id="togBtn" type="button">Көрүү</button>
           </div>
         </div>
-
         <p class="err" id="errTxt"></p>
         <div class="msg" id="regSaveMsg"></div>
         <button class="btn-out" id="saveRegBtn" type="button">Маалыматты сактоо</button>
@@ -225,16 +214,11 @@
     <div class="top">
       <button class="owner-trigger" id="ownerHeaderBtn" type="button" title="Профиль">
         <span class="av-sm" id="topAvBox"></span>
-        <div class="acc-wrap">
-          <div class="owner-title-row">
-            <span class="acc" id="accLbl"></span>
-            <span class="chev">›</span>
-          </div>
-          <span class="acc-sub" id="accSubLbl"></span>
-        </div>
+        <span class="acc" id="accLbl"></span>
+        <span class="chev">›</span>
       </button>
       <div class="top-btns">
-        <span class="eye-cnt" id="topLoginEye" title="Кирүүлөрдүн саны">👁 0</span>
+        <span class="stat-badge" id="topRegUsersBadge" title="Катталган колдонуучулар">👥 0</span>
         <button class="sm" id="swBtn" type="button">Чыгуу</button>
       </div>
     </div>
@@ -339,11 +323,10 @@
         <div class="prof-top">
           <div class="av-lg" id="profAvBox"></div>
           <div class="p-name" id="profPreviewName" style="margin-bottom:0"></div>
-          <div class="acc-sub" id="profAccInfo"></div>
           <div class="prof-badges">
-            <span class="eye-cnt" id="profFollowersBadge">👁 0</span>
-            <span class="eye-cnt" id="profFollowingBadge">0</span>
-            <span class="eye-cnt" id="profLoginEye">👁 0</span>
+            <span class="stat-badge" id="profRegUsersBadge">👥 0</span>
+            <span class="stat-badge" id="profFollowersBadge">👁 0</span>
+            <span class="stat-badge" id="profFollowingBadge">0</span>
           </div>
           <button class="sm" id="toggleFollowMgrBtn" type="button">Катталуучуларды башкаруу</button>
         </div>
@@ -361,16 +344,12 @@
         <div class="photo-tools">
           <label class="photo-lbl" id="lblProfName">Аты жана фамилиясы *:</label>
           <input class="in" id="profNameIn" type="text" placeholder="Аты жана фамилиясы..." style="padding:9px 10px;font-size:13px" />
-
           <label class="photo-lbl" id="lblProfPhone">Телефон номери *:</label>
           <input class="in" id="profPhoneIn" type="tel" placeholder="+996 700 123 456" style="padding:9px 10px;font-size:13px" />
-
           <label class="photo-lbl" id="lblProfEmail">Электрондук почта *:</label>
           <input class="in" id="profEmailIn" type="email" placeholder="name@example.com" style="padding:9px 10px;font-size:13px" />
-
           <label class="photo-lbl" id="lblProfRegion">Жашаган область *:</label>
           <select class="in" id="profRegionIn" style="padding:9px 10px;font-size:13px"></select>
-
           <label class="photo-lbl" id="lblProfAv">Аватар (телефондон сүрөт же шилтеме):</label>
           <input type="file" id="profAvFile" accept="image/*" style="font-size:12px" />
           <input class="in" id="profAvUrl" type="text" placeholder="Же аватардын шилтемеси (URL)..." style="padding:9px 10px;font-size:12.5px" />
@@ -412,186 +391,102 @@ const DEF = ["Хлорофитум","Эпипремнум золотистый",
 const REGIONS_BY_LANG = {
   ky: [
     ["", "-- Областты тандаңыз --"],
-    ["КР: Бишкек ш.", "Кыргызстан — Бишкек ш."],
-    ["КР: Чүй облусу", "Кыргызстан — Чүй облусу"],
-    ["КР: Ош ш.", "Кыргызстан — Ош ш."],
-    ["КР: Ош облусу", "Кыргызстан — Ош облусу"],
-    ["КР: Ысык-Көл облусу", "Кыргызстан — Ысык-Көл облусу"],
-    ["КР: Жалал-Абад облусу", "Кыргызстан — Жалал-Абад облусу"],
-    ["КР: Нарын облусу", "Кыргызстан — Нарын облусу"],
-    ["КР: Талас облусу", "Кыргызстан — Талас облусу"],
+    ["КР: Бишкек ш.", "Кыргызстан — Бишкек ш."], ["КР: Чүй облусу", "Кыргызстан — Чүй облусу"],
+    ["КР: Ош ш.", "Кыргызстан — Ош ш."], ["КР: Ош облусу", "Кыргызстан — Ош облусу"],
+    ["КР: Ысык-Көл облусу", "Кыргызстан — Ысык-Көл облусу"], ["КР: Жалал-Абад облусу", "Кыргызстан — Жалал-Абад облусу"],
+    ["КР: Нарын облусу", "Кыргызстан — Нарын облусу"], ["КР: Талас облусу", "Кыргызстан — Талас облусу"],
     ["КР: Баткен облусу", "Кыргызстан — Баткен облусу"],
-    ["Өзбекстан: Ташкент ш.", "Өзбекстан — Ташкент ш."],
-    ["Өзбекстан: Ташкент облусу", "Өзбекстан — Ташкент облусу"],
-    ["Өзбекстан: Анжиан облусу", "Өзбекстан — Анжиан облусу"],
-    ["Өзбекстан: Фергана облусу", "Өзбекстан — Фергана облусу"],
-    ["Өзбекстан: Наманган облусу", "Өзбекстан — Наманган облусу"],
-    ["Өзбекстан: Самарканд облусу", "Өзбекстан — Самарканд облусу"],
-    ["Өзбекстан: Бухара облусу", "Өзбекстан — Бухара облусу"],
-    ["Өзбекстан: Кашкадарыя облусу", "Өзбекстан — Кашкадарыя облусу"],
-    ["Өзбекстан: Сурхандарыя облусу", "Өзбекстан — Сурхандарыя облусу"],
-    ["Өзбекстан: Навои облусу", "Өзбекстан — Навои облусу"],
-    ["Өзбекстан: Жиззак облусу", "Өзбекстан — Жиззак облусу"],
-    ["Өзбекстан: Сырдарыя облусу", "Өзбекстан — Сырдарыя облусу"],
-    ["Өзбекстан: Хорезм облусу", "Өзбекстан — Хорезм облусу"],
-    ["Өзбекстан: Каракалпакстан", "Өзбекстан — Каракалпакстан"],
-    ["Казакстан: Алматы ш.", "Казакстан — Алматы ш."],
-    ["Казакстан: Астана ш.", "Казакстан — Астана ш."],
-    ["Казакстан: Шымкент ш.", "Казакстан — Шымкент ш."],
-    ["Казакстан: Алматы облусу", "Казакстан — Алматы облусу"],
-    ["Казакстан: Жамбыл облусу", "Казакстан — Жамбыл облусу"],
-    ["Казакстан: Түркстан облусу", "Казакстан — Түркстан облусу"],
-    ["Казакстан: Караганда облусу", "Казакстан — Караганда облусу"],
-    ["Казакстан: Чыгыш Казакстан облусу", "Казакстан — Чыгыш Казакстан облусу"],
-    ["Казакстан: Батыш Казакстан облусу", "Казакстан — Батыш Казакстан облусу"],
-    ["Казакстан: Павлодар облусу", "Казакстан — Павлодар облусу"],
-    ["Казакстан: Костанай облусу", "Казакстан — Костанай облусу"],
-    ["Казакстан: Түндүк Казакстан облусу", "Казакстан — Түндүк Казакстан облусу"],
-    ["Казакстан: Акмоло облусу", "Казакстан — Акмоло облусу"],
-    ["Казакстан: Актөбө облусу", "Казакстан — Актөбө облусу"],
-    ["Казакстан: Атырау облусу", "Казакстан — Атырау облусу"],
-    ["Казакстан: Мангистау облусу", "Казакстан — Мангистау облусу"],
-    ["Казакстан: Абай облусу", "Казакстан — Абай облусу"],
-    ["Казакстан: Жетысу облусу", "Казакстан — Жетысу облусу"],
+    ["Өзбекстан: Ташкент ш.", "Өзбекстан — Ташкент ш."], ["Өзбекстан: Ташкент облусу", "Өзбекстан — Ташкент облусу"],
+    ["Өзбекстан: Анжиан облусу", "Өзбекстан — Анжиан облусу"], ["Өзбекстан: Фергана облусу", "Өзбекстан — Фергана облусу"],
+    ["Өзбекстан: Наманган облусу", "Өзбекстан — Наманган облусу"], ["Өзбекстан: Самарканд облусу", "Өзбекстан — Самарканд облусу"],
+    ["Өзбекстан: Бухара облусу", "Өзбекстан — Бухара облусу"], ["Өзбекстан: Кашкадарыя облусу", "Өзбекстан — Кашкадарыя облусу"],
+    ["Өзбекстан: Сурхандарыя облусу", "Өзбекстан — Сурхандарыя облусу"], ["Өзбекстан: Навои облусу", "Өзбекстан — Навои облусу"],
+    ["Өзбекстан: Жиззак облусу", "Өзбекстан — Жиззак облусу"], ["Өзбекстан: Сырдарыя облусу", "Өзбекстан — Сырдарыя облусу"],
+    ["Өзбекстан: Хорезм облусу", "Өзбекстан — Хорезм облусу"], ["Өзбекстан: Каракалпакстан", "Өзбекстан — Каракалпакстан"],
+    ["Казакстан: Алматы ш.", "Казакстан — Алматы ш."], ["Казакстан: Астана ш.", "Казакстан — Астана ш."],
+    ["Казакстан: Шымкент ш.", "Казакстан — Шымкент ш."], ["Казакстан: Алматы облусу", "Казакстан — Алматы облусу"],
+    ["Казакстан: Жамбыл облусу", "Казакстан — Жамбыл облусу"], ["Казакстан: Түркстан облусу", "Казакстан — Түркстан облусу"],
+    ["Казакстан: Караганда облусу", "Казакстан — Караганда облусу"], ["Казакстан: Чыгыш Казакстан облусу", "Казакстан — Чыгыш Казакстан облусу"],
+    ["Казакстан: Батыш Казакстан облусу", "Казакстан — Батыш Казакстан облусу"], ["Казакстан: Павлодар облусу", "Казакстан — Павлодар облусу"],
+    ["Казакстан: Костанай облусу", "Казакстан — Костанай облусу"], ["Казакстан: Түндүк Казакстан облусу", "Казакстан — Түндүк Казакстан облусу"],
+    ["Казакстан: Акмоло облусу", "Казакстан — Акмоло облусу"], ["Казакстан: Актөбө облусу", "Казакстан — Актөбө облусу"],
+    ["Казакстан: Атырау облусу", "Казакстан — Атырау облусу"], ["Казакстан: Мангистау облусу", "Казакстан — Мангистау облусу"],
+    ["Казакстан: Абай облусу", "Казакстан — Абай облусу"], ["Казакстан: Жетысу облусу", "Казакстан — Жетысу облусу"],
     ["Казакстан: Улытау облусу", "Казакстан — Улытау облусу"],
-    ["Россия: Москва ш.", "Россия — Москва ш."],
-    ["Россия: Москва облусу", "Россия — Москва облусу"],
-    ["Россия: Санкт-Петербург ш.", "Россия — Санкт-Петербург ш."],
-    ["Россия: Новосибирск облусу", "Россия — Новосибирск облусу"],
-    ["Россия: Свердловск облусу", "Россия — Свердловск облусу"],
-    ["Россия: Татарстан", "Россия — Татарстан"],
-    ["Россия: Краснодар крайы", "Россия — Краснодар крайы"],
-    ["Россия: Красноярск крайы", "Россия — Красноярск крайы"],
-    ["Россия: Самара облусу", "Россия — Самара облусу"],
-    ["Россия: Челябинск облусу", "Россия — Челябинск облусу"],
-    ["Россия: Башкортостан", "Россия — Башкортостан"],
-    ["Россия: Ростов облусу", "Россия — Ростов облусу"],
-    ["Россия: Омск облусу", "Россия — Омск облусу"],
-    ["Россия: Түндүк Осетия — Алания", "Россия — Түндүк Осетия — Алания"],
-    ["Россия: Дагестан", "Россия — Дагестан"],
-    ["Россия: Чечня", "Россия — Чечня"]
+    ["Россия: Москва ш.", "Россия — Москва ш."], ["Россия: Москва облусу", "Россия — Москва облусу"],
+    ["Россия: Санкт-Петербург ш.", "Россия — Санкт-Петербург ш."], ["Россия: Новосибирск облусу", "Россия — Новосибирск облусу"],
+    ["Россия: Свердловск облусу", "Россия — Свердловск облусу"], ["Россия: Татарстан", "Россия — Татарстан"],
+    ["Россия: Краснодар крайы", "Россия — Краснодар крайы"], ["Россия: Красноярск крайы", "Россия — Красноярск крайы"],
+    ["Россия: Самара облусу", "Россия — Самара облусу"], ["Россия: Челябинск облусу", "Россия — Челябинск облусу"],
+    ["Россия: Башкортостан", "Россия — Башкортостан"], ["Россия: Ростов облусу", "Россия — Ростов облусу"],
+    ["Россия: Омск облусу", "Россия — Омск облусу"], ["Россия: Түндүк Осетия — Алания", "Россия — Түндүк Осетия — Алания"],
+    ["Россия: Дагестан", "Россия — Дагестан"], ["Россия: Чечня", "Россия — Чечня"]
   ],
   ru: [
     ["", "-- Выберите область / регион --"],
-    ["КР: Бишкек ш.", "Кыргызстан — г. Бишкек"],
-    ["КР: Чүй облусу", "Кыргызстан — Чуйская область"],
-    ["КР: Ош ш.", "Кыргызстан — г. Ош"],
-    ["КР: Ош облусу", "Кыргызстан — Ошская область"],
-    ["КР: Ысык-Көл облусу", "Кыргызстан — Иссык-Кульская область"],
-    ["КР: Жалал-Абад облусу", "Кыргызстан — Джалал-Абадская область"],
-    ["КР: Нарын облусу", "Кыргызстан — Нарынская область"],
-    ["КР: Талас облусу", "Кыргызстан — Таласская область"],
+    ["КР: Бишкек ш.", "Кыргызстан — г. Бишкек"], ["КР: Чүй облусу", "Кыргызстан — Чуйская область"],
+    ["КР: Ош ш.", "Кыргызстан — г. Ош"], ["КР: Ош облусу", "Кыргызстан — Ошская область"],
+    ["КР: Ысык-Көл облусу", "Кыргызстан — Иссык-Кульская область"], ["КР: Жалал-Абад облусу", "Кыргызстан — Джалал-Абадская область"],
+    ["КР: Нарын облусу", "Кыргызстан — Нарынская область"], ["КР: Талас облусу", "Кыргызстан — Таласская область"],
     ["КР: Баткен облусу", "Кыргызстан — Баткенская область"],
-    ["Өзбекстан: Ташкент ш.", "Узбекистан — г. Ташкент"],
-    ["Өзбекстан: Ташкент облусу", "Узбекистан — Ташкентская область"],
-    ["Өзбекстан: Анжиан облусу", "Узбекистан — Андижанская область"],
-    ["Өзбекстан: Фергана облусу", "Узбекистан — Ферганская область"],
-    ["Өзбекстан: Наманган облусу", "Узбекистан — Наманганская область"],
-    ["Өзбекстан: Самарканд облусу", "Узбекистан — Самаркандская область"],
-    ["Өзбекстан: Бухара облусу", "Узбекистан — Бухарская область"],
-    ["Өзбекстан: Кашкадарыя облусу", "Узбекистан — Кашкадарьинская область"],
-    ["Өзбекстан: Сурхандарыя облусу", "Узбекистан — Сурхандарьинская область"],
-    ["Өзбекстан: Навои облусу", "Узбекистан — Навоийская область"],
-    ["Өзбекстан: Жиззак облусу", "Узбекистан — Джизакская область"],
-    ["Өзбекстан: Сырдарыя облусу", "Узбекистан — Сырдарьинская область"],
-    ["Өзбекстан: Хорезм облусу", "Узбекистан — Хорезмская область"],
-    ["Өзбекстан: Каракалпакстан", "Узбекистан — Республика Каракалпакстан"],
-    ["Казакстан: Алматы ш.", "Казахстан — г. Алматы"],
-    ["Казакстан: Астана ш.", "Казахстан — г. Астана"],
-    ["Казакстан: Шымкент ш.", "Казахстан — г. Шымкент"],
-    ["Казакстан: Алматы облусу", "Казахстан — Алматинская область"],
-    ["Казакстан: Жамбыл облусу", "Казахстан — Жамбылская область"],
-    ["Казакстан: Түркстан облусу", "Казахстан — Туркестанская область"],
-    ["Казакстан: Караганда облусу", "Казахстан — Карагандинская область"],
-    ["Казакстан: Чыгыш Казакстан облусу", "Казахстан — Восточно-Казахстанская обл."],
-    ["Казакстан: Батыш Казакстан облусу", "Казахстан — Западно-Казахстанская обл."],
-    ["Казакстан: Павлодар облусу", "Казахстан — Павлодарская область"],
-    ["Казакстан: Костанай облусу", "Казахстан — Костанайская область"],
-    ["Казакстан: Түндүк Казакстан облусу", "Казахстан — Северо-Казахстанская обл."],
-    ["Казакстан: Акмоло облусу", "Казахстан — Акмолинская область"],
-    ["Казакстан: Актөбө облусу", "Казахстан — Актюбинская область"],
-    ["Казакстан: Атырау облусу", "Казахстан — Атырауская область"],
-    ["Казакстан: Мангистау облусу", "Казахстан — Мангистауская область"],
-    ["Казакстан: Абай облусу", "Казахстан — Абайская область"],
-    ["Казакстан: Жетысу облусу", "Казахстан — Жетысуская область"],
+    ["Өзбекстан: Ташкент ш.", "Узбекистан — г. Ташкент"], ["Өзбекстан: Ташкент облусу", "Узбекистан — Ташкентская область"],
+    ["Өзбекстан: Анжиан облусу", "Узбекистан — Андижанская область"], ["Өзбекстан: Фергана облусу", "Узбекистан — Ферганская область"],
+    ["Өзбекстан: Наманган облусу", "Узбекистан — Наманганская область"], ["Өзбекстан: Самарканд облусу", "Узбекистан — Самаркандская область"],
+    ["Өзбекстан: Бухара облусу", "Узбекистан — Бухарская область"], ["Өзбекстан: Кашкадарыя облусу", "Узбекистан — Кашкадарьинская область"],
+    ["Өзбекстан: Сурхандарыя облусу", "Узбекистан — Сурхандарьинская область"], ["Өзбекстан: Навои облусу", "Узбекистан — Навоийская область"],
+    ["Өзбекстан: Жиззак облусу", "Узбекистан — Джизакская область"], ["Өзбекстан: Сырдарыя облусу", "Узбекистан — Сырдарьинская область"],
+    ["Өзбекстан: Хорезм облусу", "Узбекистан — Хорезмская область"], ["Өзбекстан: Каракалпакстан", "Узбекистан — Республика Каракалпакстан"],
+    ["Казакстан: Алматы ш.", "Казахстан — г. Алматы"], ["Казакстан: Астана ш.", "Казахстан — г. Астана"],
+    ["Казакстан: Шымкент ш.", "Казахстан — г. Шымкент"], ["Казакстан: Алматы облусу", "Казахстан — Алматинская область"],
+    ["Казакстан: Жамбыл облусу", "Казахстан — Жамбылская область"], ["Казакстан: Түркстан облусу", "Казахстан — Туркестанская область"],
+    ["Казакстан: Караганда облусу", "Казахстан — Карагандинская область"], ["Казакстан: Чыгыш Казакстан облусу", "Казахстан — Восточно-Казахстанская обл."],
+    ["Казакстан: Батыш Казакстан облусу", "Казахстан — Западно-Казахстанская обл."], ["Казакстан: Павлодар облусу", "Казахстан — Павлодарская область"],
+    ["Казакстан: Костанай облусу", "Казахстан — Костанайская область"], ["Казакстан: Түндүк Казакстан облусу", "Казахстан — Северо-Казахстанская обл."],
+    ["Казакстан: Акмоло облусу", "Казахстан — Акмолинская область"], ["Казакстан: Актөбө облусу", "Казахстан — Актюбинская область"],
+    ["Казакстан: Атырау облусу", "Казахстан — Атырауская область"], ["Казакстан: Мангистау облусу", "Казахстан — Мангистауская область"],
+    ["Казакстан: Абай облусу", "Казахстан — Абайская область"], ["Казакстан: Жетысу облусу", "Казахстан — Жетысуская область"],
     ["Казакстан: Улытау облусу", "Казахстан — Улытауская область"],
-    ["Россия: Москва ш.", "Россия — г. Москва"],
-    ["Россия: Москва облусу", "Россия — Московская область"],
-    ["Россия: Санкт-Петербург ш.", "Россия — г. Санкт-Петербург"],
-    ["Россия: Новосибирск облусу", "Россия — Новосибирская область"],
-    ["Россия: Свердловск облусу", "Россия — Свердловская область"],
-    ["Россия: Татарстан", "Россия — Республика Татарстан"],
-    ["Россия: Краснодар крайы", "Россия — Краснодарский край"],
-    ["Россия: Красноярск крайы", "Россия — Красноярский край"],
-    ["Россия: Самара облусу", "Россия — Самарская область"],
-    ["Россия: Челябинск облусу", "Россия — Челябинская область"],
-    ["Россия: Башкортостан", "Россия — Республика Башкортостан"],
-    ["Россия: Ростов облусу", "Россия — Ростовская область"],
-    ["Россия: Омск облусу", "Россия — Омская область"],
-    ["Россия: Түндүк Осетия — Алания", "Россия — Северная Осетия — Алания"],
-    ["Россия: Дагестан", "Россия — Республика Дагестан"],
-    ["Россия: Чечня", "Россия — Чеченская Республика"]
+    ["Россия: Москва ш.", "Россия — г. Москва"], ["Россия: Москва облусу", "Россия — Московская область"],
+    ["Россия: Санкт-Петербург ш.", "Россия — г. Санкт-Петербург"], ["Россия: Новосибирск облусу", "Россия — Новосибирская область"],
+    ["Россия: Свердловск облусу", "Россия — Свердловская область"], ["Россия: Татарстан", "Россия — Республика Татарстан"],
+    ["Россия: Краснодар крайы", "Россия — Краснодарский край"], ["Россия: Красноярск крайы", "Россия — Красноярский край"],
+    ["Россия: Самара облусу", "Россия — Самарская область"], ["Россия: Челябинск облусу", "Россия — Челябинская область"],
+    ["Россия: Башкортостан", "Россия — Республика Башкортостан"], ["Россия: Ростов облусу", "Россия — Ростовская область"],
+    ["Россия: Омск облусу", "Россия — Омская область"], ["Россия: Түндүк Осетия — Алания", "Россия — Северная Осетия — Алания"],
+    ["Россия: Дагестан", "Россия — Республика Дагестан"], ["Россия: Чечня", "Россия — Чеченская Республика"]
   ],
   uz: [
     ["", "-- Viloyat / hududni tanlang --"],
-    ["КР: Бишкек ш.", "Qirgʻiziston — Bishkek sh."],
-    ["КР: Чүй облусу", "Qirgʻiziston — Chuy viloyati"],
-    ["КР: Ош ш.", "Qirgʻiziston — Oʻsh sh."],
-    ["КР: Ош облусу", "Qirgʻiziston — Oʻsh viloyati"],
-    ["КР: Ысык-Көл облусу", "Qirgʻiziston — Issiqkoʻl viloyati"],
-    ["КР: Жалал-Абад облусу", "Qirgʻiziston — Jalolobod viloyati"],
-    ["КР: Нарын облусу", "Qirgʻiziston — Norin viloyati"],
-    ["КР: Талас облусу", "Qirgʻiziston — Talas viloyati"],
+    ["КР: Бишкек ш.", "Qirgʻiziston — Bishkek sh."], ["КР: Чүй облусу", "Qirgʻiziston — Chuy viloyati"],
+    ["КР: Ош ш.", "Qirgʻiziston — Oʻsh sh."], ["КР: Ош облусу", "Qirgʻiziston — Oʻsh viloyati"],
+    ["КР: Ысык-Көл облусу", "Qirgʻiziston — Issiqkoʻl viloyati"], ["КР: Жалал-Абад облусу", "Qirgʻiziston — Jalolobod viloyati"],
+    ["КР: Нарын облусу", "Qirgʻiziston — Norin viloyati"], ["КР: Талас облусу", "Qirgʻiziston — Talas viloyati"],
     ["КР: Баткен облусу", "Qirgʻiziston — Botken viloyati"],
-    ["Өзбекстан: Ташкент ш.", "Oʻzbekiston — Toshkent sh."],
-    ["Өзбекстан: Ташкент облусу", "Oʻzbekiston — Toshkent viloyati"],
-    ["Өзбекстан: Анжиан облусу", "Oʻzbekiston — Andijon viloyati"],
-    ["Өзбекстан: Фергана облусу", "Oʻzbekiston — Fargʻona viloyati"],
-    ["Өзбекстан: Наманган облусу", "Oʻzbekiston — Namangan viloyati"],
-    ["Өзбекстан: Самарканд облусу", "Oʻzbekiston — Samarqand viloyati"],
-    ["Өзбекстан: Бухара облусу", "Oʻzbekiston — Buxoro viloyati"],
-    ["Өзбекстан: Кашкадарыя облусу", "Oʻzbekiston — Qashqadaryo viloyati"],
-    ["Өзбекстан: Сурхандарыя облусу", "Oʻzbekiston — Surxondaryo viloyati"],
-    ["Өзбекстан: Навои облусу", "Oʻzbekiston — Navoiy viloyati"],
-    ["Өзбекстан: Жиззак облусу", "Oʻzbekiston — Jizzax viloyati"],
-    ["Өзбекстан: Сырдарыя облусу", "Oʻzbekiston — Sirdaryo viloyati"],
-    ["Өзбекстан: Хорезм облусу", "Oʻzbekiston — Xorazm viloyati"],
-    ["Өзбекстан: Каракалпакстан", "Oʻzbekiston — Qoraqalpogʻiston"],
-    ["Казакстан: Алматы ш.", "Qozogʻiston — Olmaota sh."],
-    ["Казакстан: Астана ш.", "Qozogʻiston — Ostona sh."],
-    ["Казакстан: Шымкент ш.", "Qozogʻiston — Chimkent sh."],
-    ["Казакстан: Алматы облусу", "Qozogʻiston — Olmaota viloyati"],
-    ["Казакстан: Жамбыл облусу", "Qozogʻiston — Jambul viloyati"],
-    ["Казакстан: Түркстан облусу", "Qozogʻiston — Turkiston viloyati"],
-    ["Казакстан: Караганда облусу", "Qozogʻiston — Qaragʻanda viloyati"],
-    ["Казакстан: Чыгыш Казакстан облусу", "Qozogʻiston — Sharqiy Qozogʻiston vil."],
-    ["Казакстан: Батыш Казакстан облусу", "Qozogʻiston — Gʻarbiy Qozogʻiston vil."],
-    ["Казакстан: Павлодар облусу", "Qozogʻiston — Pavlodar viloyati"],
-    ["Казакстан: Костанай облусу", "Qozogʻiston — Qoʻstanay viloyati"],
-    ["Казакстан: Түндүк Казакстан облусу", "Qozogʻiston — Shimoliy Qozogʻiston vil."],
-    ["Казакстан: Акмоло облусу", "Qozogʻiston — Oqmoʻla viloyati"],
-    ["Казакстан: Актөбө облусу", "Qozogʻiston — Oqtoʻba viloyati"],
-    ["Казакстан: Атырау облусу", "Qozogʻiston — Atirau viloyati"],
-    ["Казакстан: Мангистау облусу", "Qozogʻiston — Mangʻistau viloyati"],
-    ["Казакстан: Абай облусу", "Qozogʻiston — Abay viloyati"],
-    ["Казакстан: Жетысу облусу", "Qozogʻiston — Jetisu viloyati"],
+    ["Өзбекстан: Ташкент ш.", "Oʻzbekiston — Toshkent sh."], ["Өзбекстан: Ташкент облусу", "Oʻzbekiston — Toshkent viloyati"],
+    ["Өзбекстан: Анжиан облусу", "Oʻzbekiston — Andijon viloyati"], ["Өзбекстан: Фергана облусу", "Oʻzbekiston — Fargʻona viloyati"],
+    ["Өзбекстан: Наманган облусу", "Oʻzbekiston — Namangan viloyati"], ["Өзбекстан: Самарканд облусу", "Oʻzbekiston — Samarqand viloyati"],
+    ["Өзбекстан: Бухара облусу", "Oʻzbekiston — Buxoro viloyati"], ["Өзбекстан: Кашкадарыя облусу", "Oʻzbekiston — Qashqadaryo viloyati"],
+    ["Өзбекстан: Сурхандарыя облусу", "Oʻzbekiston — Surxondaryo viloyati"], ["Өзбекстан: Навои облусу", "Oʻzbekiston — Navoiy viloyati"],
+    ["Өзбекстан: Жиззак облусу", "Oʻzbekiston — Jizzax viloyati"], ["Өзбекстан: Сырдарыя облусу", "Oʻzbekiston — Sirdaryo viloyati"],
+    ["Өзбекстан: Хорезм облусу", "Oʻzbekiston — Xorazm viloyati"], ["Өзбекстан: Каракалпакстан", "Oʻzbekiston — Qoraqalpogʻiston"],
+    ["Казакстан: Алматы ш.", "Qozogʻiston — Olmaota sh."], ["Казакстан: Астана ш.", "Qozogʻiston — Ostona sh."],
+    ["Казакстан: Шымкент ш.", "Qozogʻiston — Chimkent sh."], ["Казакстан: Алматы облусу", "Qozogʻiston — Olmaota viloyati"],
+    ["Казакстан: Жамбыл облусу", "Qozogʻiston — Jambul viloyati"], ["Казакстан: Түркстан облусу", "Qozogʻiston — Turkiston viloyati"],
+    ["Казакстан: Караганда облусу", "Qozogʻiston — Qaragʻanda viloyati"], ["Казакстан: Чыгыш Казакстан облусу", "Qozogʻiston — Sharqiy Qozogʻiston vil."],
+    ["Казакстан: Батыш Казакстан облусу", "Qozogʻiston — Gʻarbiy Qozogʻiston vil."], ["Казакстан: Павлодар облусу", "Qozogʻiston — Pavlodar viloyati"],
+    ["Казакстан: Костанай облусу", "Qozogʻiston — Qoʻstanay viloyati"], ["Казакстан: Түндүк Казакстан облусу", "Qozogʻiston — Shimoliy Qozogʻiston vil."],
+    ["Казакстан: Акмоло облусу", "Qozogʻiston — Oqmoʻla viloyati"], ["Казакстан: Актөбө облусу", "Qozogʻiston — Oqtoʻba viloyati"],
+    ["Казакстан: Атырау облусу", "Qozogʻiston — Atirau viloyati"], ["Казакстан: Мангистау облусу", "Qozogʻiston — Mangʻistau viloyati"],
+    ["Казакстан: Абай облусу", "Qozogʻiston — Abay viloyati"], ["Казакстан: Жетысу облусу", "Qozogʻiston — Jetisu viloyati"],
     ["Казакстан: Улытау облусу", "Qozogʻiston — Ulitov viloyati"],
-    ["Россия: Москва ш.", "Rossiya — Moskva sh."],
-    ["Россия: Москва облусу", "Rossiya — Moskva viloyati"],
-    ["Россия: Санкт-Петербург ш.", "Rossiya — Sankt-Peterburg sh."],
-    ["Россия: Новосибирск облусу", "Rossiya — Novosibirsk viloyati"],
-    ["Россия: Свердловск облусу", "Rossiya — Sverdlovsk viloyati"],
-    ["Россия: Татарстан", "Rossiya — Tatariston"],
-    ["Россия: Краснодар крайы", "Rossiya — Krasnodar oʻlkasi"],
-    ["Россия: Красноярск крайы", "Rossiya — Krasnoyarsk oʻlkasi"],
-    ["Россия: Самара облусу", "Rossiya — Samara viloyati"],
-    ["Россия: Челябинск облусу", "Rossiya — Chelyabinsk viloyati"],
-    ["Россия: Башкортостан", "Rossiya — Boshqirdiston"],
-    ["Россия: Ростов облусу", "Rossiya — Rostov viloyati"],
-    ["Россия: Омск облусу", "Rossiya — Omsk viloyati"],
-    ["Россия: Түндүк Осетия — Алания", "Rossiya — Shimoliy Osetiya — Alaniya"],
-    ["Россия: Дагестан", "Rossiya — Dogʻiston"],
-    ["Россия: Чечня", "Rossiya — Checheniston"]
+    ["Россия: Москва ш.", "Rossiya — Moskva sh."], ["Россия: Москва облусу", "Rossiya — Moskva viloyati"],
+    ["Россия: Санкт-Петербург ш.", "Rossiya — Sankt-Peterburg sh."], ["Россия: Новосибирск облусу", "Rossiya — Novosibirsk viloyati"],
+    ["Россия: Свердловск облусу", "Rossiya — Sverdlovsk viloyati"], ["Россия: Татарстан", "Rossiya — Tatariston"],
+    ["Россия: Краснодар крайы", "Rossiya — Krasnodar oʻlkasi"], ["Россия: Красноярск крайы", "Rossiya — Krasnoyarsk oʻlkasi"],
+    ["Россия: Самара облусу", "Rossiya — Samara viloyati"], ["Россия: Челябинск облусу", "Rossiya — Chelyabinsk viloyati"],
+    ["Россия: Башкортостан", "Rossiya — Boshqirdiston"], ["Россия: Ростов облусу", "Rossiya — Rostov viloyati"],
+    ["Россия: Омск облусу", "Rossiya — Omsk viloyati"], ["Россия: Түндүк Осетия — Алания", "Rossiya — Shimoliy Osetiya — Alaniya"],
+    ["Россия: Дагестан", "Rossiya — Dogʻiston"], ["Россия: Чечня", "Rossiya — Checheniston"]
   ]
 };
 
@@ -603,11 +498,9 @@ const POS_OPTIONS_BY_LANG = {
 
 const I18N = {
   ky: {
-    langTrig: "Тил",
-    sub: "Өсүмдүктөр жөнүндө баарлашуу", orReg: "же толук катталуу", regTitle: "Милдеттүү катталуу аянты",
+    langTrig: "Тил", sub: "Өсүмдүктөр жөнүндө баарлашуу", orReg: "же толук катталуу", regTitle: "Милдеттүү катталуу аянты",
     regNote: "Бир жолу толтуруп сактасаңыз, кийинки кирүүлөрдө кайра жазуунун кереги жок.",
-    savedQuickBtn: "Сакталган аккаунт менен кирүү",
-    savedQuickPrefix: "Сакталган аккаунт: ",
+    savedQuickBtn: "Сакталган аккаунт менен кирүү", savedQuickPrefix: "Сакталган аккаунт: ",
     lblFullName: "Аты жана фамилиясы", phFullName: "Мисалы: Айгүл Токтосунова", lblPhone: "Телефон номери", phPhone: "Мисалы: +996 700 123 456",
     lblEmail: "Электрондук почта", phEmail: "Мисалы: name@example.com", lblRegion: "Жашаган область", lblPass: "Сыр сөз", phPass: "Кеминде 4 белги",
     show: "Көрүү", hide: "Жашыруу", saveRegBtn: "Маалыматты сактоо", regSavedMsg: "Маалыматтар сакталды.", openBtn: "Катталуу жана ачуу", logoutBtn: "Чыгуу",
@@ -636,8 +529,8 @@ const I18N = {
     errRegion: "Жашаган облусуңузду тандаңыз.", errPassLen: "Сыр сөздү кеминде 4 белгиден турган кылып жазыңыз.",
     errWrongPass: "Бул электрондук почта мурда катталган, бирок сыр сөз туура эмес.",
     errSave: "Маалыматты сактоодо ката кетти. Кайра аракет кылыңыз.",
-    followersSuffix: "катталуучу", followingSuffix: "катталган", loginsSuffix: "кирүү",
-    profSubFallback: "Профильди көрүү / өзгөртүү", profSaved: "Бардык каттоо маалыматтары сакталды.", avCleared: "Аватар өчүрүлдү.",
+    followersSuffix: "катталуучу", followingSuffix: "катталган", regUsersSuffix: "катталган",
+    profSaved: "Бардык каттоо маалыматтары сакталды.", avCleared: "Аватар өчүрүлдү.",
     emptyPosts: "Азырынча жүктөлгөн гүлдөр жок.", noSearchPosts: "Изделген тема же видео табылган жок.",
     emptyQa: "Азырынча суроолор жок. Биринчи суроону бериңиз!", noSearchQa: "Изделген суроо табылган жок.",
     delPostBtn: "Постту өчүрүү", copyLinkBtn: "Шилтемени көчүрүү",
@@ -659,11 +552,9 @@ const I18N = {
     stepDeletedSuffix: " тастыкталып өчүрүлдү.", clearedAllMsg: "Бардык гүлдөр жок деп өчүрүлдү."
   },
   ru: {
-    langTrig: "Язык",
-    sub: "Общение о комнатных растениях", orReg: "или полная регистрация", regTitle: "Обязательная регистрация",
+    langTrig: "Язык", sub: "Общение о комнатных растениях", orReg: "или полная регистрация", regTitle: "Обязательная регистрация",
     regNote: "Заполните один раз — при следующих входах вводить данные заново не нужно.",
-    savedQuickBtn: "Войти в сохранённый аккаунт",
-    savedQuickPrefix: "Сохранённый аккаунт: ",
+    savedQuickBtn: "Войти в сохранённый аккаунт", savedQuickPrefix: "Сохранённый аккаунт: ",
     lblFullName: "Имя и фамилия", phFullName: "Например: Айгуль Токтосунова", lblPhone: "Номер телефона", phPhone: "Например: +996 700 123 456",
     lblEmail: "Электронная почта", phEmail: "Например: name@example.com", lblRegion: "Область проживания", lblPass: "Пароль", phPass: "Минимум 4 символа",
     show: "Показать", hide: "Скрыть", saveRegBtn: "Сохранить данные", regSavedMsg: "Данные сохранены.", openBtn: "Зарегистрироваться и войти", logoutBtn: "Выйти",
@@ -692,8 +583,8 @@ const I18N = {
     errRegion: "Выберите область проживания.", errPassLen: "Пароль должен содержать не менее 4 символов.",
     errWrongPass: "Этот email уже зарегистрирован, но пароль неверный.",
     errSave: "Ошибка сохранения данных. Попробуйте ещё раз.",
-    followersSuffix: "подписчиков", followingSuffix: "подписок", loginsSuffix: "входов",
-    profSubFallback: "Просмотр / изменение профиля", profSaved: "Все данные регистрации сохранены.", avCleared: "Аватар удалён.",
+    followersSuffix: "подписчиков", followingSuffix: "подписок", regUsersSuffix: "зарегистрировано",
+    profSaved: "Все данные регистрации сохранены.", avCleared: "Аватар удалён.",
     emptyPosts: "Опубликованных постов пока нет.", noSearchPosts: "По вашему запросу посты или видео не найдены.",
     emptyQa: "Вопросов пока нет. Задайте первый вопрос!", noSearchQa: "Подходящих вопросов не найдено.",
     delPostBtn: "Удалить пост", copyLinkBtn: "Копировать ссылку",
@@ -715,11 +606,9 @@ const I18N = {
     stepDeletedSuffix: " удалено.", clearedAllMsg: "Все выбранные растения очищены."
   },
   uz: {
-    langTrig: "Til",
-    sub: "Oʻsimliklar haqida suhbat", orReg: "yoki toʻliq roʻyxatdan oʻtish", regTitle: "Majburiy roʻyxatdan oʻtish maydoni",
+    langTrig: "Til", sub: "Oʻsimliklar haqida suhbat", orReg: "yoki toʻliq roʻyxatdan oʻtish", regTitle: "Majburiy roʻyxatdan oʻtish maydoni",
     regNote: "Bir marta toʻldirib saqlasangiz, keyingi kirishlarda qayta yozish shart emas.",
-    savedQuickBtn: "Saqlangan akkaunt bilan kirish",
-    savedQuickPrefix: "Saqlangan akkaunt: ",
+    savedQuickBtn: "Saqlangan akkaunt bilan kirish", savedQuickPrefix: "Saqlangan akkaunt: ",
     lblFullName: "Ism va familiya", phFullName: "Masalan: Oygul Toʻxtasinova", lblPhone: "Telefon raqami", phPhone: "Masalan: +996 700 123 456",
     lblEmail: "Elektron pochta", phEmail: "Masalan: name@example.com", lblRegion: "Yashash viloyati", lblPass: "Parol", phPass: "Kamida 4 belgi",
     show: "Koʻrish", hide: "Yashirish", saveRegBtn: "Maʼlumotni saqlash", regSavedMsg: "Maʼlumotlar saqlandi.", openBtn: "Roʻyxatdan oʻtish va kirish", logoutBtn: "Chiqish",
@@ -748,8 +637,8 @@ const I18N = {
     errRegion: "Yashash viloyatini tanlang.", errPassLen: "Parol kamida 4 belgidan iborat boʻlishi kerak.",
     errWrongPass: "Bu elektron pochta oldin roʻyxatdan oʻtgan, ammo parol notoʻgʻri.",
     errSave: "Maʼlumotni saqlashda xatolik. Qayta urinib koʻring.",
-    followersSuffix: "obunachi", followingSuffix: "obuna", loginsSuffix: "kirish",
-    profSubFallback: "Profilni koʻrish / oʻzgartirish", profSaved: "Barcha roʻyxat maʼlumotlari saqlandi.", avCleared: "Avatar oʻchirildi.",
+    followersSuffix: "obunachi", followingSuffix: "obuna", regUsersSuffix: "roʻyxatdan oʻtgan",
+    profSaved: "Barcha roʻyxat maʼlumotlari saqlandi.", avCleared: "Avatar oʻchirildi.",
     emptyPosts: "Hozircha yuklangan postlar yoʻq.", noSearchPosts: "Qidiruv boʻyicha post yoki video topilmadi.",
     emptyQa: "Hozircha savollar yoʻq. Birinchi savolni bering!", noSearchQa: "Mos savollar topilmadi.",
     delPostBtn: "Postni oʻchirish", copyLinkBtn: "Havolani nusxalash",
@@ -773,16 +662,16 @@ const I18N = {
 };
 
 const PLANT_PROFILES = {
-  "Хлорофитум": { bio: "Хлорофитум (анын ичинде хлорофитум вариегатный да популярдуу) — жашыл жана ак-сары тилкелүү жалбырактуу, үйдөгү эң жандуу өсүмдүктөрдүн бири. «Усики» бутактарында бат эле жаңы көчөттөрдү байлайт.", traits: ["Вариегаттык тилкелүү жалбырактуу түрлөрү бар","Тез көбөйөт жана жаңы көчөттөрдү берет","Абаны жакшы тазалайт","Кургакчылыкка да, ысыкка да чыдамдуу"] },
-  "Эпипремнум золотистый": { bio: "Эпипремнум золотистый — жүрөк формасындагы алтын-жашыл жалбырактары бар ийкемдүү лиана. Терезенин жанында салаңдап же тирөөч менен өйдө чырмалып өсөт.", traits: ["Алтын-жашыл өңдөгү кооз жалбырактары бар","Тез өсөт жана калемчеден оңой көбөйөт","Жарык аз жерлерге да көнөт","Сууну ашыкча бербесеңиз, ыңгайлуу өсөт"] },
-  "Alocasia Jacklyn": { bio: "Alocasia Jacklyn — терең оймолуу, кесилген өзгөчө жалбырактары жана кара-жашыл тамырчалары менен айырмаланган кооз алоказия.", traits: ["Өзгөчө оймолуу жалбырак формасы бар","Түйүнүнөн (клубень) көбөйтүлөт","Жарык, бирок түз тийген күндөн корголгон жерди сүйөт","Топурагы аба өткөргүч жана жеңил болушу керек"] },
-  "Alocasia Venom": { bio: "Alocasia Venom — кочкул, өзгөчө рельефтүү жалбырактары менен коллекциялык өсүмдүктөрдүн катарына кирген көрктүү гүл.", traits: ["Кочкул жана өзгөчө текстуралуу жалбырактар","Интерьерде өзгөчө акцент болуп турат","Абанын нымдуулугуна жана жылуулукка сезимтал","Сууну токтотуп койбой, туура режимде сугаруу маанилүү"] },
-  "Alocasia Regal Shields": { bio: "Alocasia Regal Shields — чоң, калың жалбырактарынын үстү кочкул жашыл, асты кызгылт-күрөң реңкте болуп көрк берип турган алоказия.", traits: ["Чоң жана калың жалбырактары бар","Жалбырагынын арты кочкул кызгылт-күрөң түстө","Түйүн аркылуу көбөйтүлөт","Сууну токтотуп албай, жумшак сугаруу талап кылынат"] },
-  "Камелия": { bio: "Камелия — жалтырак, кочкул жашыл жалбырактары жана розага окшош назик гүлдөрү менен өзгөчөлөнгөн кооз өсүмдүк.", traits: ["Жалтырак жашыл жалбырактары жана кооз гүлдөрү бар","Салкыныраак жана жарык жерди жакшы көрөт","Кычкылдатылган, жеңил топуракты сүйөт","Гүл бүчүрлөрү байлаганда кескин орун алмаштырбаган оң"] },
-  "Азалия": { bio: "Азалия — гүлдөгөн маалда бүткүл бадалы назик гүлдөргө толуп, бөлмөгө өзгөчө көрк берген кооз гүлдүү өсүмдүк.", traits: ["Көп жана кооз гүлдөйт","Салкыныраак, жарык жерди жактырат","Топурагын өтө кургатып жибербөө керек","Гүлдөп бүткөндөн кийин формасын келтирип кыркса болот"] },
-  "Монстера": { bio: "Монстера — чоң, тешиктүү жана оймолуу жалбырактары бар, аба тамырлары (воздушные корни) өсүп чыгуучу белгилүү интерьер гүлү.", traits: ["Чоң оймолуу жалбырактары жана аба тамырлары бар","Интерьерге абдан кооз көрк берет","Убакыттын өтүшү менен бийик жана кенен өсөт","Жарык, бирок түз күндөн корголгон жерде жакшы өсөт"] },
-  "Спатифиллум": { bio: "Спатифиллум — жарашыктуу жашыл жалбырактары жана ак «желкен» гүлдөрү менен үйдө тынч, жагымдуу көрүнүш жараткан гүл.", traits: ["Кооз жашыл жалбырактары жана ак гүлдөрү бар","Абаны жакшы тазалайт","Суу сураганда жалбырактары бир аз ылдыйлайт","Жарыктан бир аз көлөкөгө чейинки жерлерде өсөт"] },
-  "Замиокулькас": { bio: "Замиокулькас — жылтырак, калың жалбырактары жана жер астындагы түйүндөрү бар, үйдө ишенимдүү өскөн өсүмдүк.", traits: ["Жылтырак жана тыгыз жалбырактары бар","Жер астындагы түйүндөрүндө ным сактайт","Сууну аз талап кылат, ашыкча суудан сактоо керек","Интерьерде узак убакыт кооз сакталат"] }
+  "Хлорофитум": { bio: "Хлорофитум (анын ичинде хлорофитум вариегатный да популярдуу) — жашыл жана ак-сары тилкелүү жалбырактуу, үйдөгү эң жандуу өсүмдүктөрдүн бири.", traits: ["Вариегаттык тилкелүү жалбырактуу түрлөрү бар","Тез көбөйөт жана жаңы көчөттөрдү берет","Абаны жакшы тазалайт","Кургакчылыкка да, ысыкка да чыдамдуу"] },
+  "Эпипремнум золотистый": { bio: "Эпипремнум золотистый — жүрөк формасындагы алтын-жашыл жалбырактары бар ийкемдүү лиана.", traits: ["Алтын-жашыл өңдөгү кооз жалбырактары бар","Тез өсөт жана калемчеден оңой көбөйөт","Жарык аз жерлерге да көнөт","Сууну ашыкча бербесеңиз, ыңгайлуу өсөт"] },
+  "Alocasia Jacklyn": { bio: "Alocasia Jacklyn — терең оймолуу, кесилген өзгөчө жалбырактары бар кооз алоказия.", traits: ["Өзгөчө оймолуу жалбырак формасы бар","Түйүнүнөн (клубень) көбөйтүлөт","Жарык, бирок түз тийген күндөн корголгон жерди сүйөт","Топурагы аба өткөргүч жана жеңил болушу керек"] },
+  "Alocasia Venom": { bio: "Alocasia Venom — кочкул, өзгөчө рельефтүү жалбырактары бар коллекциялык өсүмдүк.", traits: ["Кочкул жана өзгөчө текстуралуу жалбырактар","Интерьерде өзгөчө акцент болуп турат","Абанын нымдуулугуна жана жылуулукка сезимтал","Сууну токтотуп койбой, туура режимде сугаруу маанилүү"] },
+  "Alocasia Regal Shields": { bio: "Alocasia Regal Shields — чоң, калың жалбырактарынын үстү кочкул жашыл, асты кызгылт-күрөң алоказия.", traits: ["Чоң жана калың жалбырактары бар","Жалбырагынын арты кочкул кызгылт-күрөң түстө","Түйүн аркылуу көбөйтүлөт","Сууну токтотуп албай, жумшак сугаруу талап кылынат"] },
+  "Камелия": { bio: "Камелия — жалтырак, кочкул жашыл жалбырактары жана назик гүлдөрү бар кооз өсүмдүк.", traits: ["Жалтырак жашыл жалбырактары жана кооз гүлдөрү бар","Салкыныраак жана жарык жерди жакшы көрөт","Кычкылдатылган, жеңил топуракты сүйөт","Гүл бүчүрлөрү байлаганда кескин орун алмаштырбаган оң"] },
+  "Азалия": { bio: "Азалия — гүлдөгөн маалда бүткүл бадалы назик гүлдөргө толуп, бөлмөгө өзгөчө көрк берген гүл.", traits: ["Көп жана кооз гүлдөйт","Салкыныраак, жарык жерди жактырат","Топурагын өтө кургатып жибербөө керек","Гүлдөп бүткөндөн кийин формасын келтирип кыркса болот"] },
+  "Монстера": { bio: "Монстера — чоң, тешиктүү жана оймолуу жалбырактары бар белгилүү интерьер гүлү.", traits: ["Чоң оймолуу жалбырактары жана аба тамырлары бар","Интерьерге абдан кооз көрк берет","Убакыттын өтүшү менен бийик жана кенен өсөт","Жарык, бирок түз күндөн корголгон жерде жакшы өсөт"] },
+  "Спатифиллум": { bio: "Спатифиллум — жарашыктуу жашыл жалбырактары жана ак «желкен» гүлдөрү бар кооз гүл.", traits: ["Кооз жашыл жалбырактары жана ак гүлдөрү бар","Абаны жакшы тазалайт","Суу сураганда жалбырактары бир аз ылдыйлайт","Жарыктан бир аз көлөкөгө чейинки жерлерде өсөт"] },
+  "Замиокулькас": { bio: "Замиокулькас — жылтырак, калың жалбырактары жана жер астындагы түйүндөрү бар өсүмдүк.", traits: ["Жылтырак жана тыгыз жалбырактары бар","Жер астындагы түйүндөрүндө ным сактайт","Сууну аз талап кылат, ашыкча суудан сактоо керек","Интерьерде узак убакыт кооз сакталат"] }
 };
 const PALETTES = [["#235838","#4a9663","#a8d5ba"],["#1f4e5f","#3b8ea5","#ace0ec"],["#3b5249","#6b8f71","#c4d7c7"],["#4a3f35","#8c7a6b","#dfd6cd"],["#2c5e4f","#52a68a","#b5e5d4"],["#3d4f2f","#739652","#cfe3b8"]];
 
@@ -796,88 +685,27 @@ function makeUniqueSvg(name) {
   return "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(svg);
 }
 
-const K_P = "vd_plants_v3", K_U = "vd_users_v3", K_PH = "vd_photos_v3", K_C = "vd_chat_v1", K_A = "vd_auth_v1", K_PR = "vd_profiles_v1", K_L = "vd_login_views_v1", K_Q = "vd_qa_v1", K_F = "vd_follows_v1", K_LNG = "vd_lang_v1", K_S = "vd_session_v1", K_DR = "vd_draft_reg_v1";
-let curLang = "ky";
-let langMenuOpen = false;
-let cur = "", prevTab = "sel", curDetailPlant = "", draftImg = "", draftAv = "", editingQaId = null, chatFilterMode = "all", chatSearchQuery = "", qaFilterMode = "all", qaSearchQuery = "";
+const K_P = "vd_plants_v3", K_U = "vd_users_v3", K_PH = "vd_photos_v3", K_C = "vd_chat_v1", K_A = "vd_auth_v1", K_PR = "vd_profiles_v1", K_Q = "vd_qa_v1", K_F = "vd_follows_v1", K_LNG = "vd_lang_v1", K_S = "vd_session_v1", K_DR = "vd_draft_reg_v1";
+let curLang = "ky", langMenuOpen = false, cur = "", prevTab = "sel", curDetailPlant = "", draftImg = "", draftAv = "", chatFilterMode = "all", chatSearchQuery = "", qaFilterMode = "all", qaSearchQuery = "";
 let delMarkedSet = new Set();
 let listCollapsed = { sel: false, cat: false, chat: false, qa: false };
 
-function readStore(key, fallback) {
-  try { const v = localStorage.getItem(key); return v ? JSON.parse(v) : fallback; } catch (e) { return fallback; }
-}
-function writeStore(key, val) {
-  try { localStorage.setItem(key, JSON.stringify(val)); return true; } catch (e) { return false; }
-}
-
-function getSavedSessionEmail() {
-  try {
-    const raw = localStorage.getItem(K_S);
-    return raw ? String(raw).trim() : "";
-  } catch (e) {
-    return "";
-  }
-}
-
-function setSavedSessionEmail(email) {
-  try {
-    if (email) localStorage.setItem(K_S, email.trim());
-    else localStorage.removeItem(K_S);
-  } catch (e) {}
-}
-
-function getDraftReg() {
-  return readStore(K_DR, { name: "", phone: "", email: "", region: "", pass: "" });
-}
-
-function saveDraftReg() {
-  writeStore(K_DR, {
-    name: fullNameIn.value,
-    phone: phoneIn.value,
-    email: emailIn.value,
-    region: regionIn.value,
-    pass: passIn.value
-  });
-}
-
-function getSavedLang() {
-  try {
-    const raw = localStorage.getItem(K_LNG);
-    if (raw && I18N[raw]) return raw;
-  } catch (e) {}
-  return "ky";
-}
-
-function setSavedLang(lng) {
-  try { localStorage.setItem(K_LNG, lng); } catch (e) {}
-}
-
-function tr(key) {
-  const dict = I18N[curLang] || I18N.ky;
-  return dict[key] !== undefined ? dict[key] : I18N.ky[key];
-}
-
-function populateSelectOptions(selectEl, pairs, selectedVal) {
-  if (!selectEl) return;
-  const prev = selectedVal !== undefined ? selectedVal : selectEl.value;
-  selectEl.innerHTML = "";
-  pairs.forEach(([val, lbl]) => {
-    const opt = document.createElement("option");
-    opt.value = val;
-    opt.textContent = lbl;
-    selectEl.appendChild(opt);
-  });
-  if (prev !== undefined) selectEl.value = prev;
-}
+const readStore = (k, fb) => { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : fb; } catch (e) { return fb; } };
+const writeStore = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch (e) { return false; } };
+const getSavedSessionEmail = () => { try { return (localStorage.getItem(K_S) || "").trim(); } catch (e) { return ""; } };
+const setSavedSessionEmail = em => { try { em ? localStorage.setItem(K_S, em.trim()) : localStorage.removeItem(K_S); } catch (e) {} };
+const getSavedLang = () => { try { const r = localStorage.getItem(K_LNG); return r && I18N[r] ? r : "ky"; } catch (e) { return "ky"; } };
+const setSavedLang = l => { try { localStorage.setItem(K_LNG, l); } catch (e) {} };
+const tr = k => (I18N[curLang] && I18N[curLang][k] !== undefined) ? I18N[curLang][k] : I18N.ky[k];
 
 const getP = () => { const p = readStore(K_P, null); return Array.isArray(p) && p.length ? p : [...DEF]; };
 const setP = v => writeStore(K_P, v);
 const getAllU = () => readStore(K_U, {});
-const getU = k => getAllU()[k] || {owned:[],adv:[]};
-const setU = (k,d) => { const a = getAllU(); a[k] = d; writeStore(K_U, a); };
+const getU = k => getAllU()[k] || { owned: [], adv: [] };
+const setU = (k, d) => { const a = getAllU(); a[k] = d; writeStore(K_U, a); };
 const getPhotos = () => readStore(K_PH, {});
-const setPhoto = (name, src) => { const p = getPhotos(); p[name] = src; writeStore(K_PH, p); };
-const removePhoto = name => { const p = getPhotos(); delete p[name]; writeStore(K_PH, p); };
+const setPhoto = (n, s) => { const p = getPhotos(); p[n] = s; writeStore(K_PH, p); };
+const removePhoto = n => { const p = getPhotos(); delete p[n]; writeStore(K_PH, p); };
 const getPosts = () => readStore(K_C, []);
 const setPosts = v => writeStore(K_C, v);
 const getQa = () => readStore(K_Q, []);
@@ -886,101 +714,64 @@ const getAuthMap = () => readStore(K_A, {});
 const setAuthMap = v => writeStore(K_A, v);
 const getAllProfiles = () => readStore(K_PR, {});
 const setAllProfiles = v => writeStore(K_PR, v);
-const getLoginViews = () => readStore(K_L, {});
-const setLoginViews = v => writeStore(K_L, v);
 const getAllFollows = () => readStore(K_F, {});
 const setAllFollows = v => writeStore(K_F, v);
 
+function getRegisteredUsersCount() {
+  const keys = new Set();
+  Object.keys(getAllProfiles()).forEach(k => k && keys.add(k.toLowerCase()));
+  Object.keys(getAuthMap()).forEach(k => k && keys.add(k.toLowerCase()));
+  return keys.size;
+}
+
+function populateSelectOptions(selectEl, pairs, selectedVal) {
+  if (!selectEl) return;
+  const prev = selectedVal !== undefined ? selectedVal : selectEl.value;
+  selectEl.innerHTML = "";
+  pairs.forEach(([val, lbl]) => {
+    const opt = document.createElement("option");
+    opt.value = val; opt.textContent = lbl; selectEl.appendChild(opt);
+  });
+  if (prev !== undefined) selectEl.value = prev;
+}
+
 function getUserFollows(accKey) {
   if (!accKey) return { followers: [], following: [] };
-  const map = getAllFollows();
-  const data = map[accKey.toLowerCase()];
-  if (!data) return { followers: [], following: [] };
-  return {
-    followers: Array.isArray(data.followers) ? data.followers : [],
-    following: Array.isArray(data.following) ? data.following : []
-  };
+  const d = getAllFollows()[accKey.toLowerCase()] || {};
+  return { followers: Array.isArray(d.followers) ? d.followers : [], following: Array.isArray(d.following) ? d.following : [] };
 }
 
 function setUserFollows(accKey, data) {
   if (!accKey) return;
   const map = getAllFollows();
-  map[accKey.toLowerCase()] = {
-    followers: Array.isArray(data.followers) ? data.followers : [],
-    following: Array.isArray(data.following) ? data.following : []
-  };
+  map[accKey.toLowerCase()] = { followers: data.followers || [], following: data.following || [] };
   setAllFollows(map);
 }
 
-function getUserLoginCount(accKey) {
-  if (!accKey) return 0;
-  const map = getLoginViews();
-  const c = map[accKey.toLowerCase()];
-  return typeof c === "number" && c > 0 ? c : 1;
-}
-
-function incrementUserLoginCount(accKey) {
-  if (!accKey) return 1;
-  const map = getLoginViews();
-  const k = accKey.toLowerCase();
-  const next = (typeof map[k] === "number" && map[k] > 0 ? map[k] : 0) + 1;
-  map[k] = next;
-  setLoginViews(map);
-  return next;
-}
-
-function makeEyeBadge(count, suffix) {
+function makeEyeBadge(count) {
   const span = document.createElement("span");
-  span.className = "eye-cnt";
-  const num = Number.isFinite(count) && count >= 0 ? count : 1;
-  span.textContent = "👁 " + num + (suffix ? " " + suffix : "");
+  span.className = "stat-badge";
+  span.textContent = "👁 " + (Number.isFinite(count) && count >= 0 ? count : 1);
   return span;
 }
 
-function bumpPostViews(postId) {
-  const all = getPosts();
-  const target = all.find(x => x.id === postId);
-  if (target) {
-    target.views = (typeof target.views === "number" && target.views >= 0 ? target.views : 1) + 1;
-    setPosts(all);
-    renderChat();
-  }
-}
-
-function bumpQaViews(qaId) {
-  const all = getQa();
-  const target = all.find(x => x.id === qaId);
-  if (target) {
-    target.views = (typeof target.views === "number" && target.views >= 0 ? target.views : 1) + 1;
-    setQa(all);
-    renderQa();
-  }
+function bumpViews(listGetter, listSetter, id, renderFn) {
+  const all = listGetter();
+  const t = all.find(x => x.id === id);
+  if (t) { t.views = (t.views || 1) + 1; listSetter(all); renderFn(); }
 }
 
 function copyTextFallback(text) {
-  if (navigator.clipboard && navigator.clipboard.writeText) {
-    navigator.clipboard.writeText(text).catch(() => {});
-  }
+  if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).catch(() => {});
   const ta = document.createElement("textarea");
-  ta.value = text;
-  ta.style.position = "fixed";
-  ta.style.opacity = "0";
-  document.body.appendChild(ta);
-  ta.select();
+  ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
+  document.body.appendChild(ta); ta.select();
   try { document.execCommand("copy"); } catch (e) {}
   ta.remove();
 }
 
-function getProfile(accKey) {
-  const k = (accKey || "").toLowerCase();
-  const map = getAllProfiles();
-  return map[k] || { name: "", phone: "", email: "", region: "", avatar: "" };
-}
-
-function getDisplayName(accKey) {
-  const pr = getProfile(accKey);
-  return (pr.name && pr.name.trim()) ? pr.name.trim() : accKey;
-}
+const getProfile = accKey => getAllProfiles()[(accKey || "").toLowerCase()] || { name: "", phone: "", email: "", region: "", avatar: "" };
+const getDisplayName = accKey => { const pr = getProfile(accKey); return (pr.name && pr.name.trim()) ? pr.name.trim() : accKey; };
 
 function fillAvatarEl(el, accKey, fallbackName) {
   el.innerHTML = "";
@@ -989,216 +780,108 @@ function fillAvatarEl(el, accKey, fallbackName) {
   const initial = labelText ? labelText.charAt(0).toUpperCase() : "?";
   if (pr.avatar) {
     const im = document.createElement("img");
-    im.src = pr.avatar;
-    im.alt = labelText;
-    im.onerror = () => {
-      el.innerHTML = "";
-      el.textContent = initial;
-    };
+    im.src = pr.avatar; im.alt = labelText;
+    im.onerror = () => { el.innerHTML = ""; el.textContent = initial; };
     el.appendChild(im);
   } else {
     el.textContent = initial;
   }
 }
 
-const brandHdr = document.getElementById("brandHdr");
-const togBtn = document.getElementById("togBtn");
-const fullNameIn = document.getElementById("fullNameIn");
-const phoneIn = document.getElementById("phoneIn");
-const emailIn = document.getElementById("emailIn");
-const regionIn = document.getElementById("regionIn");
-const passIn = document.getElementById("passIn");
-const errTxt = document.getElementById("errTxt");
-const regSaveMsg = document.getElementById("regSaveMsg");
-const saveRegBtn = document.getElementById("saveRegBtn");
-const savedQuickBox = document.getElementById("savedQuickBox");
-const savedQuickTitle = document.getElementById("savedQuickTitle");
-const quickEnterBtn = document.getElementById("quickEnterBtn");
-const loginSec = document.getElementById("loginSec");
-const appSec = document.getElementById("appSec");
-const accLbl = document.getElementById("accLbl");
-const accSubLbl = document.getElementById("accSubLbl");
-const topAvBox = document.getElementById("topAvBox");
-const topLoginEye = document.getElementById("topLoginEye");
-const profLoginEye = document.getElementById("profLoginEye");
-const profFollowersBadge = document.getElementById("profFollowersBadge");
-const profFollowingBadge = document.getElementById("profFollowingBadge");
-const swBtn = document.getElementById("swBtn");
-const ownerHeaderBtn = document.getElementById("ownerHeaderBtn");
-const openBtn = document.getElementById("openBtn");
-const postPosIn = document.getElementById("postPosIn");
-const profRegionIn = document.getElementById("profRegionIn");
+const brandHdr = document.getElementById("brandHdr"), togBtn = document.getElementById("togBtn"), fullNameIn = document.getElementById("fullNameIn"), phoneIn = document.getElementById("phoneIn"), emailIn = document.getElementById("emailIn"), regionIn = document.getElementById("regionIn"), passIn = document.getElementById("passIn"), errTxt = document.getElementById("errTxt"), regSaveMsg = document.getElementById("regSaveMsg"), saveRegBtn = document.getElementById("saveRegBtn"), savedQuickBox = document.getElementById("savedQuickBox"), savedQuickTitle = document.getElementById("savedQuickTitle"), quickEnterBtn = document.getElementById("quickEnterBtn"), loginSec = document.getElementById("loginSec"), appSec = document.getElementById("appSec"), accLbl = document.getElementById("accLbl"), topAvBox = document.getElementById("topAvBox"), topRegUsersBadge = document.getElementById("topRegUsersBadge"), profRegUsersBadge = document.getElementById("profRegUsersBadge"), profFollowersBadge = document.getElementById("profFollowersBadge"), profFollowingBadge = document.getElementById("profFollowingBadge"), swBtn = document.getElementById("swBtn"), ownerHeaderBtn = document.getElementById("ownerHeaderBtn"), openBtn = document.getElementById("openBtn"), postPosIn = document.getElementById("postPosIn"), profRegionIn = document.getElementById("profRegionIn");
+
+const getDraftReg = () => readStore(K_DR, { name: "", phone: "", email: "", region: "", pass: "" });
+const saveDraftReg = () => writeStore(K_DR, { name: fullNameIn.value, phone: phoneIn.value, email: emailIn.value, region: regionIn.value, pass: passIn.value });
 
 function findAnySavedAccount() {
-  const savedEmail = getSavedSessionEmail();
-  const profilesMap = getAllProfiles();
-  if (savedEmail && profilesMap[savedEmail.toLowerCase()]) {
-    return profilesMap[savedEmail.toLowerCase()];
-  }
-  const keys = Object.keys(profilesMap);
-  for (let i = 0; i < keys.length; i++) {
-    const p = profilesMap[keys[i]];
-    if (p && p.email && p.name) return p;
-  }
+  const savedEmail = getSavedSessionEmail(), profilesMap = getAllProfiles();
+  if (savedEmail && profilesMap[savedEmail.toLowerCase()]) return profilesMap[savedEmail.toLowerCase()];
+  for (const k of Object.keys(profilesMap)) { if (profilesMap[k] && profilesMap[k].email && profilesMap[k].name) return profilesMap[k]; }
   return null;
 }
 
 function refreshSavedQuickBanner() {
   const acc = findAnySavedAccount();
+  savedQuickBox.style.display = (acc && acc.email) ? "flex" : "none";
   if (acc && acc.email) {
-    savedQuickBox.style.display = "flex";
     savedQuickTitle.textContent = tr("savedQuickPrefix") + (acc.name || acc.email);
     quickEnterBtn.textContent = tr("savedQuickBtn");
-  } else {
-    savedQuickBox.style.display = "none";
   }
 }
 
 function syncLangMenuUI() {
-  document.querySelectorAll(".lang-menu").forEach(menu => {
-    menu.classList.toggle("open", langMenuOpen);
-  });
+  document.querySelectorAll(".lang-menu").forEach(m => m.classList.toggle("open", langMenuOpen));
   document.querySelectorAll("[data-lang-trig]").forEach(btn => {
     btn.setAttribute("aria-expanded", langMenuOpen ? "true" : "false");
     const lbl = btn.querySelector(".lang-trig-lbl");
     if (lbl) lbl.textContent = tr("langTrig");
   });
-  document.querySelectorAll(".lang-btn").forEach(btn => {
-    btn.classList.toggle("on", btn.dataset.lang === curLang);
-  });
+  document.querySelectorAll(".lang-btn").forEach(btn => btn.classList.toggle("on", btn.dataset.lang === curLang));
 }
 
-document.querySelectorAll("[data-lang-trig]").forEach(btn => {
-  btn.addEventListener("click", e => {
-    e.stopPropagation();
-    langMenuOpen = !langMenuOpen;
-    syncLangMenuUI();
-  });
-});
+document.querySelectorAll("[data-lang-trig]").forEach(btn => btn.addEventListener("click", e => { e.stopPropagation(); langMenuOpen = !langMenuOpen; syncLangMenuUI(); }));
+document.addEventListener("click", e => { if (langMenuOpen && !e.target.closest(".lang-wrap")) { langMenuOpen = false; syncLangMenuUI(); } });
 
-document.addEventListener("click", e => {
-  if (!langMenuOpen) return;
-  if (!e.target.closest(".lang-wrap")) {
-    langMenuOpen = false;
-    syncLangMenuUI();
-  }
-});
+function setTexts(map) { Object.entries(map).forEach(([id, txt]) => { const el = document.getElementById(id); if (el) el.textContent = txt; }); }
+function setPlaceholders(map) { Object.entries(map).forEach(([id, ph]) => { const el = document.getElementById(id); if (el) el.placeholder = ph; }); }
 
 function applyLanguage(lng) {
-  if (!I18N[lng]) lng = "ky";
-  curLang = lng;
-  setSavedLang(lng);
-  document.documentElement.lang = lng;
+  curLang = I18N[lng] ? lng : "ky";
+  setSavedLang(curLang);
+  document.documentElement.lang = curLang;
   syncLangMenuUI();
 
-  populateSelectOptions(regionIn, REGIONS_BY_LANG[lng] || REGIONS_BY_LANG.ky, regionIn.value);
-  populateSelectOptions(profRegionIn, REGIONS_BY_LANG[lng] || REGIONS_BY_LANG.ky, profRegionIn.value);
-  populateSelectOptions(postPosIn, POS_OPTIONS_BY_LANG[lng] || POS_OPTIONS_BY_LANG.ky, postPosIn.value || "center");
+  populateSelectOptions(regionIn, REGIONS_BY_LANG[curLang] || REGIONS_BY_LANG.ky, regionIn.value);
+  populateSelectOptions(profRegionIn, REGIONS_BY_LANG[curLang] || REGIONS_BY_LANG.ky, profRegionIn.value);
+  populateSelectOptions(postPosIn, POS_OPTIONS_BY_LANG[curLang] || POS_OPTIONS_BY_LANG.ky, postPosIn.value || "center");
 
-  document.getElementById("hdrSubTxt").textContent = tr("sub");
-  document.getElementById("orRegTxt").textContent = tr("orReg");
-  document.getElementById("regTitleTxt").textContent = tr("regTitle");
-  document.getElementById("regNoteTxt").textContent = tr("regNote");
-  document.getElementById("lblFullName").textContent = tr("lblFullName");
-  fullNameIn.placeholder = tr("phFullName");
-  document.getElementById("lblPhone").textContent = tr("lblPhone");
-  phoneIn.placeholder = tr("phPhone");
-  document.getElementById("lblEmail").textContent = tr("lblEmail");
-  emailIn.placeholder = tr("phEmail");
-  document.getElementById("lblRegion").textContent = tr("lblRegion");
-  document.getElementById("lblPass").textContent = tr("lblPass");
-  passIn.placeholder = tr("phPass");
+  setTexts({
+    hdrSubTxt: tr("sub"), orRegTxt: tr("orReg"), regTitleTxt: tr("regTitle"), regNoteTxt: tr("regNote"),
+    lblFullName: tr("lblFullName"), lblPhone: tr("lblPhone"), lblEmail: tr("lblEmail"), lblRegion: tr("lblRegion"), lblPass: tr("lblPass"),
+    saveRegBtn: tr("saveRegBtn"), openBtn: tr("openBtn"), swBtn: tr("logoutBtn"),
+    tSel: tr("tSel"), tCat: tr("tCat"), tChat: tr("tChat"), tQa: tr("tQa"),
+    selBarLbl: tr("selBar"), catBarLbl: tr("catBar"),
+    toggleSelListBtn: listCollapsed.sel ? tr("openList") : tr("closeList"),
+    toggleCatListBtn: listCollapsed.cat ? tr("openList") : tr("closeList"),
+    toggleChatListBtn: listCollapsed.chat ? tr("openList") : tr("closeList"),
+    toggleQaListBtn: listCollapsed.qa ? tr("openList") : tr("closeList"),
+    addBtn: tr("addBtn"), saveBtn: tr("saveBtn"), stepDelBtn: tr("stepDelBtn"), clearAllBtn: tr("clearAllBtn"),
+    chatBoxTitle: tr("chatBoxTitle"), lblPostPos: tr("lblPostPos"), lblPostImg: tr("lblPostImg"), lblPostVid: tr("lblPostVid"),
+    pubPostBtn: tr("pubPostBtn"), resetChatFltBtn: tr("resetBtn"), fltAllBtn: tr("fltAll"), fltVidBtn: tr("fltVid"), chatListLbl: tr("chatListLbl"),
+    qaBoxTitle: tr("qaBoxTitle"), pubQaBtn: tr("pubQaBtn"), resetQaFltBtn: tr("resetBtn"), qaFltAllBtn: tr("fltAll"), qaFltWaitBtn: tr("qaFltWait"), qaListLbl: tr("qaListLbl"),
+    toggleFollowMgrBtn: tr("folMgrBtn"), folBoxTitle: tr("folBoxTitle"), addFollowerBtn: tr("addBtn"),
+    lblProfName: tr("lblProfName"), lblProfPhone: tr("lblProfPhone"), lblProfEmail: tr("lblProfEmail"), lblProfRegion: tr("lblProfRegion"), lblProfAv: tr("lblProfAv"),
+    saveProfBtn: tr("saveProfBtn"), clearAvBtn: tr("clearAvBtn"), backFromProfBtn: tr("backBtn"),
+    lblDetailPhoto: tr("lblDetailPhoto"), savePhotoUrlBtn: tr("savePhotoBtn"), resetPhotoBtn: tr("resetPhotoBtn"), backFromDetailBtn: tr("backBtn")
+  });
   togBtn.textContent = passIn.type === "password" ? tr("show") : tr("hide");
-  saveRegBtn.textContent = tr("saveRegBtn");
-  openBtn.textContent = tr("openBtn");
-  swBtn.textContent = tr("logoutBtn");
+  setPlaceholders({
+    fullNameIn: tr("phFullName"), phoneIn: tr("phPhone"), emailIn: tr("phEmail"), passIn: tr("phPass"),
+    newIn: tr("phNewPlant"), postPlantIn: tr("phPostPlant"), postParaIn: tr("phPostPara"),
+    postImgUrl: tr("phPostImgUrl"), postVidUrl: tr("phPostVidUrl"), postVidTitle: tr("phPostVidTitle"),
+    chatSearchIn: tr("phChatSearch"), qaPlantIn: tr("phQaPlant"), qaQuestionIn: tr("phQaQuestion"),
+    qaSearchIn: tr("phQaSearch"), followerNameIn: tr("phFollower"), profAvUrl: tr("phProfAvUrl"), photoUrlIn: tr("phDetailPhotoUrl")
+  });
   refreshSavedQuickBanner();
-
-  document.getElementById("tSel").textContent = tr("tSel");
-  document.getElementById("tCat").textContent = tr("tCat");
-  document.getElementById("tChat").textContent = tr("tChat");
-  document.getElementById("tQa").textContent = tr("tQa");
-
-  document.getElementById("selBarLbl").textContent = tr("selBar");
-  document.getElementById("catBarLbl").textContent = tr("catBar");
-  document.getElementById("toggleSelListBtn").textContent = listCollapsed.sel ? tr("openList") : tr("closeList");
-  document.getElementById("toggleCatListBtn").textContent = listCollapsed.cat ? tr("openList") : tr("closeList");
-  document.getElementById("toggleChatListBtn").textContent = listCollapsed.chat ? tr("openList") : tr("closeList");
-  document.getElementById("toggleQaListBtn").textContent = listCollapsed.qa ? tr("openList") : tr("closeList");
-
-  document.getElementById("newIn").placeholder = tr("phNewPlant");
-  document.getElementById("addBtn").textContent = tr("addBtn");
-  document.getElementById("saveBtn").textContent = tr("saveBtn");
-  document.getElementById("stepDelBtn").textContent = tr("stepDelBtn");
-  document.getElementById("clearAllBtn").textContent = tr("clearAllBtn");
-
-  document.getElementById("chatBoxTitle").textContent = tr("chatBoxTitle");
-  document.getElementById("postPlantIn").placeholder = tr("phPostPlant");
-  document.getElementById("postParaIn").placeholder = tr("phPostPara");
-  document.getElementById("lblPostPos").textContent = tr("lblPostPos");
-  document.getElementById("lblPostImg").textContent = tr("lblPostImg");
-  document.getElementById("postImgUrl").placeholder = tr("phPostImgUrl");
-  document.getElementById("lblPostVid").textContent = tr("lblPostVid");
-  document.getElementById("postVidUrl").placeholder = tr("phPostVidUrl");
-  document.getElementById("postVidTitle").placeholder = tr("phPostVidTitle");
-  document.getElementById("pubPostBtn").textContent = tr("pubPostBtn");
-  document.getElementById("chatSearchIn").placeholder = tr("phChatSearch");
-  document.getElementById("resetChatFltBtn").textContent = tr("resetBtn");
-  document.getElementById("fltAllBtn").textContent = tr("fltAll");
-  document.getElementById("fltVidBtn").textContent = tr("fltVid");
-  document.getElementById("chatListLbl").textContent = tr("chatListLbl");
-
-  document.getElementById("qaBoxTitle").textContent = tr("qaBoxTitle");
-  document.getElementById("qaPlantIn").placeholder = tr("phQaPlant");
-  document.getElementById("qaQuestionIn").placeholder = tr("phQaQuestion");
-  document.getElementById("pubQaBtn").textContent = tr("pubQaBtn");
-  document.getElementById("qaSearchIn").placeholder = tr("phQaSearch");
-  document.getElementById("resetQaFltBtn").textContent = tr("resetBtn");
-  document.getElementById("qaFltAllBtn").textContent = tr("fltAll");
-  document.getElementById("qaFltWaitBtn").textContent = tr("qaFltWait");
-  document.getElementById("qaListLbl").textContent = tr("qaListLbl");
-
-  document.getElementById("toggleFollowMgrBtn").textContent = tr("folMgrBtn");
-  document.getElementById("folBoxTitle").textContent = tr("folBoxTitle");
-  document.getElementById("followerNameIn").placeholder = tr("phFollower");
-  document.getElementById("addFollowerBtn").textContent = tr("addBtn");
-  document.getElementById("lblProfName").textContent = tr("lblProfName");
-  document.getElementById("lblProfPhone").textContent = tr("lblProfPhone");
-  document.getElementById("lblProfEmail").textContent = tr("lblProfEmail");
-  document.getElementById("lblProfRegion").textContent = tr("lblProfRegion");
-  document.getElementById("lblProfAv").textContent = tr("lblProfAv");
-  document.getElementById("profAvUrl").placeholder = tr("phProfAvUrl");
-  document.getElementById("saveProfBtn").textContent = tr("saveProfBtn");
-  document.getElementById("clearAvBtn").textContent = tr("clearAvBtn");
-  document.getElementById("backFromProfBtn").textContent = tr("backBtn");
-
-  document.getElementById("lblDetailPhoto").textContent = tr("lblDetailPhoto");
-  document.getElementById("photoUrlIn").placeholder = tr("phDetailPhotoUrl");
-  document.getElementById("savePhotoUrlBtn").textContent = tr("savePhotoBtn");
-  document.getElementById("resetPhotoBtn").textContent = tr("resetPhotoBtn");
-  document.getElementById("backFromDetailBtn").textContent = tr("backBtn");
 
   if (cur) {
     refreshTopUser();
-    if (document.getElementById("selView").style.display !== "none") renderSel();
-    if (document.getElementById("catView").style.display !== "none") renderCat();
-    if (document.getElementById("chatView").style.display !== "none") renderChat();
-    if (document.getElementById("qaView").style.display !== "none") renderQa();
-    if (document.getElementById("profileView").style.display !== "none") renderProfileEditor();
-    if (document.getElementById("detailView").style.display !== "none" && curDetailPlant) openPlantDetail(curDetailPlant);
+    if (selView.style.display !== "none") renderSel();
+    if (catView.style.display !== "none") renderCat();
+    if (chatView.style.display !== "none") renderChat();
+    if (qaView.style.display !== "none") renderQa();
+    if (profileView.style.display !== "none") renderProfileEditor();
+    if (detailView.style.display !== "none" && curDetailPlant) openPlantDetail(curDetailPlant);
   }
 }
 
-document.querySelectorAll(".lang-btn").forEach(btn => {
-  btn.addEventListener("click", () => {
-    langMenuOpen = false;
-    applyLanguage(btn.dataset.lang);
-  });
-});
+document.querySelectorAll(".lang-btn").forEach(btn => btn.addEventListener("click", () => { langMenuOpen = false; applyLanguage(btn.dataset.lang); }));
 
 function refreshFollowStats() {
   if (!cur) return;
-  const fol = getUserFollows(cur);
+  const fol = getUserFollows(cur), regCnt = getRegisteredUsersCount();
+  if (topRegUsersBadge) topRegUsersBadge.textContent = "👥 " + regCnt;
+  if (profRegUsersBadge) profRegUsersBadge.textContent = "👥 " + regCnt + " " + tr("regUsersSuffix");
   if (profFollowersBadge) profFollowersBadge.textContent = "👁 " + fol.followers.length + " " + tr("followersSuffix");
   if (profFollowingBadge) profFollowingBadge.textContent = fol.following.length + " " + tr("followingSuffix");
 }
@@ -1206,196 +889,99 @@ function refreshFollowStats() {
 function refreshTopUser() {
   if (!cur) return;
   const dName = getDisplayName(cur);
-  const lCnt = getUserLoginCount(cur);
   accLbl.textContent = dName;
-  accSubLbl.textContent = "";
-  accSubLbl.style.display = "none";
   fillAvatarEl(topAvBox, cur, dName);
-  topLoginEye.textContent = "👁 " + lCnt;
-  if (profLoginEye) profLoginEye.textContent = "👁 " + lCnt + " " + tr("loginsSuffix");
   refreshFollowStats();
 }
 
-function enterAppForUser(email, countLogin) {
-  cur = email;
-  setSavedSessionEmail(email);
-  langMenuOpen = false;
-  if (countLogin) incrementUserLoginCount(cur);
-  refreshTopUser();
-  brandHdr.style.display = "none";
-  loginSec.style.display = "none";
-  appSec.style.display = "block";
-  syncLangMenuUI();
-  openTab(getU(cur).owned.length ? "sel" : "cat");
+function enterAppForUser(email) {
+  cur = email; setSavedSessionEmail(email); langMenuOpen = false;
+  refreshTopUser(); brandHdr.style.display = "none"; loginSec.style.display = "none"; appSec.style.display = "block";
+  syncLangMenuUI(); openTab(getU(cur).owned.length ? "sel" : "cat");
 }
 
 function fillInputsFromSavedOrDraft() {
-  const dr = getDraftReg();
-  const acc = findAnySavedAccount();
+  const dr = getDraftReg(), acc = findAnySavedAccount();
   fullNameIn.value = dr.name || (acc ? acc.name : "") || "";
   phoneIn.value = dr.phone || (acc ? acc.phone : "") || "";
   emailIn.value = dr.email || (acc ? acc.email : "") || "";
-  const chosenRegion = dr.region || (acc ? acc.region : "") || "";
-  populateSelectOptions(regionIn, REGIONS_BY_LANG[curLang] || REGIONS_BY_LANG.ky, chosenRegion);
+  populateSelectOptions(regionIn, REGIONS_BY_LANG[curLang] || REGIONS_BY_LANG.ky, dr.region || (acc ? acc.region : "") || "");
   if (dr.pass) passIn.value = dr.pass;
 }
 
 function lockToLogin(clearSession) {
   if (clearSession) setSavedSessionEmail("");
-  cur = "";
-  draftAv = "";
-  langMenuOpen = false;
-  passIn.type = "password";
-  errTxt.style.display = "none";
-  errTxt.textContent = "";
-  regSaveMsg.textContent = "";
-  editingQaId = null;
-  delMarkedSet.clear();
-  appSec.style.display = "none";
-  brandHdr.style.display = "block";
-  loginSec.style.display = "block";
-  applyLanguage(getSavedLang());
-  fillInputsFromSavedOrDraft();
-  refreshSavedQuickBanner();
+  cur = ""; draftAv = ""; langMenuOpen = false; passIn.type = "password";
+  errTxt.style.display = "none"; errTxt.textContent = ""; regSaveMsg.textContent = ""; delMarkedSet.clear();
+  appSec.style.display = "none"; brandHdr.style.display = "block"; loginSec.style.display = "block";
+  applyLanguage(getSavedLang()); fillInputsFromSavedOrDraft(); refreshSavedQuickBanner();
 }
 
 function initSessionOrLogin() {
   applyLanguage(getSavedLang());
   const savedEmail = getSavedSessionEmail();
   if (savedEmail) {
-    const pr = getProfile(savedEmail);
-    const authMap = getAuthMap();
-    if (pr.email || authMap[savedEmail.toLowerCase()]) {
-      fillInputsFromSavedOrDraft();
-      enterAppForUser(pr.email || savedEmail, false);
-      return;
-    }
+    const pr = getProfile(savedEmail), authMap = getAuthMap();
+    if (pr.email || authMap[savedEmail.toLowerCase()]) { fillInputsFromSavedOrDraft(); enterAppForUser(pr.email || savedEmail); return; }
   }
   lockToLogin(false);
 }
 
 window.addEventListener("DOMContentLoaded", initSessionOrLogin);
-
 [fullNameIn, phoneIn, emailIn, regionIn, passIn].forEach(el => {
-  el.addEventListener("input", () => {
-    errTxt.style.display = "none";
-    saveDraftReg();
-  });
-  el.addEventListener("change", () => {
-    errTxt.style.display = "none";
-    saveDraftReg();
-  });
+  el.addEventListener("input", () => { errTxt.style.display = "none"; saveDraftReg(); });
+  el.addEventListener("change", () => { errTxt.style.display = "none"; saveDraftReg(); });
 });
 
-togBtn.addEventListener("click", () => {
-  const toText = passIn.type === "password";
-  passIn.type = toText ? "text" : "password";
-  togBtn.textContent = toText ? tr("hide") : tr("show");
-});
+togBtn.addEventListener("click", () => { const toText = passIn.type === "password"; passIn.type = toText ? "text" : "password"; togBtn.textContent = toText ? tr("hide") : tr("show"); });
 
-function isValidEmail(val) { return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val); }
-function hasValidPhone(val) { return val.replace(/\D/g, "").length >= 9; }
-function showRegError(msg, focusEl) {
-  regSaveMsg.textContent = "";
-  errTxt.textContent = msg;
-  errTxt.style.display = "block";
-  if (focusEl && typeof focusEl.focus === "function") focusEl.focus();
-}
+const isValidEmail = v => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);
+const hasValidPhone = v => v.replace(/\D/g, "").length >= 9;
+function showRegError(msg, focusEl) { regSaveMsg.textContent = ""; errTxt.textContent = msg; errTxt.style.display = "block"; if (focusEl && focusEl.focus) focusEl.focus(); }
 
 function saveRegistrationFields() {
-  const fullName = fullNameIn.value.trim();
-  const phone = phoneIn.value.trim();
-  const email = emailIn.value.trim();
-  const region = regionIn.value.trim();
-  const pass = passIn.value.trim();
-
+  const fullName = fullNameIn.value.trim(), phone = phoneIn.value.trim(), email = emailIn.value.trim(), region = regionIn.value.trim(), pass = passIn.value.trim();
   if (!fullName || fullName.split(/\s+/).length < 2) return showRegError(tr("errFullName"), fullNameIn), false;
   if (!phone || !hasValidPhone(phone)) return showRegError(tr("errPhone"), phoneIn), false;
   if (!email || !isValidEmail(email)) return showRegError(tr("errEmail"), emailIn), false;
   if (!region) return showRegError(tr("errRegion"), regionIn), false;
   if (!pass || pass.length < 4) return showRegError(tr("errPassLen"), passIn), false;
 
-  const emailKey = email.toLowerCase();
-  const authMap = getAuthMap();
-  const profilesMap = getAllProfiles();
-
-  if (authMap[emailKey] && authMap[emailKey] !== pass) {
-    return showRegError(tr("errWrongPass"), passIn), false;
-  }
-  if (!authMap[emailKey]) {
-    authMap[emailKey] = pass;
-    setAuthMap(authMap);
-  }
+  const emailKey = email.toLowerCase(), authMap = getAuthMap(), profilesMap = getAllProfiles();
+  if (authMap[emailKey] && authMap[emailKey] !== pass) return showRegError(tr("errWrongPass"), passIn), false;
+  if (!authMap[emailKey]) { authMap[emailKey] = pass; setAuthMap(authMap); }
 
   const existingProfile = profilesMap[emailKey] || {};
-  profilesMap[emailKey] = {
-    ...existingProfile,
-    name: fullName,
-    phone,
-    email,
-    region,
-    avatar: existingProfile.avatar || ""
-  };
-  if (!writeStore(K_PR, profilesMap)) {
-    return showRegError(tr("errSave")), false;
-  }
+  profilesMap[emailKey] = { ...existingProfile, name: fullName, phone, email, region, avatar: existingProfile.avatar || "" };
+  if (!writeStore(K_PR, profilesMap)) return showRegError(tr("errSave")), false;
 
-  setSavedSessionEmail(email);
-  saveDraftReg();
-  refreshSavedQuickBanner();
-  errTxt.style.display = "none";
-  errTxt.textContent = "";
+  setSavedSessionEmail(email); saveDraftReg(); refreshSavedQuickBanner(); refreshFollowStats();
+  errTxt.style.display = "none"; errTxt.textContent = "";
   return true;
 }
 
-saveRegBtn.addEventListener("click", () => {
-  if (saveRegistrationFields()) {
-    regSaveMsg.textContent = tr("regSavedMsg");
-  }
-});
-
-quickEnterBtn.addEventListener("click", () => {
-  const acc = findAnySavedAccount();
-  if (acc && acc.email) {
-    enterAppForUser(acc.email, true);
-  }
-});
-
-function doLogin() {
-  if (!saveRegistrationFields()) return;
-  const email = emailIn.value.trim();
-  regSaveMsg.textContent = "";
-  enterAppForUser(email, true);
-}
-
+saveRegBtn.addEventListener("click", () => { if (saveRegistrationFields()) regSaveMsg.textContent = tr("regSavedMsg"); });
+quickEnterBtn.addEventListener("click", () => { const acc = findAnySavedAccount(); if (acc && acc.email) enterAppForUser(acc.email); });
+function doLogin() { if (!saveRegistrationFields()) return; regSaveMsg.textContent = ""; enterAppForUser(emailIn.value.trim()); }
 openBtn.addEventListener("click", doLogin);
-[fullNameIn, phoneIn, emailIn, regionIn, passIn].forEach(el => {
-  el.addEventListener("keydown", e => {
-    if (e.key === "Enter") {
-      e.preventDefault();
-      doLogin();
-    }
-  });
-});
+[fullNameIn, phoneIn, emailIn, regionIn, passIn].forEach(el => el.addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); doLogin(); } }));
 swBtn.addEventListener("click", () => lockToLogin(true));
 
 const tSel = document.getElementById("tSel"), tCat = document.getElementById("tCat"), tChat = document.getElementById("tChat"), tQa = document.getElementById("tQa");
 const selView = document.getElementById("selView"), catView = document.getElementById("catView"), chatView = document.getElementById("chatView"), qaView = document.getElementById("qaView"), profileView = document.getElementById("profileView"), detailView = document.getElementById("detailView"), mainTabs = document.getElementById("mainTabs");
 const msgTxt = document.getElementById("msgTxt"), postMsg = document.getElementById("postMsg"), qaMsg = document.getElementById("qaMsg"), profMsg = document.getElementById("profMsg"), folMsg = document.getElementById("folMsg");
 
-function hideAllSubViews() {
-  [selView, catView, chatView, qaView, profileView, detailView].forEach(v => { v.style.display = "none"; });
-}
-
 function openTab(t) {
   if (!cur) { lockToLogin(false); return; }
-  msgTxt.textContent = ""; postMsg.textContent = ""; qaMsg.textContent = ""; profMsg.textContent = ""; folMsg.textContent = "";
-  hideAllSubViews(); mainTabs.style.display = "flex";
+  [msgTxt, postMsg, qaMsg, profMsg, folMsg].forEach(m => { m.textContent = ""; });
+  [selView, catView, chatView, qaView, profileView, detailView].forEach(v => { v.style.display = "none"; });
+  mainTabs.style.display = "flex";
   tSel.classList.toggle("on", t === "sel"); tCat.classList.toggle("on", t === "cat"); tChat.classList.toggle("on", t === "chat"); tQa.classList.toggle("on", t === "qa");
-  if (t === "sel") { prevTab = "sel"; selView.style.display = "block"; renderSel(); }
-  else if (t === "cat") { prevTab = "cat"; catView.style.display = "block"; renderCat(); }
-  else if (t === "qa") { prevTab = "qa"; qaView.style.display = "block"; renderQa(); }
-  else { prevTab = "chat"; chatView.style.display = "block"; renderChat(); }
+  prevTab = t;
+  if (t === "sel") { selView.style.display = "block"; renderSel(); }
+  else if (t === "cat") { catView.style.display = "block"; renderCat(); }
+  else if (t === "qa") { qaView.style.display = "block"; renderQa(); }
+  else { chatView.style.display = "block"; renderChat(); }
 }
 tSel.onclick = () => openTab("sel"); tCat.onclick = () => openTab("cat"); tChat.onclick = () => openTab("chat"); tQa.onclick = () => openTab("qa");
 
@@ -1410,7 +996,7 @@ function bindListCollapse(btnId, listId, key, renderFn) {
   };
 }
 
-const profAvBox = document.getElementById("profAvBox"), profPreviewName = document.getElementById("profPreviewName"), profAccInfo = document.getElementById("profAccInfo"), profNameIn = document.getElementById("profNameIn"), profPhoneIn = document.getElementById("profPhoneIn"), profEmailIn = document.getElementById("profEmailIn"), profAvFile = document.getElementById("profAvFile"), profAvUrl = document.getElementById("profAvUrl"), saveProfBtn = document.getElementById("saveProfBtn"), clearAvBtn = document.getElementById("clearAvBtn"), backFromProfBtn = document.getElementById("backFromProfBtn"), toggleFollowMgrBtn = document.getElementById("toggleFollowMgrBtn"), followManagerBox = document.getElementById("followManagerBox"), followerNameIn = document.getElementById("followerNameIn"), addFollowerBtn = document.getElementById("addFollowerBtn"), followersList = document.getElementById("followersList");
+const profAvBox = document.getElementById("profAvBox"), profPreviewName = document.getElementById("profPreviewName"), profNameIn = document.getElementById("profNameIn"), profPhoneIn = document.getElementById("profPhoneIn"), profEmailIn = document.getElementById("profEmailIn"), profAvFile = document.getElementById("profAvFile"), profAvUrl = document.getElementById("profAvUrl"), saveProfBtn = document.getElementById("saveProfBtn"), clearAvBtn = document.getElementById("clearAvBtn"), backFromProfBtn = document.getElementById("backFromProfBtn"), toggleFollowMgrBtn = document.getElementById("toggleFollowMgrBtn"), followManagerBox = document.getElementById("followManagerBox"), followerNameIn = document.getElementById("followerNameIn"), addFollowerBtn = document.getElementById("addFollowerBtn"), followersList = document.getElementById("followersList");
 
 function renderFollowersList() {
   if (!cur || !followersList) return;
@@ -1430,20 +1016,13 @@ function renderFollowersList() {
       setUserFollows(cur, latest); renderFollowersList();
     };
     const rmBtn = document.createElement("button"); rmBtn.type = "button"; rmBtn.className = "mini-act del"; rmBtn.textContent = tr("delItemBtn");
-    rmBtn.onclick = () => {
-      const latest = getUserFollows(cur); latest.followers.splice(idx, 1); setUserFollows(cur, latest);
-      folMsg.textContent = "«" + person + "»" + tr("followerRemoved"); renderFollowersList();
-    };
+    rmBtn.onclick = () => { const latest = getUserFollows(cur); latest.followers.splice(idx, 1); setUserFollows(cur, latest); folMsg.textContent = "«" + person + "»" + tr("followerRemoved"); renderFollowersList(); };
     rightGrp.append(subBtn, rmBtn); row.append(nameSpan, rightGrp); followersList.appendChild(row);
   });
   refreshFollowStats();
 }
 
-toggleFollowMgrBtn.onclick = () => {
-  const isOpen = followManagerBox.style.display !== "none";
-  followManagerBox.style.display = isOpen ? "none" : "flex";
-  if (!isOpen) renderFollowersList();
-};
+toggleFollowMgrBtn.onclick = () => { const isOpen = followManagerBox.style.display !== "none"; followManagerBox.style.display = isOpen ? "none" : "flex"; if (!isOpen) renderFollowersList(); };
 
 function addFollowerEntry() {
   if (!cur) return;
@@ -1462,17 +1041,18 @@ function renderProfileEditor() {
   populateSelectOptions(profRegionIn, REGIONS_BY_LANG[curLang] || REGIONS_BY_LANG.ky, pr.region || "");
   profAvFile.value = ""; profAvUrl.value = pr.avatar && !pr.avatar.startsWith("data:image/") ? pr.avatar : "";
   profPreviewName.textContent = getDisplayName(cur);
-  profAccInfo.textContent = "";
-  profAccInfo.style.display = "none";
   fillAvatarEl(profAvBox, cur, getDisplayName(cur)); refreshTopUser();
   if (followManagerBox.style.display !== "none") renderFollowersList();
 }
 
 ownerHeaderBtn.onclick = () => {
   if (!cur) { lockToLogin(false); return; }
-  profMsg.textContent = ""; hideAllSubViews(); mainTabs.style.display = "none"; profileView.style.display = "block"; renderProfileEditor();
+  profMsg.textContent = "";
+  [selView, catView, chatView, qaView, profileView, detailView].forEach(v => { v.style.display = "none"; });
+  mainTabs.style.display = "none"; profileView.style.display = "block"; renderProfileEditor();
 };
 
+const readFileAsDataUrl = (file, cb) => { const r = new FileReader(); r.onload = () => cb(r.result); r.readAsDataURL(file); };
 profAvFile.onchange = () => { const f = profAvFile.files && profAvFile.files[0]; if (f) readFileAsDataUrl(f, res => { draftAv = res; profAvUrl.value = ""; profMsg.textContent = tr("photoFileSaved"); }); };
 
 saveProfBtn.onclick = () => {
@@ -1484,15 +1064,10 @@ saveProfBtn.onclick = () => {
   if (!typedRegion) { profMsg.textContent = tr("errRegion"); profRegionIn.focus(); return; }
 
   const finalAvatar = typedUrl || draftAv || "", map = getAllProfiles(), oldKey = cur.toLowerCase(), newKey = typedEmail.toLowerCase();
-  if (oldKey !== newKey) {
-    const authMap = getAuthMap();
-    if (authMap[oldKey]) { authMap[newKey] = authMap[oldKey]; delete authMap[oldKey]; setAuthMap(authMap); }
-    delete map[oldKey]; cur = typedEmail;
-  }
+  if (oldKey !== newKey) { const authMap = getAuthMap(); if (authMap[oldKey]) { authMap[newKey] = authMap[oldKey]; delete authMap[oldKey]; setAuthMap(authMap); } delete map[oldKey]; cur = typedEmail; }
   map[newKey] = { name: typedName, phone: typedPhone, email: typedEmail, region: typedRegion, avatar: finalAvatar };
   if (!writeStore(K_PR, map)) { profMsg.textContent = tr("imgTooBig"); return; }
-  setSavedSessionEmail(cur);
-  writeStore(K_DR, { name: typedName, phone: typedPhone, email: typedEmail, region: typedRegion, pass: getDraftReg().pass || "" });
+  setSavedSessionEmail(cur); writeStore(K_DR, { name: typedName, phone: typedPhone, email: typedEmail, region: typedRegion, pass: getDraftReg().pass || "" });
   draftAv = finalAvatar; refreshTopUser(); renderProfileEditor(); profMsg.textContent = tr("profSaved");
 };
 
@@ -1503,8 +1078,6 @@ clearAvBtn.onclick = () => {
 };
 backFromProfBtn.onclick = () => openTab(prevTab);
 
-function readFileAsDataUrl(file, cb) { const r = new FileReader(); r.onload = () => cb(r.result); r.readAsDataURL(file); }
-
 const postPlantIn = document.getElementById("postPlantIn"), postParaIn = document.getElementById("postParaIn"), postImgFile = document.getElementById("postImgFile"), postImgUrl = document.getElementById("postImgUrl"), postVidUrl = document.getElementById("postVidUrl"), postVidTitle = document.getElementById("postVidTitle"), pubPostBtn = document.getElementById("pubPostBtn"), postsList = document.getElementById("postsList"), chatSearchIn = document.getElementById("chatSearchIn"), resetChatFltBtn = document.getElementById("resetChatFltBtn"), fltAllBtn = document.getElementById("fltAllBtn"), fltVidBtn = document.getElementById("fltVidBtn");
 
 chatSearchIn.oninput = () => { chatSearchQuery = chatSearchIn.value.trim().toLowerCase(); renderChat(); };
@@ -1512,29 +1085,33 @@ resetChatFltBtn.onclick = () => { chatSearchIn.value = ""; chatSearchQuery = "";
 fltAllBtn.onclick = () => { chatFilterMode = "all"; fltAllBtn.classList.add("on"); fltVidBtn.classList.remove("on"); renderChat(); };
 fltVidBtn.onclick = () => { chatFilterMode = "video"; fltVidBtn.classList.add("on"); fltAllBtn.classList.remove("on"); renderChat(); };
 postImgFile.onchange = () => { const f = postImgFile.files && postImgFile.files[0]; if (f) readFileAsDataUrl(f, res => { draftImg = res; postMsg.textContent = tr("photoFileSaved"); }); };
+const isDirectVideoUrl = url => /\.(mp4|webm|ogg)(\?|#|$)/i.test(url);
 
-function isDirectVideoUrl(url) { return /\.(mp4|webm|ogg)(\?|#|$)/i.test(url); }
-
-function buildSimplePostBody(postObj) {
-  const posMode = postObj.pos || "center", alignClass = posMode === "left" ? "align-left" : posMode === "right" ? "align-right" : "align-center";
-  const box = document.createElement("div"); box.className = "simple-post-body " + alignClass;
-  const tEl = document.createElement("div"); tEl.className = "post-plant"; tEl.textContent = postObj.plant; box.appendChild(tEl);
-  if (postObj.para) { const pEl = document.createElement("p"); pEl.className = "post-caption-txt"; pEl.textContent = postObj.para; box.appendChild(pEl); }
-  return box;
-}
-
-pubPostBtn.onclick = function () {
+pubPostBtn.onclick = () => {
   const plantName = postPlantIn.value.trim(), paraText = postParaIn.value.trim(), textPos = postPosIn.value || "center", imgSrc = draftImg || postImgUrl.value.trim(), vidUrl = postVidUrl.value.trim(), vidTitle = postVidTitle.value.trim();
-  if (vidUrl.length > 0 && vidTitle.length === 0) { postMsg.textContent = tr("needVidTopic"); postVidTitle.focus(); return false; }
-  if (!plantName && !paraText && !imgSrc && !vidUrl && !vidTitle) { postMsg.textContent = tr("needPostContent"); return false; }
+  if (vidUrl.length > 0 && vidTitle.length === 0) { postMsg.textContent = tr("needVidTopic"); postVidTitle.focus(); return; }
+  if (!plantName && !paraText && !imgSrc && !vidUrl && !vidTitle) { postMsg.textContent = tr("needPostContent"); return; }
 
-  const initialComments = vidTitle ? [{ who: cur, whoName: getDisplayName(cur), text: vidTitle, views: 1 }] : [];
   const posts = getPosts();
-  posts.unshift({ id: Date.now().toString(), author: cur, authorName: getDisplayName(cur), plant: plantName || vidTitle || tr("defaultPlantTitle"), para: paraText, pos: textPos, img: imgSrc, vidUrl, vidTitle, views: 1, comments: initialComments });
-  while (!writeStore(K_C, posts)) { if (posts.length <= 1) { postMsg.textContent = tr("imgTooBig"); return false; } posts.pop(); }
-  postPlantIn.value = ""; postParaIn.value = ""; postPosIn.value = "center"; postImgFile.value = ""; postImgUrl.value = ""; postVidUrl.value = ""; postVidTitle.value = ""; draftImg = "";
-  postMsg.textContent = tr("uploadedMsg"); renderChat();
+  posts.unshift({
+    id: Date.now().toString(), author: cur, authorName: getDisplayName(cur),
+    plant: plantName || vidTitle || tr("defaultPlantTitle"), para: paraText, pos: textPos, img: imgSrc, vidUrl, vidTitle, views: 1,
+    comments: vidTitle ? [{ who: cur, whoName: getDisplayName(cur), text: vidTitle, views: 1 }] : []
+  });
+  while (!writeStore(K_C, posts)) { if (posts.length <= 1) { postMsg.textContent = tr("imgTooBig"); return; } posts.pop(); }
+  [postPlantIn, postParaIn, postImgFile, postImgUrl, postVidUrl, postVidTitle].forEach(i => { i.value = ""; });
+  postPosIn.value = "center"; draftImg = ""; postMsg.textContent = tr("uploadedMsg"); renderChat();
 };
+
+function makeAuthorRow(whoKey, rawName) {
+  const whoRow = document.createElement("div"); whoRow.className = "who-row";
+  const avEl = document.createElement("span"); avEl.className = "av-xs";
+  const resolved = (whoKey && whoKey.toLowerCase() === cur.toLowerCase()) ? getDisplayName(cur) : (rawName || whoKey);
+  fillAvatarEl(avEl, whoKey, resolved);
+  const sp = document.createElement("span"); sp.textContent = resolved;
+  whoRow.append(avEl, sp);
+  return { whoRow, resolved };
+}
 
 function renderChat() {
   const tBtn = document.getElementById("toggleChatListBtn");
@@ -1546,7 +1123,7 @@ function renderChat() {
     const vSrc = p.vidUrl || p.vid || "";
     if (chatFilterMode === "video" && !vSrc) return false;
     if (chatSearchQuery) {
-      const hay = [p.plant || "", p.para || "", p.vidTitle || "", p.authorName || "", p.author || "", ...(Array.isArray(p.comments) ? p.comments.map(c => c.text || "") : [])].join(" ").toLowerCase();
+      const hay = [p.plant || "", p.para || "", p.vidTitle || "", p.authorName || "", p.author || "", ...(p.comments || []).map(c => c.text || "")].join(" ").toLowerCase();
       if (!hay.includes(chatSearchQuery)) return false;
     }
     return true;
@@ -1558,22 +1135,24 @@ function renderChat() {
   posts.forEach(p => {
     const card = document.createElement("div"); card.className = "post-card";
     const head = document.createElement("div"); head.className = "post-head";
-    const whoRow = document.createElement("div"); whoRow.className = "who-row";
-    const avEl = document.createElement("span"); avEl.className = "av-xs";
-    const resolvedAuthorName = (p.author && p.author.toLowerCase() === cur.toLowerCase()) ? getDisplayName(cur) : (p.authorName || p.author);
-    fillAvatarEl(avEl, p.author, resolvedAuthorName);
-    const authorSpan = document.createElement("span"); authorSpan.textContent = resolvedAuthorName;
-    whoRow.append(avEl, authorSpan);
-
+    const { whoRow } = makeAuthorRow(p.author, p.authorName);
     const actBtns = document.createElement("div"); actBtns.className = "post-act-btns";
-    const postEye = makeEyeBadge(p.views);
     const delPostBtn = document.createElement("button"); delPostBtn.type = "button"; delPostBtn.className = "mini-act del"; delPostBtn.textContent = tr("delPostBtn");
     delPostBtn.onclick = () => { setPosts(getPosts().filter(x => x.id !== p.id)); renderChat(); };
-    actBtns.append(postEye, delPostBtn);
-    head.append(whoRow, actBtns); card.append(head, buildSimplePostBody(p));
+    actBtns.append(makeEyeBadge(p.views), delPostBtn);
+    head.append(whoRow, actBtns);
+
+    const body = document.createElement("div");
+    body.className = "simple-post-body align-" + (["left", "right", "center"].includes(p.pos) ? p.pos : "center");
+    const tEl = document.createElement("div"); tEl.className = "post-plant"; tEl.textContent = p.plant; body.appendChild(tEl);
+    if (p.para) { const pEl = document.createElement("p"); pEl.className = "post-caption-txt"; pEl.textContent = p.para; body.appendChild(pEl); }
+    card.append(head, body);
 
     if (p.img) {
-      const im = document.createElement("img"); im.className = "post-media"; im.src = p.img; im.alt = p.plant; im.onclick = () => bumpPostViews(p.id); im.onerror = () => { im.style.display = "none"; }; card.appendChild(im);
+      const im = document.createElement("img"); im.className = "post-media"; im.src = p.img; im.alt = p.plant;
+      im.onclick = () => bumpViews(getPosts, setPosts, p.id, renderChat);
+      im.onerror = () => { im.style.display = "none"; };
+      card.appendChild(im);
     }
 
     const videoSource = p.vidUrl || p.vid || "", labelText = p.vidTitle || p.plant || "Видео";
@@ -1581,12 +1160,14 @@ function renderChat() {
       const vBar = document.createElement("div"); vBar.className = "vid-bar";
       const vCap = document.createElement("span"); vCap.className = "vid-cap"; vCap.textContent = tr("topicPrefix") + labelText;
       const copyBtn = document.createElement("button"); copyBtn.type = "button"; copyBtn.className = "mini-act"; copyBtn.textContent = tr("copyLinkBtn");
-      copyBtn.onclick = () => { copyTextFallback(videoSource); postMsg.textContent = tr("linkCopiedMsg"); bumpPostViews(p.id); };
+      copyBtn.onclick = () => { copyTextFallback(videoSource); postMsg.textContent = tr("linkCopiedMsg"); bumpViews(getPosts, setPosts, p.id, renderChat); };
       vBar.append(vCap, copyBtn); card.appendChild(vBar);
       if (videoSource.startsWith("data:video/") || isDirectVideoUrl(videoSource)) {
-        const vd = document.createElement("video"); vd.className = "post-vid"; vd.src = videoSource; vd.controls = true; vd.playsInline = true; vd.onplay = () => bumpPostViews(p.id); card.appendChild(vd);
+        const vd = document.createElement("video"); vd.className = "post-vid"; vd.src = videoSource; vd.controls = true; vd.playsInline = true;
+        vd.onplay = () => bumpViews(getPosts, setPosts, p.id, renderChat); card.appendChild(vd);
       } else {
-        const a = document.createElement("a"); a.className = "vid-link"; a.href = videoSource; a.target = "_blank"; a.rel = "noopener noreferrer"; a.textContent = "▶ " + labelText; a.onclick = () => bumpPostViews(p.id); card.appendChild(a);
+        const a = document.createElement("a"); a.className = "vid-link"; a.href = videoSource; a.target = "_blank"; a.rel = "noopener noreferrer";
+        a.textContent = "▶ " + labelText; a.onclick = () => bumpViews(getPosts, setPosts, p.id, renderChat); card.appendChild(a);
       }
     }
 
@@ -1594,26 +1175,20 @@ function renderChat() {
     (p.comments || []).forEach((c, idx) => {
       const ci = document.createElement("div"); ci.className = "cmt-item";
       const topLine = document.createElement("div"); topLine.className = "cmt-top";
-      const cWhoRow = document.createElement("div"); cWhoRow.className = "who-row";
-      const cAv = document.createElement("span"); cAv.className = "av-xs";
-      const resolvedCmtName = (c.who && c.who.toLowerCase() === cur.toLowerCase()) ? getDisplayName(cur) : (c.whoName || c.who);
-      fillAvatarEl(cAv, c.who, resolvedCmtName);
-      const who = document.createElement("span"); who.className = "cmt-who"; who.textContent = resolvedCmtName;
-      cWhoRow.append(cAv, who);
-
+      const { whoRow: cWhoRow, resolved: cName } = makeAuthorRow(c.who, c.whoName);
+      cWhoRow.querySelector("span:last-child").className = "cmt-who";
       const btns = document.createElement("div"); btns.className = "cmt-btns";
-      const cmtEye = makeEyeBadge(c.views);
       const delCmtBtn = document.createElement("button"); delCmtBtn.type = "button"; delCmtBtn.className = "mini-act del"; delCmtBtn.textContent = tr("delItemBtn");
-      delCmtBtn.onclick = () => { const all = getPosts(), target = all.find(x => x.id === p.id); if (target && Array.isArray(target.comments)) { target.comments.splice(idx, 1); setPosts(all); renderChat(); } };
-
-      const bodyWrap = document.createElement("div"); const txtNode = document.createElement("span"); txtNode.textContent = c.text; bodyWrap.appendChild(txtNode);
-      btns.append(cmtEye, delCmtBtn); topLine.append(cWhoRow, btns); ci.append(topLine, bodyWrap); cBox.appendChild(ci);
+      delCmtBtn.onclick = () => { const all = getPosts(), t = all.find(x => x.id === p.id); if (t && t.comments) { t.comments.splice(idx, 1); setPosts(all); renderChat(); } };
+      btns.append(makeEyeBadge(c.views), delCmtBtn); topLine.append(cWhoRow, btns);
+      const bWrap = document.createElement("div"); bWrap.textContent = c.text;
+      ci.append(topLine, bWrap); cBox.appendChild(ci);
     });
 
     const cForm = document.createElement("div"); cForm.className = "cmt-form";
-    const cIn = document.createElement("input"); cIn.className = "in"; cIn.type = "text"; cIn.placeholder = tr("cmtPlaceholder"); cIn.style.padding = "9px 10px"; cIn.style.fontSize = "13px";
+    const cIn = document.createElement("input"); cIn.className = "in"; cIn.type = "text"; cIn.placeholder = tr("cmtPlaceholder"); cIn.style.cssText = "padding:9px 10px;font-size:13px";
     const cBtn = document.createElement("button"); cBtn.className = "sm"; cBtn.type = "button"; cBtn.textContent = tr("sendBtn");
-    const sendCmt = () => { const txt = cIn.value.trim(); if (!txt) return; const all = getPosts(), target = all.find(x => x.id === p.id); if (target) { target.comments = target.comments || []; target.comments.push({ who: cur, whoName: getDisplayName(cur), text: txt, views: 1 }); target.views = (target.views || 1) + 1; setPosts(all); renderChat(); } };
+    const sendCmt = () => { const txt = cIn.value.trim(); if (!txt) return; const all = getPosts(), t = all.find(x => x.id === p.id); if (t) { t.comments = t.comments || []; t.comments.push({ who: cur, whoName: getDisplayName(cur), text: txt, views: 1 }); t.views = (t.views || 1) + 1; setPosts(all); renderChat(); } };
     cBtn.onclick = sendCmt; cIn.onkeydown = e => { if (e.key === "Enter") { e.preventDefault(); sendCmt(); } };
     cForm.append(cIn, cBtn); card.append(cBox, cForm); postsList.appendChild(card);
   });
@@ -1640,10 +1215,9 @@ function renderQa() {
 
   const allItems = getQa();
   const filtered = allItems.filter(item => {
-    const hasAns = Array.isArray(item.answers) && item.answers.length > 0;
-    if (qaFilterMode === "wait" && hasAns) return false;
+    if (qaFilterMode === "wait" && (item.answers || []).length > 0) return false;
     if (qaSearchQuery) {
-      const hay = [item.plant || "", item.question || "", item.authorName || "", item.author || "", ...(Array.isArray(item.answers) ? item.answers.map(a => a.text || "") : [])].join(" ").toLowerCase();
+      const hay = [item.plant || "", item.question || "", item.authorName || "", item.author || "", ...(item.answers || []).map(a => a.text || "")].join(" ").toLowerCase();
       if (!hay.includes(qaSearchQuery)) return false;
     }
     return true;
@@ -1655,53 +1229,43 @@ function renderQa() {
   filtered.forEach(item => {
     const card = document.createElement("div"); card.className = "post-card";
     const head = document.createElement("div"); head.className = "post-head";
-    const whoRow = document.createElement("div"); whoRow.className = "who-row";
-    const avEl = document.createElement("span"); avEl.className = "av-xs";
-    const resolvedName = (item.author && item.author.toLowerCase() === cur.toLowerCase()) ? getDisplayName(cur) : (item.authorName || item.author);
-    fillAvatarEl(avEl, item.author, resolvedName);
-    const authorSpan = document.createElement("span"); authorSpan.textContent = resolvedName;
-    whoRow.append(avEl, authorSpan);
-
+    const { whoRow } = makeAuthorRow(item.author, item.authorName);
     const actBtns = document.createElement("div"); actBtns.className = "post-act-btns";
-    const hasAns = Array.isArray(item.answers) && item.answers.length > 0;
+    const hasAns = (item.answers || []).length > 0;
     const statusBadge = document.createElement("span"); statusBadge.className = hasAns ? "qa-status-done" : "qa-status-wait"; statusBadge.textContent = hasAns ? tr("statusDone") : tr("statusWait");
-    const qEye = makeEyeBadge(item.views);
     const delQBtn = document.createElement("button"); delQBtn.type = "button"; delQBtn.className = "mini-act del"; delQBtn.textContent = tr("delItemBtn");
-    delQBtn.onclick = () => { if (editingQaId === item.id) editingQaId = null; setQa(getQa().filter(x => x.id !== item.id)); renderQa(); };
-    actBtns.append(statusBadge, qEye, delQBtn); head.append(whoRow, actBtns);
+    delQBtn.onclick = () => { setQa(getQa().filter(x => x.id !== item.id)); renderQa(); };
+    actBtns.append(statusBadge, makeEyeBadge(item.views), delQBtn); head.append(whoRow, actBtns);
 
     const plantTag = document.createElement("div"); plantTag.className = "qa-flower-row";
     const prefixSpan = document.createElement("span"); prefixSpan.className = "qa-flower-prefix"; prefixSpan.textContent = tr("flowerPrefix");
     const nameSpan = document.createElement("span"); nameSpan.className = "qa-flower-name"; nameSpan.textContent = item.plant;
     plantTag.append(prefixSpan, nameSpan);
 
-    const qText = document.createElement("div"); qText.className = "qa-topic-txt"; qText.textContent = item.question; qText.onclick = () => bumpQaViews(item.id);
+    const qText = document.createElement("div"); qText.className = "qa-topic-txt"; qText.textContent = item.question; qText.onclick = () => bumpViews(getQa, setQa, item.id, renderQa);
     card.append(head, plantTag, qText);
 
     const ansList = document.createElement("div"); ansList.className = "cmt-list";
     (item.answers || []).forEach((a, idx) => {
       const ai = document.createElement("div"); ai.className = "cmt-item" + (a.best ? " best-ans" : "");
       const topL = document.createElement("div"); topL.className = "cmt-top";
-      const aWhoRow = document.createElement("div"); aWhoRow.className = "who-row";
-      const aAv = document.createElement("span"); aAv.className = "av-xs";
-      const resAName = (a.who && a.who.toLowerCase() === cur.toLowerCase()) ? getDisplayName(cur) : (a.whoName || a.who);
-      fillAvatarEl(aAv, a.who, resAName);
-      const aWho = document.createElement("span"); aWho.className = "cmt-who"; aWho.textContent = resAName;
-      aWhoRow.append(aAv, aWho);
+      const { whoRow: aWhoRow } = makeAuthorRow(a.who, a.whoName);
+      aWhoRow.querySelector("span:last-child").className = "cmt-who";
       if (a.best) { const bSpan = document.createElement("span"); bSpan.className = "best-badge"; bSpan.textContent = tr("bestBadge"); aWhoRow.appendChild(bSpan); }
 
       const aBtns = document.createElement("div"); aBtns.className = "cmt-btns";
-      const bestBtn = document.createElement("button"); bestBtn.type = "button"; bestBtn.className = "mini-act" + (a.best ? " on" : ""); bestBtn.textContent = a.best ? tr("bestBadge") : "✓"; bestBtn.title = tr("bestBtnTitle");
-      bestBtn.onclick = () => { const all = getQa(), t = all.find(x => x.id === item.id); if (t && Array.isArray(t.answers)) { t.answers.forEach((ans, i) => { ans.best = (i === idx && !a.best); }); setQa(all); renderQa(); } };
+      const bestBtn = document.createElement("button"); bestBtn.type = "button"; bestBtn.className = "mini-act" + (a.best ? " on" : "");
+      bestBtn.textContent = a.best ? tr("bestBadge") : "✓"; bestBtn.title = tr("bestBtnTitle");
+      bestBtn.onclick = () => { const all = getQa(), t = all.find(x => x.id === item.id); if (t && t.answers) { t.answers.forEach((ans, i) => { ans.best = (i === idx && !a.best); }); setQa(all); renderQa(); } };
       const delABtn = document.createElement("button"); delABtn.type = "button"; delABtn.className = "mini-act del"; delABtn.textContent = tr("delItemBtn");
-      delABtn.onclick = () => { const all = getQa(), t = all.find(x => x.id === item.id); if (t && Array.isArray(t.answers)) { t.answers.splice(idx, 1); setQa(all); renderQa(); } };
+      delABtn.onclick = () => { const all = getQa(), t = all.find(x => x.id === item.id); if (t && t.answers) { t.answers.splice(idx, 1); setQa(all); renderQa(); } };
       aBtns.append(bestBtn, delABtn); topL.append(aWhoRow, aBtns);
 
       const aBody = document.createElement("div"); aBody.textContent = a.text; ai.append(topL, aBody); ansList.appendChild(ai);
     });
 
     const aForm = document.createElement("div"); aForm.className = "cmt-form";
-    const aIn = document.createElement("input"); aIn.className = "in"; aIn.type = "text"; aIn.placeholder = tr("ansPlaceholder"); aIn.style.padding = "9px 10px"; aIn.style.fontSize = "13px";
+    const aIn = document.createElement("input"); aIn.className = "in"; aIn.type = "text"; aIn.placeholder = tr("ansPlaceholder"); aIn.style.cssText = "padding:9px 10px;font-size:13px";
     const aBtn = document.createElement("button"); aBtn.className = "sm"; aBtn.type = "button"; aBtn.textContent = tr("ansBtn");
     const sendAns = () => { const txt = aIn.value.trim(); if (!txt) return; const all = getQa(), t = all.find(x => x.id === item.id); if (t) { t.answers = t.answers || []; t.answers.push({ who: cur, whoName: getDisplayName(cur), text: txt, best: false }); t.views = (t.views || 1) + 1; setQa(all); renderQa(); } };
     aBtn.onclick = sendAns; aIn.onkeydown = e => { if (e.key === "Enter") { e.preventDefault(); sendAns(); } };
@@ -1718,11 +1282,13 @@ function renderPhoto(name) {
 }
 
 function openPlantDetail(name) {
-  curDetailPlant = name; hideAllSubViews(); mainTabs.style.display = "none"; detailView.style.display = "block"; photoMsg.textContent = ""; photoFileIn.value = "";
+  curDetailPlant = name;
+  [selView, catView, chatView, qaView, profileView, detailView].forEach(v => { v.style.display = "none"; });
+  mainTabs.style.display = "none"; detailView.style.display = "block"; photoMsg.textContent = ""; photoFileIn.value = "";
   photoUrlIn.value = getPhotos()[name] && !getPhotos()[name].startsWith("data:image/") ? getPhotos()[name] : "";
   const prof = PLANT_PROFILES[name] || { bio: name + tr("defaultBioSuffix"), traits: [name + tr("defaultTrait1Suffix"), tr("defaultTrait2")] };
   pName.textContent = name; pBio.textContent = prof.bio; renderPhoto(name); pTraits.innerHTML = "";
-  prof.traits.forEach(trItem => { const li = document.createElement("li"); li.textContent = trItem; pTraits.appendChild(li); });
+  prof.traits.forEach(t => { const li = document.createElement("li"); li.textContent = t; pTraits.appendChild(li); });
 }
 
 photoFileIn.onchange = () => { const file = photoFileIn.files && photoFileIn.files[0]; if (file && curDetailPlant) readFileAsDataUrl(file, res => { setPhoto(curDetailPlant, res); renderPhoto(curDetailPlant); photoMsg.textContent = tr("photoFileSaved"); }); };
@@ -1810,4 +1376,4 @@ bindListCollapse("toggleQaListBtn", "qaList", "qa", renderQa);
 initSessionOrLogin();
 </script>
 </body>
-</html>
+  </html>
