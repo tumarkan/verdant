@@ -57,11 +57,11 @@
     .mini-act{padding:3px 7px;border-radius:7px;border:1px solid var(--ln);background:var(--ib);color:var(--td);font-size:11px;font-weight:600;cursor:pointer;white-space:nowrap}
     .mini-act.on{background:var(--g);color:#fff;border-color:var(--g)}
     .mini-act.del{border-color:#e0b4b4;color:#a61b1b}
-    .stencil-row{display:flex;align-items:center;gap:6px;flex-wrap:wrap;padding-top:4px}
-    .stencil-btn{display:inline-flex;align-items:center;gap:5px;padding:4px 9px;border-radius:999px;border:1px solid var(--ln);background:var(--bg);color:var(--td);font-size:11.5px;font-weight:700;cursor:pointer;transition:all .15s ease}
-    .stencil-btn svg{width:16px;height:16px;flex-shrink:0}
-    .stencil-btn.useful.on{background:#e2f3e8;border-color:var(--g);color:var(--g)}
-    .stencil-btn.fluff.on{background:var(--br-bg);border-color:var(--br);color:var(--br)}
+    .stencil-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding-top:4px}
+    .stencil-btn{display:inline-flex;align-items:center;justify-content:center;gap:5px;padding:5px 10px;border-radius:999px;border:1px solid var(--ln);background:var(--bg);color:var(--td);cursor:pointer;transition:all .15s ease}
+    .stencil-btn svg{width:20px;height:20px;flex-shrink:0}
+    .stencil-btn.useful.on{background:#e2f3e8;border-color:var(--g)}
+    .stencil-btn.fluff.on{background:var(--br-bg);border-color:var(--br)}
     .stencil-cnt{font-size:11px;font-weight:800;opacity:.9}
     .err{display:none;color:#a61b1b;background:#fdf2f2;border:1px solid #e5b3b3;border-radius:9px;padding:8px 10px;font-size:12.5px;font-weight:600;line-height:1.4}
     .top{display:flex;justify-content:space-between;align-items:center;gap:6px;padding-bottom:10px;border-bottom:1px solid var(--ln);margin-bottom:12px}
@@ -532,7 +532,7 @@ const I18N = {
     errFullName: "Аты жана фамилияңызды толук жазыңыз (мисалы: Айгүл Токтосунова).",
     errPhone: "Телефон номериңизди туура жана толук жазыңыз (кеминде 9 сан).",
     errEmail: "Жарактуу электрондук почта дарегин жазыңыз (мисалы: name@example.com).",
-    errRegion: "Жашаган облусуңузду тандаңыз.", errPassLen: "Сыр сөздү кеминде 4 белгиден турган кылып жазыңыз.",
+    errRegion: "Жашаган облусуңузду тандаңыз.", errPassLen: "Сыр сөздү кеминде 4 белгиден турган кызыңыз.",
     errWrongPass: "Бул электрондук почта мурда катталган, бирок сыр сөз туура эмес.",
     errSave: "Маалыматты сактоодо ката кетти. Кайра аракет кылыңыз.",
     followersSuffix: "катталуучу", followingSuffix: "катталган", regUsersSuffix: "катталган",
@@ -541,7 +541,6 @@ const I18N = {
     emptyQa: "Азырынча суроолор жок. Биринчи суроону бериңиз!", noSearchQa: "Изделген суроо табылган жок.",
     delPostBtn: "Постту өчүрүү", copyLinkBtn: "Шилтемени көчүрүү",
     linkCopiedMsg: "Видео шилтемеси көчүрүлдү.", topicPrefix: "Тема: ", cmtPlaceholder: "Комментарий жазуу...", sendBtn: "Жөнөтүү",
-    usefulLbl: "Пайдалуу", fluffLbl: "Куру сөз",
     flowerPrefix: "Гүл:", statusDone: "Жооп бар", statusWait: "Жооп күтүүдө", bestBadge: "✓ Мыкты жооп",
     bestBtnTitle: "Мыкты жооп деп белгилөө", delItemBtn: "Өчүрүү", ansPlaceholder: "Жооп жазуу...", ansBtn: "Жооп берүү",
     defaultPlantTitle: "Гүл", defaultQaPlant: "Жалпы гүл", defaultBioSuffix: " — үйдө өстүрүүгө ылайыктуу кооз өсүмдүк.",
@@ -596,7 +595,6 @@ const I18N = {
     emptyQa: "Вопросов пока нет. Задайте первый вопрос!", noSearchQa: "Подходящих вопросов не найдено.",
     delPostBtn: "Удалить пост", copyLinkBtn: "Копировать ссылку",
     linkCopiedMsg: "Ссылка на видео скопирована.", topicPrefix: "Тема: ", cmtPlaceholder: "Написать комментарий...", sendBtn: "Отправить",
-    usefulLbl: "Полезно", fluffLbl: "Пустые слова",
     flowerPrefix: "Растение:", statusDone: "Есть ответ", statusWait: "Ждёт ответа", bestBadge: "✓ Лучший ответ",
     bestBtnTitle: "Отметить как лучший ответ", delItemBtn: "Удалить", ansPlaceholder: "Написать ответ...", ansBtn: "Ответить",
     defaultPlantTitle: "Растение", defaultQaPlant: "Общее", defaultBioSuffix: " — декоративное растение для домашнего выращивания.",
@@ -651,7 +649,6 @@ const I18N = {
     emptyQa: "Hozircha savollar yoʻq. Birinchi savolni bering!", noSearchQa: "Mos savollar topilmadi.",
     delPostBtn: "Postni oʻchirish", copyLinkBtn: "Havolani nusxalash",
     linkCopiedMsg: "Video havolasi nusxalandi.", topicPrefix: "Mavzu: ", cmtPlaceholder: "Izoh yozish...", sendBtn: "Yuborish",
-    usefulLbl: "Foydali", fluffLbl: "Quruq gap",
     flowerPrefix: "Gul:", statusDone: "Javob bor", statusWait: "Javob kutilmoqda", bestBadge: "✓ Eng yaxshi javob",
     bestBtnTitle: "Eng yaxshi javob deb belgilash", delItemBtn: "Oʻchirish", ansPlaceholder: "Javob yozish...", ansBtn: "Javob berish",
     defaultPlantTitle: "Gul", defaultQaPlant: "Umumiy", defaultBioSuffix: " — uyda parvarishlashga mos chiroyli oʻsimlik.",
@@ -695,8 +692,8 @@ function makeUniqueSvg(name) {
 }
 
 /*
- * 1) "bloom" (Пайдалуу): Гүлдөп жаткан гүл — активдүү болгондо ичи толук жашыл (#235838)
- * 2) "wilt"  (Куру сөз):  Жалбырактары ылдый караган өсүмдүк — активдүү болгондо күрөң (#7a4926)
+ * 1) "bloom": Гүлдөп жаткан гүл — ичи жапжашыл (#235838 / #4a9663) болуп толтурулган
+ * 2) "wilt":  Токой/өсүмдүк жалбырактары көбөйтүлгөн жана баары ылдый караган — коричневый күрөң (#7a4926)
  */
 function createFlowerStencilSvg(kind, active) {
   const ns = "http://www.w3.org/2000/svg";
@@ -705,23 +702,23 @@ function createFlowerStencilSvg(kind, active) {
   svg.setAttribute("aria-hidden", "true");
 
   if (kind === "bloom") {
-    const fillCol = active ? "#235838" : "none";
-    const strokeCol = active ? "#235838" : "#2f5d42";
-    const centerCol = active ? "#eef5ef" : "#235838";
+    const petalFill = active ? "#235838" : "#4a9663";
+    const strokeCol = "#194229";
+    const centerCol = "#eef5ef";
 
     const petals = [
-      "M12 3 C14.5 3 15.8 5.8 12 9.4 C8.2 5.8 9.5 3 12 3 Z",
-      "M20.2 9.2 C21 11.6 19 13.7 14.3 12 C16.4 7.7 19.4 6.8 20.2 9.2 Z",
-      "M17.1 19 C15.2 20.5 12.6 19.3 12 14.3 C16.5 14.3 19 17.4 17.1 19 Z",
-      "M6.9 19 C5 17.4 7.5 14.3 12 14.3 C11.4 19.3 8.8 20.5 6.9 19 Z",
-      "M3.8 9.2 C4.6 6.8 7.6 7.7 9.7 12 C5 13.7 3 11.6 3.8 9.2 Z"
+      "M12 2.5 C14.8 2.5 16.2 5.8 12 9.6 C7.8 5.8 9.2 2.5 12 2.5 Z",
+      "M20.6 9 C21.5 11.6 19.2 13.8 14.3 12 C16.5 7.5 19.7 6.5 20.6 9 Z",
+      "M17.3 19.3 C15.3 20.9 12.6 19.5 12 14.3 C16.7 14.3 19.3 17.6 17.3 19.3 Z",
+      "M6.7 19.3 C4.7 17.6 7.3 14.3 12 14.3 C11.4 19.5 8.7 20.9 6.7 19.3 Z",
+      "M3.4 9 C4.3 6.5 7.5 7.5 9.7 12 C4.8 13.8 2.5 11.6 3.4 9 Z"
     ];
     petals.forEach(d => {
       const p = document.createElementNS(ns, "path");
       p.setAttribute("d", d);
-      p.setAttribute("fill", fillCol);
+      p.setAttribute("fill", petalFill);
       p.setAttribute("stroke", strokeCol);
-      p.setAttribute("stroke-width", "1.5");
+      p.setAttribute("stroke-width", "1.4");
       p.setAttribute("stroke-linejoin", "round");
       svg.appendChild(p);
     });
@@ -729,39 +726,40 @@ function createFlowerStencilSvg(kind, active) {
     const c = document.createElementNS(ns, "circle");
     c.setAttribute("cx", "12");
     c.setAttribute("cy", "12");
-    c.setAttribute("r", "2.5");
+    c.setAttribute("r", "2.6");
     c.setAttribute("fill", centerCol);
+    c.setAttribute("stroke", strokeCol);
+    c.setAttribute("stroke-width", "1.2");
     svg.appendChild(c);
   } else {
-    const fillCol = active ? "#7a4926" : "none";
-    const strokeCol = active ? "#7a4926" : "#7a4926";
+    const brownCol = "#7a4926";
+    const brownFill = active ? "#7a4926" : "#a86b3e";
 
-    /* Сабак / негизги өзөк */
     const stem = document.createElementNS(ns, "path");
-    stem.setAttribute("d", "M12 5.5 L12 19.5");
+    stem.setAttribute("d", "M12 4.5 L12 20.5");
     stem.setAttribute("fill", "none");
-    stem.setAttribute("stroke", strokeCol);
-    stem.setAttribute("stroke-width", "1.7");
+    stem.setAttribute("stroke", brownCol);
+    stem.setAttribute("stroke-width", "1.6");
     stem.setAttribute("stroke-linecap", "round");
     svg.appendChild(stem);
 
-    /* Ылдый карай соолуп / ийилип түшкөн сол жалбырак */
-    const leftLeafDroop = document.createElementNS(ns, "path");
-    leftLeafDroop.setAttribute("d", "M12 8.5 C8.5 8.5 5.2 11.2 4.5 16.5 C7.5 15.5 10.2 12.8 12 8.5 Z");
-    leftLeafDroop.setAttribute("fill", fillCol);
-    leftLeafDroop.setAttribute("stroke", strokeCol);
-    leftLeafDroop.setAttribute("stroke-width", "1.6");
-    leftLeafDroop.setAttribute("stroke-linejoin", "round");
-    svg.appendChild(leftLeafDroop);
-
-    /* Ылдый карай соолуп / ийилип түшкөн оң жалбырак */
-    const rightLeafDroop = document.createElementNS(ns, "path");
-    rightLeafDroop.setAttribute("d", "M12 10.5 C15.5 10.5 18.8 13.2 19.5 18.5 C16.5 17.5 13.8 14.8 12 10.5 Z");
-    rightLeafDroop.setAttribute("fill", fillCol);
-    rightLeafDroop.setAttribute("stroke", strokeCol);
-    rightLeafDroop.setAttribute("stroke-width", "1.6");
-    rightLeafDroop.setAttribute("stroke-linejoin", "round");
-    svg.appendChild(rightLeafDroop);
+    const leaves = [
+      "M12 6.5 C8.5 6.5 5.2 8.8 4.2 13.2 C7.2 12.2 10.1 10.1 12 6.5 Z",
+      "M12 7.5 C15.5 7.5 18.8 9.8 19.8 14.2 C16.8 13.2 13.9 11.1 12 7.5 Z",
+      "M12 11 C8.2 11 4.5 13.6 3.2 18.5 C6.8 17.5 10.1 15.1 12 11 Z",
+      "M12 12 C15.8 12 19.5 14.6 20.8 19.5 C17.2 18.5 13.9 16.1 12 12 Z",
+      "M12 15.2 C9.4 15.5 7.2 17.5 6.5 21 C9.1 20.3 11 18.3 12 15.2 Z",
+      "M12 15.8 C14.6 16.1 16.8 18.1 17.5 21.5 C14.9 20.8 13 18.8 12 15.8 Z"
+    ];
+    leaves.forEach(d => {
+      const lf = document.createElementNS(ns, "path");
+      lf.setAttribute("d", d);
+      lf.setAttribute("fill", brownFill);
+      lf.setAttribute("stroke", brownCol);
+      lf.setAttribute("stroke-width", "1.2");
+      lf.setAttribute("stroke-linejoin", "round");
+      svg.appendChild(lf);
+    });
   }
 
   return svg;
@@ -802,12 +800,10 @@ function makeStencilBar(obj, onToggle) {
   usefulBtn.type = "button";
   usefulBtn.className = "stencil-btn useful" + (myPick === "useful" ? " on" : "");
   usefulBtn.appendChild(createFlowerStencilSvg("bloom", myPick === "useful"));
-  const uLbl = document.createElement("span");
-  uLbl.textContent = tr("usefulLbl");
   const uCnt = document.createElement("span");
   uCnt.className = "stencil-cnt";
   uCnt.textContent = String(obj.usefulCount);
-  usefulBtn.append(uLbl, uCnt);
+  usefulBtn.appendChild(uCnt);
   usefulBtn.onclick = () => {
     applyStencilToggle(obj, cur, "useful");
     onToggle();
@@ -817,12 +813,10 @@ function makeStencilBar(obj, onToggle) {
   fluffBtn.type = "button";
   fluffBtn.className = "stencil-btn fluff" + (myPick === "fluff" ? " on" : "");
   fluffBtn.appendChild(createFlowerStencilSvg("wilt", myPick === "fluff"));
-  const fLbl = document.createElement("span");
-  fLbl.textContent = tr("fluffLbl");
   const fCnt = document.createElement("span");
   fCnt.className = "stencil-cnt";
   fCnt.textContent = String(obj.fluffCount);
-  fluffBtn.append(fLbl, fCnt);
+  fluffBtn.appendChild(fCnt);
   fluffBtn.onclick = () => {
     applyStencilToggle(obj, cur, "fluff");
     onToggle();
