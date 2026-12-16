@@ -35,6 +35,8 @@
     .reg-card{border:1px solid var(--ln);border-radius:14px;padding:14px;background:var(--ib);margin-bottom:10px}
     .reg-title{font-size:15px;font-weight:700;color:var(--g);margin-bottom:4px}
     .reg-note{font-size:12px;color:var(--tm);margin-bottom:10px;line-height:1.4}
+    .saved-quick-box{display:none;flex-direction:column;gap:8px;padding:10px 12px;border-radius:11px;border:1px solid var(--ll);background:#e6f3ea;margin-bottom:10px}
+    .saved-quick-title{font-size:12.5px;font-weight:700;color:var(--g)}
     .fld-grp{display:flex;flex-direction:column;gap:4px}
     .fld-lbl{font-size:12px;font-weight:700;color:var(--td)}
     .req-star{color:#a61b1b}
@@ -174,8 +176,13 @@
     <div class="or" id="orRegTxt">же толук катталуу</div>
 
     <div class="reg-card">
+      <div class="saved-quick-box" id="savedQuickBox">
+        <div class="saved-quick-title" id="savedQuickTitle"></div>
+        <button class="btn" id="quickEnterBtn" type="button">Сакталган аккаунт менен кирүү</button>
+      </div>
+
       <div class="reg-title" id="regTitleTxt">Милдеттүү катталуу аянты</div>
-      <div class="reg-note" id="regNoteTxt">Кирүү үчүн төмөнкү бардык талааларды толук жазыңыз: аты-жөнү, телефон номери, электрондук почта жана жашаган область.</div>
+      <div class="reg-note" id="regNoteTxt">Бир жолу толтуруп сактасаңыз, кийинки кирүүлөрдө кайра жазуунун кереги жок.</div>
 
       <div class="form" id="loginForm">
         <div class="fld-grp">
@@ -598,7 +605,9 @@ const I18N = {
   ky: {
     langTrig: "Тил",
     sub: "Өсүмдүктөр жөнүндө баарлашуу", orReg: "же толук катталуу", regTitle: "Милдеттүү катталуу аянты",
-    regNote: "Кирүү үчүн төмөнкү бардык талааларды толук жазыңыз: аты-жөнү, телефон номери, электрондук почта жана жашаган область.",
+    regNote: "Бир жолу толтуруп сактасаңыз, кийинки кирүүлөрдө кайра жазуунун кереги жок.",
+    savedQuickBtn: "Сакталган аккаунт менен кирүү",
+    savedQuickPrefix: "Сакталган аккаунт: ",
     lblFullName: "Аты жана фамилиясы", phFullName: "Мисалы: Айгүл Токтосунова", lblPhone: "Телефон номери", phPhone: "Мисалы: +996 700 123 456",
     lblEmail: "Электрондук почта", phEmail: "Мисалы: name@example.com", lblRegion: "Жашаган область", lblPass: "Сыр сөз", phPass: "Кеминде 4 белги",
     show: "Көрүү", hide: "Жашыруу", saveRegBtn: "Маалыматты сактоо", regSavedMsg: "Маалыматтар сакталды.", openBtn: "Катталуу жана ачуу", logoutBtn: "Чыгуу",
@@ -652,7 +661,9 @@ const I18N = {
   ru: {
     langTrig: "Язык",
     sub: "Общение о комнатных растениях", orReg: "или полная регистрация", regTitle: "Обязательная регистрация",
-    regNote: "Для входа заполните все обязательные поля: имя и фамилию, номер телефона, электронную почту и область проживания.",
+    regNote: "Заполните один раз — при следующих входах вводить данные заново не нужно.",
+    savedQuickBtn: "Войти в сохранённый аккаунт",
+    savedQuickPrefix: "Сохранённый аккаунт: ",
     lblFullName: "Имя и фамилия", phFullName: "Например: Айгуль Токтосунова", lblPhone: "Номер телефона", phPhone: "Например: +996 700 123 456",
     lblEmail: "Электронная почта", phEmail: "Например: name@example.com", lblRegion: "Область проживания", lblPass: "Пароль", phPass: "Минимум 4 символа",
     show: "Показать", hide: "Скрыть", saveRegBtn: "Сохранить данные", regSavedMsg: "Данные сохранены.", openBtn: "Зарегистрироваться и войти", logoutBtn: "Выйти",
@@ -706,7 +717,9 @@ const I18N = {
   uz: {
     langTrig: "Til",
     sub: "Oʻsimliklar haqida suhbat", orReg: "yoki toʻliq roʻyxatdan oʻtish", regTitle: "Majburiy roʻyxatdan oʻtish maydoni",
-    regNote: "Kirish uchun barcha majburiy maydonlarni toʻldiring: ism-familiya, telefon raqami, elektron pochta va yashash viloyati.",
+    regNote: "Bir marta toʻldirib saqlasangiz, keyingi kirishlarda qayta yozish shart emas.",
+    savedQuickBtn: "Saqlangan akkaunt bilan kirish",
+    savedQuickPrefix: "Saqlangan akkaunt: ",
     lblFullName: "Ism va familiya", phFullName: "Masalan: Oygul Toʻxtasinova", lblPhone: "Telefon raqami", phPhone: "Masalan: +996 700 123 456",
     lblEmail: "Elektron pochta", phEmail: "Masalan: name@example.com", lblRegion: "Yashash viloyati", lblPass: "Parol", phPass: "Kamida 4 belgi",
     show: "Koʻrish", hide: "Yashirish", saveRegBtn: "Maʼlumotni saqlash", regSavedMsg: "Maʼlumotlar saqlandi.", openBtn: "Roʻyxatdan oʻtish va kirish", logoutBtn: "Chiqish",
@@ -783,7 +796,7 @@ function makeUniqueSvg(name) {
   return "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(svg);
 }
 
-const K_P = "vd_plants_v3", K_U = "vd_users_v3", K_PH = "vd_photos_v3", K_C = "vd_chat_v1", K_A = "vd_auth_v1", K_PR = "vd_profiles_v1", K_L = "vd_login_views_v1", K_Q = "vd_qa_v1", K_F = "vd_follows_v1", K_LNG = "vd_lang_v1", K_S = "vd_session_v1";
+const K_P = "vd_plants_v3", K_U = "vd_users_v3", K_PH = "vd_photos_v3", K_C = "vd_chat_v1", K_A = "vd_auth_v1", K_PR = "vd_profiles_v1", K_L = "vd_login_views_v1", K_Q = "vd_qa_v1", K_F = "vd_follows_v1", K_LNG = "vd_lang_v1", K_S = "vd_session_v1", K_DR = "vd_draft_reg_v1";
 let curLang = "ky";
 let langMenuOpen = false;
 let cur = "", prevTab = "sel", curDetailPlant = "", draftImg = "", draftAv = "", editingQaId = null, chatFilterMode = "all", chatSearchQuery = "", qaFilterMode = "all", qaSearchQuery = "";
@@ -811,6 +824,20 @@ function setSavedSessionEmail(email) {
     if (email) localStorage.setItem(K_S, email.trim());
     else localStorage.removeItem(K_S);
   } catch (e) {}
+}
+
+function getDraftReg() {
+  return readStore(K_DR, { name: "", phone: "", email: "", region: "", pass: "" });
+}
+
+function saveDraftReg() {
+  writeStore(K_DR, {
+    name: fullNameIn.value,
+    phone: phoneIn.value,
+    email: emailIn.value,
+    region: regionIn.value,
+    pass: passIn.value
+  });
 }
 
 function getSavedLang() {
@@ -984,6 +1011,9 @@ const passIn = document.getElementById("passIn");
 const errTxt = document.getElementById("errTxt");
 const regSaveMsg = document.getElementById("regSaveMsg");
 const saveRegBtn = document.getElementById("saveRegBtn");
+const savedQuickBox = document.getElementById("savedQuickBox");
+const savedQuickTitle = document.getElementById("savedQuickTitle");
+const quickEnterBtn = document.getElementById("quickEnterBtn");
 const loginSec = document.getElementById("loginSec");
 const appSec = document.getElementById("appSec");
 const accLbl = document.getElementById("accLbl");
@@ -998,6 +1028,31 @@ const ownerHeaderBtn = document.getElementById("ownerHeaderBtn");
 const openBtn = document.getElementById("openBtn");
 const postPosIn = document.getElementById("postPosIn");
 const profRegionIn = document.getElementById("profRegionIn");
+
+function findAnySavedAccount() {
+  const savedEmail = getSavedSessionEmail();
+  const profilesMap = getAllProfiles();
+  if (savedEmail && profilesMap[savedEmail.toLowerCase()]) {
+    return profilesMap[savedEmail.toLowerCase()];
+  }
+  const keys = Object.keys(profilesMap);
+  for (let i = 0; i < keys.length; i++) {
+    const p = profilesMap[keys[i]];
+    if (p && p.email && p.name) return p;
+  }
+  return null;
+}
+
+function refreshSavedQuickBanner() {
+  const acc = findAnySavedAccount();
+  if (acc && acc.email) {
+    savedQuickBox.style.display = "flex";
+    savedQuickTitle.textContent = tr("savedQuickPrefix") + (acc.name || acc.email);
+    quickEnterBtn.textContent = tr("savedQuickBtn");
+  } else {
+    savedQuickBox.style.display = "none";
+  }
+}
 
 function syncLangMenuUI() {
   document.querySelectorAll(".lang-menu").forEach(menu => {
@@ -1057,6 +1112,7 @@ function applyLanguage(lng) {
   saveRegBtn.textContent = tr("saveRegBtn");
   openBtn.textContent = tr("openBtn");
   swBtn.textContent = tr("logoutBtn");
+  refreshSavedQuickBanner();
 
   document.getElementById("tSel").textContent = tr("tSel");
   document.getElementById("tCat").textContent = tr("tCat");
@@ -1173,12 +1229,22 @@ function enterAppForUser(email, countLogin) {
   openTab(getU(cur).owned.length ? "sel" : "cat");
 }
 
+function fillInputsFromSavedOrDraft() {
+  const dr = getDraftReg();
+  const acc = findAnySavedAccount();
+  fullNameIn.value = dr.name || (acc ? acc.name : "") || "";
+  phoneIn.value = dr.phone || (acc ? acc.phone : "") || "";
+  emailIn.value = dr.email || (acc ? acc.email : "") || "";
+  const chosenRegion = dr.region || (acc ? acc.region : "") || "";
+  populateSelectOptions(regionIn, REGIONS_BY_LANG[curLang] || REGIONS_BY_LANG.ky, chosenRegion);
+  if (dr.pass) passIn.value = dr.pass;
+}
+
 function lockToLogin(clearSession) {
   if (clearSession) setSavedSessionEmail("");
   cur = "";
   draftAv = "";
   langMenuOpen = false;
-  passIn.value = "";
   passIn.type = "password";
   errTxt.style.display = "none";
   errTxt.textContent = "";
@@ -1189,15 +1255,8 @@ function lockToLogin(clearSession) {
   brandHdr.style.display = "block";
   loginSec.style.display = "block";
   applyLanguage(getSavedLang());
-
-  const lastEmail = getSavedSessionEmail();
-  if (lastEmail) {
-    const pr = getProfile(lastEmail);
-    fullNameIn.value = pr.name || "";
-    phoneIn.value = pr.phone || "";
-    emailIn.value = pr.email || lastEmail;
-    regionIn.value = pr.region || "";
-  }
+  fillInputsFromSavedOrDraft();
+  refreshSavedQuickBanner();
 }
 
 function initSessionOrLogin() {
@@ -1207,11 +1266,7 @@ function initSessionOrLogin() {
     const pr = getProfile(savedEmail);
     const authMap = getAuthMap();
     if (pr.email || authMap[savedEmail.toLowerCase()]) {
-      fullNameIn.value = pr.name || "";
-      phoneIn.value = pr.phone || "";
-      emailIn.value = pr.email || savedEmail;
-      regionIn.value = pr.region || "";
-      populateSelectOptions(regionIn, REGIONS_BY_LANG[curLang] || REGIONS_BY_LANG.ky, pr.region || "");
+      fillInputsFromSavedOrDraft();
       enterAppForUser(pr.email || savedEmail, false);
       return;
     }
@@ -1220,6 +1275,17 @@ function initSessionOrLogin() {
 }
 
 window.addEventListener("DOMContentLoaded", initSessionOrLogin);
+
+[fullNameIn, phoneIn, emailIn, regionIn, passIn].forEach(el => {
+  el.addEventListener("input", () => {
+    errTxt.style.display = "none";
+    saveDraftReg();
+  });
+  el.addEventListener("change", () => {
+    errTxt.style.display = "none";
+    saveDraftReg();
+  });
+});
 
 togBtn.addEventListener("click", () => {
   const toText = passIn.type === "password";
@@ -1275,6 +1341,8 @@ function saveRegistrationFields() {
   }
 
   setSavedSessionEmail(email);
+  saveDraftReg();
+  refreshSavedQuickBanner();
   errTxt.style.display = "none";
   errTxt.textContent = "";
   return true;
@@ -1283,6 +1351,13 @@ function saveRegistrationFields() {
 saveRegBtn.addEventListener("click", () => {
   if (saveRegistrationFields()) {
     regSaveMsg.textContent = tr("regSavedMsg");
+  }
+});
+
+quickEnterBtn.addEventListener("click", () => {
+  const acc = findAnySavedAccount();
+  if (acc && acc.email) {
+    enterAppForUser(acc.email, true);
   }
 });
 
@@ -1417,6 +1492,7 @@ saveProfBtn.onclick = () => {
   map[newKey] = { name: typedName, phone: typedPhone, email: typedEmail, region: typedRegion, avatar: finalAvatar };
   if (!writeStore(K_PR, map)) { profMsg.textContent = tr("imgTooBig"); return; }
   setSavedSessionEmail(cur);
+  writeStore(K_DR, { name: typedName, phone: typedPhone, email: typedEmail, region: typedRegion, pass: getDraftReg().pass || "" });
   draftAv = finalAvatar; refreshTopUser(); renderProfileEditor(); profMsg.textContent = tr("profSaved");
 };
 
