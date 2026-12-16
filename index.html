@@ -692,8 +692,8 @@ function makeUniqueSvg(name) {
 }
 
 /*
- * 1) "bloom": Гүлдөп жаткан гүл — ичи жапжашыл (#235838 / #4a9663) болуп толтурулган
- * 2) "wilt":  Токой/өсүмдүк жалбырактары көбөйтүлгөн жана баары ылдый караган — коричневый күрөң (#7a4926)
+ * 1) "bloom": Пайдалуу трафарет — тегерегинен 5 жалбырак (кою жашыл #1b4d2e), ортосу кызыл (#d62828)
+ * 2) "wilt":  Куру сөз трафарет — 3 күрөң жалбырак (#7a4926), ортосу кара (#141414)
  */
 function createFlowerStencilSvg(kind, active) {
   const ns = "http://www.w3.org/2000/svg";
@@ -702,64 +702,67 @@ function createFlowerStencilSvg(kind, active) {
   svg.setAttribute("aria-hidden", "true");
 
   if (kind === "bloom") {
-    const petalFill = active ? "#235838" : "#4a9663";
-    const strokeCol = "#194229";
-    const centerCol = "#eef5ef";
+    const deepGreen = "#1b4d2e";
+    const leafFill = active ? "#143d24" : "#1f5935";
+    const redCenter = active ? "#b81d1d" : "#d62828";
 
-    const petals = [
-      "M12 2.5 C14.8 2.5 16.2 5.8 12 9.6 C7.8 5.8 9.2 2.5 12 2.5 Z",
-      "M20.6 9 C21.5 11.6 19.2 13.8 14.3 12 C16.5 7.5 19.7 6.5 20.6 9 Z",
-      "M17.3 19.3 C15.3 20.9 12.6 19.5 12 14.3 C16.7 14.3 19.3 17.6 17.3 19.3 Z",
-      "M6.7 19.3 C4.7 17.6 7.3 14.3 12 14.3 C11.4 19.5 8.7 20.9 6.7 19.3 Z",
-      "M3.4 9 C4.3 6.5 7.5 7.5 9.7 12 C4.8 13.8 2.5 11.6 3.4 9 Z"
-    ];
-    petals.forEach(d => {
-      const p = document.createElementNS(ns, "path");
-      p.setAttribute("d", d);
-      p.setAttribute("fill", petalFill);
-      p.setAttribute("stroke", strokeCol);
-      p.setAttribute("stroke-width", "1.4");
-      p.setAttribute("stroke-linejoin", "round");
-      svg.appendChild(p);
-    });
+    /* 5 жалбырак тегерегинен (72° сайын) */
+    for (let i = 0; i < 5; i++) {
+      const deg = -90 + i * 72;
+      const g = document.createElementNS(ns, "g");
+      g.setAttribute("transform", `translate(12, 12) rotate(${deg})`);
 
-    const c = document.createElementNS(ns, "circle");
-    c.setAttribute("cx", "12");
-    c.setAttribute("cy", "12");
-    c.setAttribute("r", "2.6");
-    c.setAttribute("fill", centerCol);
-    c.setAttribute("stroke", strokeCol);
-    c.setAttribute("stroke-width", "1.2");
-    svg.appendChild(c);
+      const leaf = document.createElementNS(ns, "path");
+      leaf.setAttribute("d", "M0 -2.2 C-3.4 -4.2 -3.8 -8.8 0 -10.5 C3.8 -8.8 3.4 -4.2 0 -2.2 Z");
+      leaf.setAttribute("fill", leafFill);
+      leaf.setAttribute("stroke", deepGreen);
+      leaf.setAttribute("stroke-width", "1.1");
+      leaf.setAttribute("stroke-linejoin", "round");
+
+      g.appendChild(leaf);
+      svg.appendChild(g);
+    }
+
+    /* Ортосу кызыл */
+    const center = document.createElementNS(ns, "circle");
+    center.setAttribute("cx", "12");
+    center.setAttribute("cy", "12");
+    center.setAttribute("r", "2.7");
+    center.setAttribute("fill", redCenter);
+    center.setAttribute("stroke", deepGreen);
+    center.setAttribute("stroke-width", "1");
+    svg.appendChild(center);
   } else {
-    const brownCol = "#7a4926";
-    const brownFill = active ? "#7a4926" : "#a86b3e";
+    const brownStroke = "#5e3619";
+    const brownFill = active ? "#7a4926" : "#8c542c";
+    const blackCenter = active ? "#000000" : "#181818";
 
-    const stem = document.createElementNS(ns, "path");
-    stem.setAttribute("d", "M12 4.5 L12 20.5");
-    stem.setAttribute("fill", "none");
-    stem.setAttribute("stroke", brownCol);
-    stem.setAttribute("stroke-width", "1.6");
-    stem.setAttribute("stroke-linecap", "round");
-    svg.appendChild(stem);
+    /* 3 күрөң жалбырак (120° сайын) */
+    for (let i = 0; i < 3; i++) {
+      const deg = -90 + i * 120;
+      const g = document.createElementNS(ns, "g");
+      g.setAttribute("transform", `translate(12, 12) rotate(${deg})`);
 
-    const leaves = [
-      "M12 6.5 C8.5 6.5 5.2 8.8 4.2 13.2 C7.2 12.2 10.1 10.1 12 6.5 Z",
-      "M12 7.5 C15.5 7.5 18.8 9.8 19.8 14.2 C16.8 13.2 13.9 11.1 12 7.5 Z",
-      "M12 11 C8.2 11 4.5 13.6 3.2 18.5 C6.8 17.5 10.1 15.1 12 11 Z",
-      "M12 12 C15.8 12 19.5 14.6 20.8 19.5 C17.2 18.5 13.9 16.1 12 12 Z",
-      "M12 15.2 C9.4 15.5 7.2 17.5 6.5 21 C9.1 20.3 11 18.3 12 15.2 Z",
-      "M12 15.8 C14.6 16.1 16.8 18.1 17.5 21.5 C14.9 20.8 13 18.8 12 15.8 Z"
-    ];
-    leaves.forEach(d => {
-      const lf = document.createElementNS(ns, "path");
-      lf.setAttribute("d", d);
-      lf.setAttribute("fill", brownFill);
-      lf.setAttribute("stroke", brownCol);
-      lf.setAttribute("stroke-width", "1.2");
-      lf.setAttribute("stroke-linejoin", "round");
-      svg.appendChild(lf);
-    });
+      const leaf = document.createElementNS(ns, "path");
+      leaf.setAttribute("d", "M0 -2.2 C-3.8 -4.4 -4.2 -9.2 0 -10.8 C4.2 -9.2 3.8 -4.4 0 -2.2 Z");
+      leaf.setAttribute("fill", brownFill);
+      leaf.setAttribute("stroke", brownStroke);
+      leaf.setAttribute("stroke-width", "1.1");
+      leaf.setAttribute("stroke-linejoin", "round");
+
+      g.appendChild(leaf);
+      svg.appendChild(g);
+    }
+
+    /* Ортосу кара */
+    const center = document.createElementNS(ns, "circle");
+    center.setAttribute("cx", "12");
+    center.setAttribute("cy", "12");
+    center.setAttribute("r", "2.7");
+    center.setAttribute("fill", blackCenter);
+    center.setAttribute("stroke", brownStroke);
+    center.setAttribute("stroke-width", "1");
+    svg.appendChild(center);
   }
 
   return svg;
@@ -1535,4 +1538,4 @@ bindListCollapse("toggleQaListBtn", "qaList", "qa", renderQa);
 initSessionOrLogin();
 </script>
 </body>
-</html>
+  </html>
