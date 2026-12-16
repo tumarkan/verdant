@@ -783,7 +783,7 @@ function makeUniqueSvg(name) {
   return "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(svg);
 }
 
-const K_P = "vd_plants_v3", K_U = "vd_users_v3", K_PH = "vd_photos_v3", K_C = "vd_chat_v1", K_A = "vd_auth_v1", K_PR = "vd_profiles_v1", K_L = "vd_login_views_v1", K_Q = "vd_qa_v1", K_F = "vd_follows_v1", K_LNG = "vd_lang_v1";
+const K_P = "vd_plants_v3", K_U = "vd_users_v3", K_PH = "vd_photos_v3", K_C = "vd_chat_v1", K_A = "vd_auth_v1", K_PR = "vd_profiles_v1", K_L = "vd_login_views_v1", K_Q = "vd_qa_v1", K_F = "vd_follows_v1", K_LNG = "vd_lang_v1", K_S = "vd_session_v1";
 let curLang = "ky";
 let langMenuOpen = false;
 let cur = "", prevTab = "sel", curDetailPlant = "", draftImg = "", draftAv = "", editingQaId = null, chatFilterMode = "all", chatSearchQuery = "", qaFilterMode = "all", qaSearchQuery = "";
@@ -795,6 +795,22 @@ function readStore(key, fallback) {
 }
 function writeStore(key, val) {
   try { localStorage.setItem(key, JSON.stringify(val)); return true; } catch (e) { return false; }
+}
+
+function getSavedSessionEmail() {
+  try {
+    const raw = localStorage.getItem(K_S);
+    return raw ? String(raw).trim() : "";
+  } catch (e) {
+    return "";
+  }
+}
+
+function setSavedSessionEmail(email) {
+  try {
+    if (email) localStorage.setItem(K_S, email.trim());
+    else localStorage.removeItem(K_S);
+  } catch (e) {}
 }
 
 function getSavedLang() {
@@ -1144,14 +1160,24 @@ function refreshTopUser() {
   refreshFollowStats();
 }
 
-function lockToLogin() {
+function enterAppForUser(email, countLogin) {
+  cur = email;
+  setSavedSessionEmail(email);
+  langMenuOpen = false;
+  if (countLogin) incrementUserLoginCount(cur);
+  refreshTopUser();
+  brandHdr.style.display = "none";
+  loginSec.style.display = "none";
+  appSec.style.display = "block";
+  syncLangMenuUI();
+  openTab(getU(cur).owned.length ? "sel" : "cat");
+}
+
+function lockToLogin(clearSession) {
+  if (clearSession) setSavedSessionEmail("");
   cur = "";
   draftAv = "";
   langMenuOpen = false;
-  fullNameIn.value = "";
-  phoneIn.value = "";
-  emailIn.value = "";
-  regionIn.value = "";
   passIn.value = "";
   passIn.type = "password";
   errTxt.style.display = "none";
@@ -1163,10 +1189,37 @@ function lockToLogin() {
   brandHdr.style.display = "block";
   loginSec.style.display = "block";
   applyLanguage(getSavedLang());
+
+  const lastEmail = getSavedSessionEmail();
+  if (lastEmail) {
+    const pr = getProfile(lastEmail);
+    fullNameIn.value = pr.name || "";
+    phoneIn.value = pr.phone || "";
+    emailIn.value = pr.email || lastEmail;
+    regionIn.value = pr.region || "";
+  }
 }
 
-window.addEventListener("DOMContentLoaded", lockToLogin);
-window.addEventListener("pageshow", lockToLogin);
+function initSessionOrLogin() {
+  applyLanguage(getSavedLang());
+  const savedEmail = getSavedSessionEmail();
+  if (savedEmail) {
+    const pr = getProfile(savedEmail);
+    const authMap = getAuthMap();
+    if (pr.email || authMap[savedEmail.toLowerCase()]) {
+      fullNameIn.value = pr.name || "";
+      phoneIn.value = pr.phone || "";
+      emailIn.value = pr.email || savedEmail;
+      regionIn.value = pr.region || "";
+      populateSelectOptions(regionIn, REGIONS_BY_LANG[curLang] || REGIONS_BY_LANG.ky, pr.region || "");
+      enterAppForUser(pr.email || savedEmail, false);
+      return;
+    }
+  }
+  lockToLogin(false);
+}
+
+window.addEventListener("DOMContentLoaded", initSessionOrLogin);
 
 togBtn.addEventListener("click", () => {
   const toText = passIn.type === "password";
@@ -1221,6 +1274,7 @@ function saveRegistrationFields() {
     return showRegError(tr("errSave")), false;
   }
 
+  setSavedSessionEmail(email);
   errTxt.style.display = "none";
   errTxt.textContent = "";
   return true;
@@ -1236,15 +1290,7 @@ function doLogin() {
   if (!saveRegistrationFields()) return;
   const email = emailIn.value.trim();
   regSaveMsg.textContent = "";
-  langMenuOpen = false;
-  cur = email;
-  incrementUserLoginCount(cur);
-  refreshTopUser();
-  brandHdr.style.display = "none";
-  loginSec.style.display = "none";
-  appSec.style.display = "block";
-  syncLangMenuUI();
-  openTab(getU(cur).owned.length ? "sel" : "cat");
+  enterAppForUser(email, true);
 }
 
 openBtn.addEventListener("click", doLogin);
@@ -1256,7 +1302,7 @@ openBtn.addEventListener("click", doLogin);
     }
   });
 });
-swBtn.addEventListener("click", lockToLogin);
+swBtn.addEventListener("click", () => lockToLogin(true));
 
 const tSel = document.getElementById("tSel"), tCat = document.getElementById("tCat"), tChat = document.getElementById("tChat"), tQa = document.getElementById("tQa");
 const selView = document.getElementById("selView"), catView = document.getElementById("catView"), chatView = document.getElementById("chatView"), qaView = document.getElementById("qaView"), profileView = document.getElementById("profileView"), detailView = document.getElementById("detailView"), mainTabs = document.getElementById("mainTabs");
@@ -1267,7 +1313,7 @@ function hideAllSubViews() {
 }
 
 function openTab(t) {
-  if (!cur) { lockToLogin(); return; }
+  if (!cur) { lockToLogin(false); return; }
   msgTxt.textContent = ""; postMsg.textContent = ""; qaMsg.textContent = ""; profMsg.textContent = ""; folMsg.textContent = "";
   hideAllSubViews(); mainTabs.style.display = "flex";
   tSel.classList.toggle("on", t === "sel"); tCat.classList.toggle("on", t === "cat"); tChat.classList.toggle("on", t === "chat"); tQa.classList.toggle("on", t === "qa");
@@ -1348,7 +1394,7 @@ function renderProfileEditor() {
 }
 
 ownerHeaderBtn.onclick = () => {
-  if (!cur) { lockToLogin(); return; }
+  if (!cur) { lockToLogin(false); return; }
   profMsg.textContent = ""; hideAllSubViews(); mainTabs.style.display = "none"; profileView.style.display = "block"; renderProfileEditor();
 };
 
@@ -1370,6 +1416,7 @@ saveProfBtn.onclick = () => {
   }
   map[newKey] = { name: typedName, phone: typedPhone, email: typedEmail, region: typedRegion, avatar: finalAvatar };
   if (!writeStore(K_PR, map)) { profMsg.textContent = tr("imgTooBig"); return; }
+  setSavedSessionEmail(cur);
   draftAv = finalAvatar; refreshTopUser(); renderProfileEditor(); profMsg.textContent = tr("profSaved");
 };
 
@@ -1684,7 +1731,7 @@ bindListCollapse("toggleCatListBtn", "catList", "cat", renderCat);
 bindListCollapse("toggleChatListBtn", "postsList", "chat", renderChat);
 bindListCollapse("toggleQaListBtn", "qaList", "qa", renderQa);
 
-lockToLogin();
+initSessionOrLogin();
 </script>
 </body>
-          </html>
+</html>
