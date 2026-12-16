@@ -7,7 +7,7 @@
   <title>Verdant</title>
   <link href="https://fonts.googleapis.com/css2?family=Alex+Brush&display=swap" rel="stylesheet" />
   <style>
-    :root{--bg:#dceade;--g:#235838;--gh:#194229;--ll:#4a9663;--td:#16261c;--tm:#4b6153;--ln:#b9cfbe;--ib:#eef5ef}
+    :root{--bg:#dceade;--g:#235838;--gh:#194229;--ll:#4a9663;--td:#16261c;--tm:#4b6153;--ln:#b9cfbe;--ib:#eef5ef;--br:#7a4926;--br-bg:#f7ede4;--br-ln:#d9b496}
     *{box-sizing:border-box;margin:0;padding:0}
     html,body{min-height:100vh;background:var(--bg);color:var(--td);font-family:system-ui,-apple-system,sans-serif;overflow-wrap:break-word}
     .wrap{max-width:440px;margin:0 auto;padding:20px 16px 36px}
@@ -57,6 +57,12 @@
     .mini-act{padding:3px 7px;border-radius:7px;border:1px solid var(--ln);background:var(--ib);color:var(--td);font-size:11px;font-weight:600;cursor:pointer;white-space:nowrap}
     .mini-act.on{background:var(--g);color:#fff;border-color:var(--g)}
     .mini-act.del{border-color:#e0b4b4;color:#a61b1b}
+    .stencil-row{display:flex;align-items:center;gap:6px;flex-wrap:wrap;padding-top:4px}
+    .stencil-btn{display:inline-flex;align-items:center;gap:5px;padding:4px 9px;border-radius:999px;border:1px solid var(--ln);background:var(--bg);color:var(--td);font-size:11.5px;font-weight:700;cursor:pointer;transition:all .15s ease}
+    .stencil-btn svg{width:15px;height:15px;flex-shrink:0}
+    .stencil-btn.useful.on{background:#e2f3e8;border-color:var(--g);color:var(--g)}
+    .stencil-btn.fluff.on{background:var(--br-bg);border-color:var(--br);color:var(--br)}
+    .stencil-cnt{font-size:11px;font-weight:800;opacity:.9}
     .err{display:none;color:#a61b1b;background:#fdf2f2;border:1px solid #e5b3b3;border-radius:9px;padding:8px 10px;font-size:12.5px;font-weight:600;line-height:1.4}
     .top{display:flex;justify-content:space-between;align-items:center;gap:6px;padding-bottom:10px;border-bottom:1px solid var(--ln);margin-bottom:12px}
     .owner-trigger{display:flex;align-items:center;gap:8px;min-width:0;flex:1;background:none;border:none;padding:4px 4px 4px 0;border-radius:12px;text-align:left;cursor:pointer;color:var(--td)}
@@ -535,6 +541,7 @@ const I18N = {
     emptyQa: "Азырынча суроолор жок. Биринчи суроону бериңиз!", noSearchQa: "Изделген суроо табылган жок.",
     delPostBtn: "Постту өчүрүү", copyLinkBtn: "Шилтемени көчүрүү",
     linkCopiedMsg: "Видео шилтемеси көчүрүлдү.", topicPrefix: "Тема: ", cmtPlaceholder: "Комментарий жазуу...", sendBtn: "Жөнөтүү",
+    usefulLbl: "Пайдалуу", fluffLbl: "Куру сөз",
     flowerPrefix: "Гүл:", statusDone: "Жооп бар", statusWait: "Жооп күтүүдө", bestBadge: "✓ Мыкты жооп",
     bestBtnTitle: "Мыкты жооп деп белгилөө", delItemBtn: "Өчүрүү", ansPlaceholder: "Жооп жазуу...", ansBtn: "Жооп берүү",
     defaultPlantTitle: "Гүл", defaultQaPlant: "Жалпы гүл", defaultBioSuffix: " — үйдө өстүрүүгө ылайыктуу кооз өсүмдүк.",
@@ -589,6 +596,7 @@ const I18N = {
     emptyQa: "Вопросов пока нет. Задайте первый вопрос!", noSearchQa: "Подходящих вопросов не найдено.",
     delPostBtn: "Удалить пост", copyLinkBtn: "Копировать ссылку",
     linkCopiedMsg: "Ссылка на видео скопирована.", topicPrefix: "Тема: ", cmtPlaceholder: "Написать комментарий...", sendBtn: "Отправить",
+    usefulLbl: "Полезно", fluffLbl: "Пустые слова",
     flowerPrefix: "Растение:", statusDone: "Есть ответ", statusWait: "Ждёт ответа", bestBadge: "✓ Лучший ответ",
     bestBtnTitle: "Отметить как лучший ответ", delItemBtn: "Удалить", ansPlaceholder: "Написать ответ...", ansBtn: "Ответить",
     defaultPlantTitle: "Растение", defaultQaPlant: "Общее", defaultBioSuffix: " — декоративное растение для домашнего выращивания.",
@@ -643,6 +651,7 @@ const I18N = {
     emptyQa: "Hozircha savollar yoʻq. Birinchi savolni bering!", noSearchQa: "Mos savollar topilmadi.",
     delPostBtn: "Postni oʻchirish", copyLinkBtn: "Havolani nusxalash",
     linkCopiedMsg: "Video havolasi nusxalandi.", topicPrefix: "Mavzu: ", cmtPlaceholder: "Izoh yozish...", sendBtn: "Yuborish",
+    usefulLbl: "Foydali", fluffLbl: "Quruq gap",
     flowerPrefix: "Gul:", statusDone: "Javob bor", statusWait: "Javob kutilmoqda", bestBadge: "✓ Eng yaxshi javob",
     bestBtnTitle: "Eng yaxshi javob deb belgilash", delItemBtn: "Oʻchirish", ansPlaceholder: "Javob yozish...", ansBtn: "Javob berish",
     defaultPlantTitle: "Gul", defaultQaPlant: "Umumiy", defaultBioSuffix: " — uyda parvarishlashga mos chiroyli oʻsimlik.",
@@ -683,6 +692,139 @@ function makeUniqueSvg(name) {
   const angle = (Math.abs(hash) % 24) - 12;
   const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="420" height="220" viewBox="0 0 420 220"><rect width="420" height="220" rx="12" fill="${pal[2]}"/><circle cx="210" cy="102" r="66" fill="#ffffff" opacity="0.45"/><g transform="translate(210,162) rotate(${angle})"><path d="M0 0 C-38 -25 -56 -68 -42 -118 C-12 -110 4 -68 0 0Z" fill="${pal[1]}"/><path d="M0 0 C38 -25 56 -68 42 -118 C12 -110 -4 -68 0 0Z" fill="${pal[0]}"/><path d="M0 0 C-18 -42 -14 -92 0 -132 C14 -92 18 -42 0 0Z" fill="${pal[0]}" opacity="0.82"/></g><rect x="18" y="182" width="384" height="26" rx="8" fill="#ffffff" opacity="0.72"/><text x="210" y="200" text-anchor="middle" font-family="system-ui,Arial,sans-serif" font-size="13" font-weight="bold" fill="#16261c">${safe}</text></svg>`;
   return "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(svg);
+}
+
+/* Гүлдөп жаткан гүл (жашыл трафарет) жана куурап/ийилип жаткан гүл (күрөң трафарет) SVG */
+function createFlowerStencilSvg(kind, active) {
+  const ns = "http://www.w3.org/2000/svg";
+  const svg = document.createElementNS(ns, "svg");
+  svg.setAttribute("viewBox", "0 0 24 24");
+  svg.setAttribute("aria-hidden", "true");
+
+  if (kind === "bloom") {
+    const fillCol = active ? "#235838" : "none";
+    const strokeCol = active ? "#235838" : "#4b6153";
+    const centerCol = active ? "#eef5ef" : "#235838";
+
+    const petals = [
+      "M12 3.5 C14.3 3.5 15.5 5.8 12 9.2 C8.5 5.8 9.7 3.5 12 3.5 Z",
+      "M19.8 9.2 C20.5 11.4 18.8 13.4 14.3 11.8 C16.3 7.8 19.1 7.0 19.8 9.2 Z",
+      "M16.8 18.5 C15.0 19.9 12.6 18.9 12 14.2 C16.2 14.2 18.6 17.1 16.8 18.5 Z",
+      "M7.2 18.5 C5.4 17.1 7.8 14.2 12 14.2 C11.4 18.9 9.0 19.9 7.2 18.5 Z",
+      "M4.2 9.2 C4.9 7.0 7.7 7.8 9.7 11.8 C5.2 13.4 3.5 11.4 4.2 9.2 Z"
+    ];
+    petals.forEach(d => {
+      const p = document.createElementNS(ns, "path");
+      p.setAttribute("d", d);
+      p.setAttribute("fill", fillCol);
+      p.setAttribute("stroke", strokeCol);
+      p.setAttribute("stroke-width", "1.6");
+      p.setAttribute("stroke-linejoin", "round");
+      svg.appendChild(p);
+    });
+
+    const c = document.createElementNS(ns, "circle");
+    c.setAttribute("cx", "12");
+    c.setAttribute("cy", "12");
+    c.setAttribute("r", "2.4");
+    c.setAttribute("fill", centerCol);
+    svg.appendChild(c);
+  } else {
+    /* Куурап / ийилип жаткан гүлдүн трафарети — күрөң түстө */
+    const fillCol = active ? "#7a4926" : "none";
+    const strokeCol = active ? "#7a4926" : "#6b5444";
+
+    const stem = document.createElementNS(ns, "path");
+    stem.setAttribute("d", "M10 20.5 C10 15.5 11.2 11.5 14.5 9.5");
+    stem.setAttribute("fill", "none");
+    stem.setAttribute("stroke", strokeCol);
+    stem.setAttribute("stroke-width", "1.8");
+    stem.setAttribute("stroke-linecap", "round");
+    svg.appendChild(stem);
+
+    const wiltedHead = document.createElementNS(ns, "path");
+    wiltedHead.setAttribute("d", "M14.5 9.5 C13.2 7.2 15.2 4.8 17.6 5.6 C19.4 6.2 19.8 8.8 18.2 10.6 C17.1 11.8 15.4 11.4 14.5 9.5 Z");
+    wiltedHead.setAttribute("fill", fillCol);
+    wiltedHead.setAttribute("stroke", strokeCol);
+    wiltedHead.setAttribute("stroke-width", "1.6");
+    wiltedHead.setAttribute("stroke-linejoin", "round");
+    svg.appendChild(wiltedHead);
+
+    const droop1 = document.createElementNS(ns, "path");
+    droop1.setAttribute("d", "M15.8 10.6 C16.2 12.6 17.6 13.8 18.8 13.5");
+    droop1.setAttribute("fill", "none");
+    droop1.setAttribute("stroke", strokeCol);
+    droop1.setAttribute("stroke-width", "1.5");
+    droop1.setAttribute("stroke-linecap", "round");
+    svg.appendChild(droop1);
+  }
+
+  return svg;
+}
+
+function ensureReactionFields(obj) {
+  if (typeof obj.usefulCount !== "number") obj.usefulCount = 0;
+  if (typeof obj.fluffCount !== "number") obj.fluffCount = 0;
+  if (!obj.reactions || typeof obj.reactions !== "object") obj.reactions = {};
+}
+
+function applyStencilToggle(obj, userKey, type) {
+  ensureReactionFields(obj);
+  const uk = (userKey || "guest").toLowerCase();
+  const prev = obj.reactions[uk] || "";
+
+  if (prev === "useful") obj.usefulCount = Math.max(0, obj.usefulCount - 1);
+  if (prev === "fluff") obj.fluffCount = Math.max(0, obj.fluffCount - 1);
+
+  if (prev === type) {
+    delete obj.reactions[uk];
+  } else {
+    obj.reactions[uk] = type;
+    if (type === "useful") obj.usefulCount += 1;
+    if (type === "fluff") obj.fluffCount += 1;
+  }
+}
+
+function makeStencilBar(obj, onToggle) {
+  ensureReactionFields(obj);
+  const uk = (cur || "guest").toLowerCase();
+  const myPick = obj.reactions[uk] || "";
+
+  const bar = document.createElement("div");
+  bar.className = "stencil-row";
+
+  const usefulBtn = document.createElement("button");
+  usefulBtn.type = "button";
+  usefulBtn.className = "stencil-btn useful" + (myPick === "useful" ? " on" : "");
+  usefulBtn.appendChild(createFlowerStencilSvg("bloom", myPick === "useful"));
+  const uLbl = document.createElement("span");
+  uLbl.textContent = tr("usefulLbl");
+  const uCnt = document.createElement("span");
+  uCnt.className = "stencil-cnt";
+  uCnt.textContent = String(obj.usefulCount);
+  usefulBtn.append(uLbl, uCnt);
+  usefulBtn.onclick = () => {
+    applyStencilToggle(obj, cur, "useful");
+    onToggle();
+  };
+
+  const fluffBtn = document.createElement("button");
+  fluffBtn.type = "button";
+  fluffBtn.className = "stencil-btn fluff" + (myPick === "fluff" ? " on" : "");
+  fluffBtn.appendChild(createFlowerStencilSvg("wilt", myPick === "fluff"));
+  const fLbl = document.createElement("span");
+  fLbl.textContent = tr("fluffLbl");
+  const fCnt = document.createElement("span");
+  fCnt.className = "stencil-cnt";
+  fCnt.textContent = String(obj.fluffCount);
+  fluffBtn.append(fLbl, fCnt);
+  fluffBtn.onclick = () => {
+    applyStencilToggle(obj, cur, "fluff");
+    onToggle();
+  };
+
+  bar.append(usefulBtn, fluffBtn);
+  return bar;
 }
 
 const K_P = "vd_plants_v3", K_U = "vd_users_v3", K_PH = "vd_photos_v3", K_C = "vd_chat_v1", K_A = "vd_auth_v1", K_PR = "vd_profiles_v1", K_Q = "vd_qa_v1", K_F = "vd_follows_v1", K_LNG = "vd_lang_v1", K_S = "vd_session_v1", K_DR = "vd_draft_reg_v1";
@@ -1096,6 +1238,7 @@ pubPostBtn.onclick = () => {
   posts.unshift({
     id: Date.now().toString(), author: cur, authorName: getDisplayName(cur),
     plant: plantName || vidTitle || tr("defaultPlantTitle"), para: paraText, pos: textPos, img: imgSrc, vidUrl, vidTitle, views: 1,
+    usefulCount: 0, fluffCount: 0, reactions: {},
     comments: vidTitle ? [{ who: cur, whoName: getDisplayName(cur), text: vidTitle, views: 1 }] : []
   });
   while (!writeStore(K_C, posts)) { if (posts.length <= 1) { postMsg.textContent = tr("imgTooBig"); return; } posts.pop(); }
@@ -1171,11 +1314,18 @@ function renderChat() {
       }
     }
 
+    const postStencils = makeStencilBar(p, () => {
+      const all = getPosts();
+      const idx = all.findIndex(x => x.id === p.id);
+      if (idx >= 0) { all[idx] = p; setPosts(all); renderChat(); }
+    });
+    card.appendChild(postStencils);
+
     const cBox = document.createElement("div"); cBox.className = "cmt-list";
     (p.comments || []).forEach((c, idx) => {
       const ci = document.createElement("div"); ci.className = "cmt-item";
       const topLine = document.createElement("div"); topLine.className = "cmt-top";
-      const { whoRow: cWhoRow, resolved: cName } = makeAuthorRow(c.who, c.whoName);
+      const { whoRow: cWhoRow } = makeAuthorRow(c.who, c.whoName);
       cWhoRow.querySelector("span:last-child").className = "cmt-who";
       const btns = document.createElement("div"); btns.className = "cmt-btns";
       const delCmtBtn = document.createElement("button"); delCmtBtn.type = "button"; delCmtBtn.className = "mini-act del"; delCmtBtn.textContent = tr("delItemBtn");
@@ -1261,13 +1411,23 @@ function renderQa() {
       delABtn.onclick = () => { const all = getQa(), t = all.find(x => x.id === item.id); if (t && t.answers) { t.answers.splice(idx, 1); setQa(all); renderQa(); } };
       aBtns.append(bestBtn, delABtn); topL.append(aWhoRow, aBtns);
 
-      const aBody = document.createElement("div"); aBody.textContent = a.text; ai.append(topL, aBody); ansList.appendChild(ai);
+      const aBody = document.createElement("div"); aBody.textContent = a.text;
+      const ansStencils = makeStencilBar(a, () => {
+        const all = getQa();
+        const t = all.find(x => x.id === item.id);
+        if (t && t.answers && t.answers[idx]) {
+          t.answers[idx] = a;
+          setQa(all);
+          renderQa();
+        }
+      });
+      ai.append(topL, aBody, ansStencils); ansList.appendChild(ai);
     });
 
     const aForm = document.createElement("div"); aForm.className = "cmt-form";
     const aIn = document.createElement("input"); aIn.className = "in"; aIn.type = "text"; aIn.placeholder = tr("ansPlaceholder"); aIn.style.cssText = "padding:9px 10px;font-size:13px";
     const aBtn = document.createElement("button"); aBtn.className = "sm"; aBtn.type = "button"; aBtn.textContent = tr("ansBtn");
-    const sendAns = () => { const txt = aIn.value.trim(); if (!txt) return; const all = getQa(), t = all.find(x => x.id === item.id); if (t) { t.answers = t.answers || []; t.answers.push({ who: cur, whoName: getDisplayName(cur), text: txt, best: false }); t.views = (t.views || 1) + 1; setQa(all); renderQa(); } };
+    const sendAns = () => { const txt = aIn.value.trim(); if (!txt) return; const all = getQa(), t = all.find(x => x.id === item.id); if (t) { t.answers = t.answers || []; t.answers.push({ who: cur, whoName: getDisplayName(cur), text: txt, best: false, usefulCount: 0, fluffCount: 0, reactions: {} }); t.views = (t.views || 1) + 1; setQa(all); renderQa(); } };
     aBtn.onclick = sendAns; aIn.onkeydown = e => { if (e.key === "Enter") { e.preventDefault(); sendAns(); } };
     aForm.append(aIn, aBtn); card.append(ansList, aForm); qaList.appendChild(card);
   });
@@ -1376,4 +1536,4 @@ bindListCollapse("toggleQaListBtn", "qaList", "qa", renderQa);
 initSessionOrLogin();
 </script>
 </body>
-  </html>
+</html>
